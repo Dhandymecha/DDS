@@ -1,7 +1,7 @@
 {
   "name": "dhandy-docs",
-  "version": "1.0.0",
-  "description": "단디메카 문서 통합 플러그인: 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 서식으로 만들고, Excel 표·견적·WBS와 PPT 작성 규칙을 함께 제공한다",
+  "version": "1.1.0",
+  "description": "단디메카 문서 통합 플러그인: 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 서식으로 만들고, Excel 표·견적·WBS, PPT와 16:9 발표용 HTML을 함께 제공한다",
   "author": { "name": "주식회사 단디메카" },
   "skills": "./skills/",
   "interface": {
@@ -14,7 +14,8 @@
     "defaultPrompt": [
       "단디메카 양식으로 이 원고를 Word와 PDF로 만들어줘.",
       "같은 원고로 웹 HTML 문서도 만들어줘.",
-      "이 표들을 단디메카 양식 엑셀로 정리해줘."
+      "이 표들을 단디메카 양식 엑셀로 정리해줘.",
+      "단디메카 PPT 디자인을 살려 16:9 HTML 발표 자료로 만들어줘."
     ],
     "brandColor": "#F04A17",
     "screenshots": ["./assets/infographic-sample.png"]

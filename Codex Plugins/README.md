@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `dhandy-word-template` | 단디메카 Word 표준 포맷 기반 문서 생성 | `$artifact-template-word` | `1.0.0+codex.20260723080508` |
 | `dhandy-excel-quote-template` | 단디메카 Excel 견적서 표준 포맷 기반 견적서·PDF 생성 | `$artifact-template-dhandy` | `1.0.3+codex.20260723122714` |
-| `dhandy-docs` | 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 서식으로, Excel 표·견적·WBS와 PPT 규칙 포함 | `$dhandy-docs` | `1.0.0` |
+| `dhandy-docs` | Word·PDF, 웹 HTML, Excel 표·견적·WBS, PPT와 16:9 HTML 발표 | `$dhandy-docs`, `$dhandy-ppt-html` | `1.1.0` |
 
 ## 디렉터리 구조
 
@@ -16,15 +16,20 @@
 DDS/
 └─ Codex Plugins/
    ├─ .agents/plugins/marketplace.json
+   ├─ sync-dds-skills.ps1
    └─ plugins/
       ├─ dhandy-word-template/
       │  ├─ .codex-plugin/plugin.json
       │  ├─ README.md
       │  └─ skills/artifact-template-word/
-      └─ dhandy-excel-quote-template/
-         ├─ .codex-plugin/plugin.json
-         ├─ README.md
-         └─ skills/artifact-template-dhandy/
+      ├─ dhandy-excel-quote-template/
+      │  ├─ .codex-plugin/plugin.json
+      │  ├─ README.md
+      │  └─ skills/artifact-template-dhandy/
+      └─ dhandy-docs/
+         └─ skills/
+            ├─ dhandy-docs/
+            └─ dhandy-ppt-html/
 ```
 
 ## 사용자별 최초 설치
@@ -36,13 +41,13 @@ DDS/
    - 마켓플레이스 파일: `Codex Plugins/.agents/plugins/marketplace.json`
 4. ChatGPT/Codex 데스크톱 앱을 재시작합니다.
 5. Plugins에서 `단디메카 Codex Plugins`를 선택하고 필요한 플러그인을 설치·활성화합니다.
-6. 새 작업에서 Word는 `$artifact-template-word`, Excel 견적서는 `$artifact-template-dhandy`를 사용합니다.
+6. 새 작업에서 Word는 `$artifact-template-word`, Excel 견적서는 `$artifact-template-dhandy`, 브라우저 발표는 `$dhandy-ppt-html`을 사용합니다.
 
 > GitHub 저장소 접근 권한이나 Codex의 GitHub 계정 연결만으로 플러그인이 자동 설치되는 것은 아닙니다. 마켓플레이스 등록과 플러그인 설치를 각각 완료해야 합니다.
 
 ## 사용자가 최신 버전을 받는 방법
 
-1. 로컬 DDS 저장소에서 `git pull`을 실행합니다.
+1. 로컬 DDS의 깨끗한 `main`에서 `git pull --ff-only`를 실행합니다. Windows에서는 `Codex Plugins/sync-dds-skills.ps1`로 동기화하고 최신 스킬 경로를 확인할 수 있습니다.
 2. ChatGPT/Codex 데스크톱 앱을 재시작합니다.
 3. Plugins에서 플러그인을 업데이트합니다.
 4. 변경 내용이 반영되지 않으면 플러그인을 제거한 뒤 다시 설치합니다.

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__DECK_TITLE__</title>
+<style>
+__EMBEDDED_FONTS__
+:root {
+  color-scheme: light; font-family: Pretendard, "Malgun Gothic", system-ui, sans-serif;
+  --paper:#fff; --ink:#202325; --muted:#536067; --rule:#d9e0e3;
+  --accent:#e94e19; --rust:#9d3210; --warm:#fff1e8; --navy:#253842; --cool:#eff4f6;
+  --teal:#205d62; --mint:#e8f4f1; --blue:#19357b; --softblue:#eaf0fa;
+  --brand-cover:__COVER_IMAGE__; --brand-bar:__BAR_IMAGE__;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { background:#263139; }
+body { margin:0; color:var(--ink); }
+button,select { font:inherit; }
+button,select { min-height:2.5rem; }
+:where(button,select,a):focus-visible { outline:3px solid #df642f; outline-offset:3px; }
+h1,h2,h3,p,figure { margin:0; }
+img { display:block; max-width:100%; }
+.skip { position:fixed; z-index:4; top:8px; left:8px; transform:translateY(-170%); padding:.6rem .8rem; background:white; color:var(--ink); }
+.skip:focus { transform:none; }
+.controls { position:sticky; top:0; z-index:3; background:#202a31; color:#fff; border-bottom:1px solid #46545b; }
+.toolbar {
+  display:flex; align-items:center; justify-content:space-between; gap:.6rem;
+  max-width:1500px; margin:auto; padding:.55rem 1rem; font-size:.93rem;
+}
+.toolbar-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.35rem; }
+.toolbar button,.toolbar select {
+  padding:.33rem .65rem; border:1px solid #647078; border-radius:5px; background:#303d45; color:white;
+}
+.toolbar select { max-width:min(39vw,440px); }
+.toolbar button:not(:disabled):hover,.toolbar button[aria-pressed="true"] { background:#f6ede8; color:#2a211e; }
+.toolbar button:disabled { opacity:.5; }
+.slide-status { color:#dce3e6; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.deck {
+  width:min(calc(100% - 2rem),1480px,calc((100vh - 6rem) * 16 / 9));
+  width:min(calc(100% - 2rem),1480px,calc((100dvh - 6rem) * 16 / 9));
+  margin:1rem auto;
+}
+.deck.all { width:min(calc(100% - 2rem),1400px); }
+.slide {
+  aspect-ratio:16/9; width:100%; position:relative; background:var(--paper); container-type:inline-size;
+  box-shadow:0 4px 32px #1118; word-break:keep-all; overflow-wrap:anywhere;
+}
+.slide + .slide { margin-top:1.05rem; }
+.deck.ready:not(.all) .slide { margin-top:0; }
+.mast {
+  height:8.65%; display:flex; align-items:center; position:relative; color:#fff;
+  padding:0 15% 0 3.05%; background-color:#ac3510; background-image:var(--brand-bar),linear-gradient(105deg,#b8370d,#e35d23); background-position:center; background-size:100% 100%; background-repeat:no-repeat;
+  font-weight:700; font-size:clamp(.86rem,1.65cqw,1.45rem); line-height:1.15;
+}
+.mast span { text-shadow:0 1px 3px #6f1e08; }
+.cover { background-color:#e14206; background-image:var(--brand-cover),linear-gradient(124deg,#ea460c,#f56824); background-position:center; background-size:100% 100%; background-repeat:no-repeat; }
+body[data-brand="color"] .cover::before { content:"DHANDY MECHA"; position:absolute; left:6.05%; top:10%; font-weight:700; font-size:clamp(.84rem,2cqw,1.75rem); }
+body[data-brand="color"] .mast::after { content:"DHANDY MECHA"; position:absolute; right:3%; font-size:clamp(.58rem,1.1cqw,.93rem); }
+body[data-brand="color"] .cover-meta { left:6.05%; }
+.cover-copy { position:absolute; top:24.8%; left:6.05%; max-width:55%; }
+.cover-copy h1 { font-size:clamp(1.6rem,4.15cqw,4.1rem); line-height:1.13; letter-spacing:-.055em; color:#17100e; }
+.cover-copy p { margin-top:1.15cqw; font-size:clamp(.96rem,1.78cqw,1.85rem); font-weight:700; line-height:1.4; color:#231510; }
+.cover-meta {
+  position:absolute; top:84.8%; left:16.1%; display:grid; gap:.2cqw;
+  color:#1d110b; font-size:clamp(.63rem,1.22cqw,1.25rem); line-height:1.16;
+}
+.inside {
+  display:flex; flex-direction:column; gap:1.42cqw;
+  padding:2.45cqw 5.4cqw 3.9cqw; font-size:clamp(.94rem,1.49cqw,1.45rem); line-height:1.48;
+}
+.heading h2 { font-size:clamp(1.55rem,3.16cqw,3.2rem); letter-spacing:-.048em; line-height:1.15; }
+.heading p { margin-top:.58cqw; color:var(--muted); line-height:1.43; font-size:clamp(.95rem,1.56cqw,1.48rem); }
+h3 { line-height:1.24; letter-spacing:-.03em; font-size:clamp(1rem,1.83cqw,1.8rem); }
+.small,.caption { color:var(--muted); font-size:clamp(.82rem,1.26cqw,1.23rem); line-height:1.38; }
+.caption { margin-top:.43cqw; }
+.folio {
+  position:absolute; bottom:2.1%; left:5.4%; right:5.4%; color:var(--muted); display:flex;
+  justify-content:space-between; gap:1rem; font-size:clamp(.69rem,1.01cqw,1rem);
+}
+.folio span:last-child { font-variant-numeric:tabular-nums; }
+.notes {
+  border-collapse:collapse; width:100%; font-size:clamp(.9rem,1.36cqw,1.32rem); line-height:1.4; text-align:left;
+}
+.notes th,.notes td { border-bottom:1px solid var(--rule); padding:.75cqw 1cqw; vertical-align:top; }
+.notes thead th { background:var(--navy); color:white; }
+.notes tbody th { background:var(--cool); min-width:10ch; }
+.arrow { color:var(--rust); font-size:clamp(1.17rem,2.25cqw,2.18rem); font-weight:700; line-height:1; text-align:center; }
+.visually-hidden { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap; }
+.cover [data-cover-date] { margin-top:.05cqw; }
+@media screen and (max-width:800px) {
+  .deck,.deck.all { width:calc(100% - 1rem); margin:.5rem auto 1rem; }
+  .slide:not(.cover) { aspect-ratio:auto; min-height:76vh; }
+  .mast { height:auto; min-height:2.6rem; background-size:auto 100%; background-position:right; padding-left:1rem; padding-right:26%; }
+  .inside { gap:.9rem; padding:1.2rem 1rem 3rem; }
+  .heading p { margin-top:.45rem; }
+  .folio { bottom:.7rem; left:1rem; right:1rem; }
+  .toolbar { flex-wrap:wrap; padding:.38rem .55rem; gap:.35rem; }
+  .toolbar-actions { justify-content:initial; }
+  .toolbar select { max-width:50vw; }
+  .cover-copy { top:24%; left:6%; max-width:62%; }
+  .cover-copy h1 { font-size:clamp(1.14rem,4.8cqw,2.45rem); }
+  .cover-copy p { font-size:clamp(.72rem,2.1cqw,1.4rem); }
+  .cover-meta { font-size:clamp(.39rem,1.23cqw,.72rem); }
+  .notes th,.notes td { padding:.5rem; }
+}
+@media (pointer:coarse) { .toolbar button,.toolbar select { min-height:2.75rem; } }
+@page { size:13.3333in 7.5in; margin:0; }
+@media print {
+  *,*::before,*::after { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  html,body { margin:0; background:white; }
+  .controls,.skip,.screen-only { display:none !important; }
+  .deck,.deck.all { width:auto; margin:0; }
+  .deck .slide,.deck .slide[hidden] {
+    width:13.3333in; height:7.5in; min-height:0; display:block !important; margin:0 !important;
+    box-shadow:none; break-inside:avoid; break-after:page;
+  }
+  .deck .slide:last-child { break-after:auto; }
+}
+__SLIDE_STYLES__
+</style>
+</head>
+<body data-brand="__BRAND_MODE__">
+<a class="skip" href="#deck">장표로 이동</a>
+<header class="controls" id="deck-controls" hidden>
+  <nav class="toolbar" aria-label="발표 자료 탐색">
+    <label><span class="visually-hidden">장표 선택</span><select id="slide-select"></select></label>
+    <span id="slide-status" class="slide-status" role="status"></span>
+    <div class="toolbar-actions">
+      <button type="button" id="prev-slide">← 이전</button>
+      <button type="button" id="next-slide">다음 →</button>
+      <button type="button" id="all-slides" aria-pressed="false">전체 보기</button>
+      <button type="button" id="full-screen" hidden>전체 화면</button>
+    </div>
+  </nav>
+</header>
+<main class="deck" id="deck" tabindex="-1">
+<!-- SLIDE_CONTENT -->
+</main>
+<script>
+(() => {
+  const deck = document.getElementById("deck");
+  const slides = [...deck.querySelectorAll(".slide")];
+  if (!slides.length) return;
+  const prev = document.getElementById("prev-slide");
+  const next = document.getElementById("next-slide");
+  const select = document.getElementById("slide-select");
+  const status = document.getElementById("slide-status");
+  const all = document.getElementById("all-slides");
+  const screen = document.getElementById("full-screen");
+  let current = 0;
+  let showAll = false;
+  const findByHash = () => slides.findIndex(slide => "#" + slide.id === location.hash);
+  slides.forEach((slide, i) => {
+    if (!slide.id) slide.id = "slide-" + (i + 1);
+    const name = slide.getAttribute("data-title") || slide.querySelector("h1,h2")?.textContent.trim() || "장표";
+    select.add(new Option((i + 1) + " · " + name, String(i)));
+  });
+  function render(index, { focus = false, writeHash = true } = {}) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => { slide.hidden = !showAll && i !== current; });
+    deck.classList.toggle("all", showAll);
+    select.value = String(current);
+    status.textContent = showAll ? "전체 " + slides.length + "장" : (current + 1) + " / " + slides.length;
+    prev.disabled = !showAll && current === 0;
+    next.disabled = !showAll && current === slides.length - 1;
+    all.setAttribute("aria-pressed", String(showAll));
+    if (writeHash && location.hash !== "#" + slides[current].id) {
+      try { history.replaceState(null, "", "#" + slides[current].id); } catch {}
+    }
+    if (showAll) slides[current].scrollIntoView({ block:"start" });
+    else if (focus) {
+      const heading = slides[current].querySelector("h1,h2");
+      if (heading) { heading.tabIndex = -1; heading.focus(); }
+    }
+  }
+  select.addEventListener("change", () => render(Number(select.value), { focus:true }));
+  prev.addEventListener("click", () => render(current - 1));
+  next.addEventListener("click", () => render(current + 1));
+  all.addEventListener("click", () => { showAll = !showAll; render(current); });
+  window.addEventListener("hashchange", () => { const index = findByHash(); if (index >= 0) render(index, { writeHash:false }); });
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (event.target instanceof Element && event.target.closest("select,input,textarea,[contenteditable]")) return;
+    const targets = { ArrowRight: current + 1, ArrowLeft: current - 1, PageDown: current + 1, PageUp: current - 1, Home: 0, End: slides.length - 1 };
+    if (!Object.hasOwn(targets, event.key) || showAll) return;
+    event.preventDefault();
+    render(targets[event.key], { focus:true });
+  });
+  if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+    screen.hidden = false;
+    screen.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {}
+    });
+    document.addEventListener("fullscreenchange", () => {
+      screen.textContent = document.fullscreenElement ? "전체 화면 종료" : "전체 화면";
+    });
+  }
+  document.getElementById("deck-controls").hidden = false;
+  deck.classList.add("ready");
+  render(Math.max(0, findByHash()), { writeHash:false });
+})();
+</script>
+__SLIDE_SCRIPTS__
+</body>
+</html>

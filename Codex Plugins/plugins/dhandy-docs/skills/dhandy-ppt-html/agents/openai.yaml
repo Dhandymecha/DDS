@@ -1,0 +1,4 @@
+interface:
+  display_name: "단디메카 PPT(HTML)"
+  short_description: "단디메카 PPT 양식의 16:9 브라우저 발표 자료를 만듭니다."
+  default_prompt: "$dhandy-ppt-html로 단디메카 양식의 16:9 HTML 발표 자료를 만들어줘."

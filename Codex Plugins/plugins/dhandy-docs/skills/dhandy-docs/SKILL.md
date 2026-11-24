@@ -1,6 +1,6 @@
 ---
 name: dhandy-docs
-description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·사양서·위험성평가서·SOP·수행계획서·URS·FAT 문서)를 Word+PDF로, 내부 열람 문서를 웹 HTML로, 견적서·WBS·대응표를 Excel로, 제안서·발표 자료를 PPT로 만든다. 하나의 md 원고에서 Word와 HTML을 함께 뽑고, 표지는 어느 형식이든 A4 전체를 채운다(풀 블리드). "문서 만들어", "제출용으로", "Word로", "PDF로", "HTML 문서", "엑셀로", "견적서", "WBS", "제안서", "PPT", "발표 자료", "단디메카 양식" 요청에 쓴다. 예전 dhandy-doc-style·artifact-template-word·artifact-template-dhandy·dhandy-ppt-builder·artifact-template-excel-wbs를 이 스킬이 묶는다.
+description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·사양서·위험성평가서·SOP·수행계획서·URS·FAT 문서)를 Word+PDF로, 내부 열람 문서를 웹 HTML로, 견적서·WBS·대응표를 Excel로, 제안서·발표 자료를 PPT 또는 16:9 발표용 HTML로 만든다. 하나의 md 원고에서 Word와 HTML을 함께 뽑고, Word와 일반 문서 HTML은 A4 전체를 채우고, 발표 자료는 16:9로 만든다. "문서 만들어", "제출용으로", "Word로", "PDF로", "HTML 문서", "엑셀로", "견적서", "WBS", "제안서", "PPT", "발표 자료", "단디메카 양식" 요청에 쓴다. 예전 dhandy-doc-style·artifact-template-word·artifact-template-dhandy·dhandy-ppt-builder·artifact-template-excel-wbs를 이 스킬이 묶는다.
 ---
 
 # 단디메카 문서 통합 스킬
@@ -20,6 +20,7 @@ description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·
 | 일정·WBS | Excel WBS 기준본 | `excel/wbs/` |
 | 여럿이 같이 고치는 표(대응표·확인 목록·BOM 정리) | Excel 표 | `excel/scripts/md_tables_to_xlsx.py` |
 | 제안서·발표·완료 보고 | PPT 기준본(16:9) | `pptx/` (README.md) |
+| PPT(HTML)·브라우저 발표·16:9 HTML 장표 | HTML 발표 자료(16:9) | [dhandy-ppt-html](../dhandy-ppt-html/SKILL.md) |
 | 관리자가 휴대폰으로 고를 결정·시안 | 화이트보드 + 이미지(PNG) | 문서 스킬 대상 아님 |
 
 형식이 둘 이상 맞으면 받는 사람이 실제로 여는 쪽을 고른다. 고객 제출 묶음 안에서는 형식을 섞지 않는다(위험성평가서가 Word면 SOP도 Word).
@@ -72,6 +73,7 @@ description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·
 - 표 묶음: `python -I SKILL_DIR/excel/scripts/md_tables_to_xlsx.py 본문.md doc.json 결과.xlsx` (Pretendard 9 pt, 머리행 회색, 상태 색, ID 열 줄바꿈 금지, A4 인쇄 설정).
 
 ### PPT(제안서·발표)
+- PPT(HTML) 또는 16:9 HTML을 요청하면 [dhandy-ppt-html](../dhandy-ppt-html/SKILL.md)의 셸을 사용한다.
 - `pptx/README.md`를 따른다. 기준본 `pptx/assets/dhandy-presentation-template-f-251031.pptx`를 복사해 슬라이드를 복제·편집한다. 새 빈 프레젠테이션에서 다시 그리지 않는다.
 - 제안서는 문제 → 제안 → 범위 → 일정 → 기대 효과 → 다음 단계 흐름. 다른 고객용이면 기존 고객의 이름·사양 값·도면·가격을 옮기지 않는다.
 
