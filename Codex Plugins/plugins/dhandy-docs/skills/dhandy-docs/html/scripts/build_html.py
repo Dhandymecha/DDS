@@ -1,0 +1,235 @@
+# 단디메카 문서 md → HTML 한 권(왼쪽 목차·A4 종이·풀 블리드 표지).
+# Word 빌더(word/scripts/gen.py)와 같은 md·같은 doc.json을 읽는다. 하나의 원본에서 두 형식이 나온다.
+#
+# 사용: python -I build_html.py <본문.md> <doc.json> <결과.html>
+#   본문.md 대신 md 파일 여러 개를 ;로 이어 주면 차례로 한 권에 묶는다(장 번호는 이어서 매김).
+import sys, re, json, html, base64, pathlib
+sys.stdout.reconfigure(encoding="utf-8")
+
+
+def mini_md(txt):
+    """문단·글머리표·번호 목록(2단계까지)만 다루는 작은 변환기. 외부 패키지 없이 돈다."""
+    out, stack, para = [], [], []
+    def close_para():
+        if para:
+            out.extend("<p>" + inline(x) + "</p>" for x in para); para.clear()   # Word 빌더처럼 한 줄 = 한 문단
+    def close_lists(depth=0):
+        while len(stack) > depth:
+            out.append(f"</li></{stack.pop()}>")
+    for ln in txt.split("\n"):
+        if not ln.strip():
+            close_para(); continue
+        m = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", ln)
+        if m:
+            close_para()
+            depth = 1 + min(len(m.group(1).expandtabs(4)) // 2, 1)
+            tag = "ol" if m.group(2)[0].isdigit() else "ul"
+            if len(stack) < depth:
+                out.append(f"<{tag}><li>")
+                stack.append(tag)
+            else:
+                close_lists(depth)
+                if stack[-1] != tag:
+                    close_lists(depth - 1); out.append(f"<{tag}><li>"); stack.append(tag)
+                else:
+                    out.append("</li><li>")
+            out.append(inline(m.group(3)))
+            continue
+        if stack and ln.startswith((" ", "\t")):
+            out.append(" " + inline(ln.strip())); continue
+        close_lists(); para.append(ln.strip())
+    close_para(); close_lists()
+    return "\n".join(out)
+
+HERE = pathlib.Path(__file__).resolve().parent
+SKILL = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+from flow import render_flow
+
+srcs = [pathlib.Path(p) for p in sys.argv[1].split(";")]
+meta = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
+out = pathlib.Path(sys.argv[3])
+
+CSS = (SKILL / "html" / "assets" / "dhandy-doc.css").read_text(encoding="utf-8")
+def uri(p, mime="image/png"): return f"data:{mime};base64," + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
+LOGO = uri(SKILL / "assets" / "brand" / "dhandy_logo.png")
+FILL = {"ok": ("확정", "충족", "적합", "수용", "완료", "있음"),
+        "pending": ("미결", "협의 필요", "시운전 확인", "시험 후 확정", "자료 대기", "고객 협의", "계산 전", "자료 확인 중", "설계 검토 중", "협의", "없음"),
+        "warn": ("잠정", "조건부", "시험 중", "남은 위험")}
+def is_id_header(text):
+    c = " ".join(text.strip().lower().replace("_", " ").split()).replace(" ", "").replace("**", "")
+    return c == "id" or c.endswith("id") or "번호" in c or "코드" in c or c in {"partno", "partno.", "rev", "rev.", "no", "no."}
+esc = lambda t: html.escape(t, quote=False)
+
+def inline(t):
+    t = esc(t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    return t.replace("&lt;br&gt;", "<br>").replace("&lt;br/&gt;", "<br>")
+
+def status_class(t):
+    s = t.strip()
+    for cls, keys in (("warn", FILL["warn"]), ("pending", FILL["pending"]), ("ok", FILL["ok"])):
+        if any(s.startswith(k) for k in keys):
+            return cls
+    return None
+
+def table_html(title, spec, rows, tno, wide=False):
+    head = rows[0]
+    wide = wide or len(head) >= 7          # Word와 같은 기준: 7열 이상은 대형 표
+    flags = []
+    for i, h in enumerate(head):
+        f = spec[i] if spec and i < len(spec) else ""
+        nowrap = f.strip().startswith("!") if spec else is_id_header(h)
+        flags.append((nowrap, "c" in f, "s" in f))
+    widths = ""
+    if spec:
+        ws = [int(re.match(r"!?(\d+)", s.strip()).group(1)) for s in spec]
+        widths = "<colgroup>" + "".join(f'<col style="width:{w / sum(ws) * 100:.1f}%">' for w in ws) + "</colgroup>"
+    cap = f"<caption>표 {tno}. {inline(title)}</caption>" if title else ""
+    th = "".join(f'<th{" class=nowrap" if flags[i][0] else ""}>{inline(c)}</th>' for i, c in enumerate(head))
+    body = []
+    for r in rows[1:]:
+        tds = []
+        for i, c in enumerate(r):
+            cls = []
+            if i < len(flags) and flags[i][0]: cls.append("nowrap")
+            if i < len(flags) and flags[i][1]: cls.append("center")
+            inner = inline(c)
+            if i < len(flags) and flags[i][2] and status_class(c):
+                cls.append("s-" + status_class(c))      # Word처럼 칸 전체를 상태 색으로 채운다
+            tds.append(f'<td{" class=" + chr(34) + " ".join(cls) + chr(34) if cls else ""}>{inner}</td>')
+        body.append("<tr>" + "".join(tds) + "</tr>")
+    return f'<div class="table-wrap{" wide" if wide else ""}"><table>{cap}{widths}<thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+
+def convert(md_text, base, cno, counters):
+    lines = md_text.replace("\r\n", "\n").split("\n")
+    blocks, buf, i = [], [], 0
+    lv = [1]                 # Word Dhandy Body L1~L3와 같은 들여쓰기 수준
+    after_table = [False]
+    STRIP = r"^\s*(\d+(\.\d+)*\.?|[A-Z]\.)\s+"
+    def flush():
+        if buf:
+            cls = f"lv{lv[0]}" + (" after-table" if after_table[0] else "")
+            blocks.append(f'<div class="{cls}">' + mini_md("\n".join(buf)) + "</div>")
+            buf.clear()
+        after_table[0] = False
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("```mermaid"):
+            flush(); j = i + 1
+            while j < len(lines) and not lines[j].startswith("```"): j += 1
+            blocks.append(render_flow("\n".join(lines[i + 1:j]), "공정 순서")); i = j + 1; continue
+        if ln.startswith("표: ") or ln.lstrip().startswith("|"):
+            flush(); title, spec, wide = None, None, False
+            if ln.startswith("표: "):
+                m = re.match(r"표: (.*?)\s*(\{w=([^}]*)\})?\s*(\{wide\})?\s*$", ln)
+                title, spec, wide = m.group(1), (m.group(3).split(",") if m.group(3) else None), bool(m.group(4)); i += 1
+            rows = []
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                r = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r":?-+:?", c) for c in r): rows.append(r)
+                i += 1
+            if title: counters["t"] += 1
+            blocks.append(table_html(title, spec, rows, counters["t"], wide)); after_table[0] = True; continue
+        m = re.match(r"> \**(주의|중요|완료 기준)\**\s*[:：]\s*(.*)", ln)
+        if m or ln.startswith("> "):
+            flush()
+            lab, txt = (m.group(1), m.group(2)) if m else ("중요", ln[2:])
+            blocks.append(f'<div class="note"><strong>{lab}</strong>{inline(txt)}</div>'); i += 1; continue
+        m = re.match(r"!\[(.*?)\]\((.*?)\)(\{wide\})?", ln)
+        if m:
+            flush(); counters["f"] += 1
+            from urllib.parse import unquote
+            p = pathlib.Path(unquote(m.group(2)))
+            root = pathlib.Path(meta["asset_base"]) if meta.get("asset_base") else base
+            p = p if p.is_absolute() else (root / p).resolve()
+            blocks.append(f'<figure{" class=wide" if m.group(3) else ""}><img src="{uri(p)}" alt="{html.escape(m.group(1))}"><figcaption>그림 {counters["f"]}. {inline(m.group(1))}</figcaption></figure>')
+            i += 1; continue
+        if ln.startswith("#### "):        # Word: 굵은 본문 줄
+            flush(); blocks.append(f'<p class="lv{lv[0]}"><strong>{inline(ln[5:].replace("**", ""))}</strong></p>'); i += 1; continue
+        if ln.startswith("### "):         # Word Heading 3 '1.1.1'
+            flush(); counters["k"] += 1; lv[0] = 3
+            blocks.append(f'<h4><span class="h-no">{cno}.{counters["s"]}.{counters["k"]}</span>{inline(re.sub(STRIP, "", ln[4:].strip()))}</h4>'); i += 1; continue
+        if ln.startswith("## "):          # Word Heading 2 '1.1'
+            flush(); counters["s"] += 1; counters["k"] = 0; lv[0] = 2
+            sid = f"ch-{cno:02d}-{counters['s']}"
+            ht = re.sub(STRIP, "", ln[3:].strip())
+            counters["subs"].append((sid, re.sub(r"\*\*", "", ht)))
+            blocks.append(f'<h3 id="{sid}"><span class="h-no">{cno}.{counters["s"]}</span>{inline(ht)}</h3>'); i += 1; continue
+        if re.fullmatch(r"-{3,}", ln.strip()):
+            i += 1; continue
+        buf.append(ln); i += 1
+    flush()
+    return "\n".join(blocks)
+
+# 장(# 제목) 단위로 나눈다
+chapters, nav, toc = [], [], []
+counters = {"t": meta.get("table_start", 1) - 1, "f": 0}
+cno = 0
+for src in srcs:
+    text = src.read_text(encoding="utf-8")
+    parts = re.split(r"^# (.+)$", text, flags=re.M)
+    for k in range(1, len(parts), 2):
+        cno += 1
+        title = re.sub(r"^\s*(\d+(\.\d+)*\.?|[A-Z]\.)\s+", "", parts[k].strip())
+        counters["s"], counters["k"], counters["subs"] = 0, 0, []
+        body = convert(parts[k + 1], src.parent, cno, counters)
+        cid = f"ch-{cno:02d}"
+        chapters.append(f'<section class="chapter" id="{cid}"><div class="chapter-kicker">{esc(meta.get("kicker", meta.get("project", "")))}</div>'
+                        f'<h2><span class="h-no">{cno}.</span>{inline(title)}</h2>{body}</section>')
+        sub = "".join(f'<a href="#{s}">{cno}.{n} {esc(t)}</a>' for n, (s, t) in enumerate(counters["subs"], 1))
+        nav.append(f'<a href="#{cid}"><span>{cno}.</span>{esc(title)}</a><div class="topic-subtopics">{sub}</div>')
+        toc.append(f'<a href="#{cid}"><span>{cno}.</span>{esc(title)}</a>')
+        toc.extend(f'<a class="toc2" href="#{s}"><span>{cno}.{n}</span>{esc(t)}</a>' for n, (s, t) in enumerate(counters["subs"], 1))
+
+basis = "".join(f"<div><dt>{esc(a)}</dt><dd>{inline(b)}</dd></div>" for a, b in meta.get("basis", []))
+basis_html = f'<div class="document-basis"><h2>문서 기준</h2><dl>{basis}</dl></div>' if basis else ""
+cover_meta = [("작성일", meta.get("date", "")), ("작성", meta.get("author", "단디메카")), ("문서번호", meta["docno"]),
+              ("버전", meta.get("version", "")), ("배포", meta.get("distribution", ""))]
+cover_meta = "".join(f"<div><span>{a}</span><strong>{esc(b)}</strong></div>" for a, b in cover_meta if b)
+title = meta.get("cover_title", meta["title"])
+# 인쇄 머리말·바닥글: Word 기준본과 같은 자리(왼쪽 축약 문서명 · 가운데 문서번호|버전 · 오른쪽 워드마크 / 배포 · DHANDY MECHA · 쪽)
+def css_str(t): return '"' + t.replace("\\", "\\\\").replace('"', '\\"') + '"'
+hf = (f'@page {{ @top-left {{ content: {css_str(meta.get("header_title", meta["title"]))}; }}'
+      f' @top-center {{ content: {css_str(meta["docno"] + " | " + meta.get("version", ""))}; }}'
+      ' @top-right { content: "DHANDY MECHA"; font-weight: 700; }'
+      f' @bottom-left {{ content: {css_str(meta.get("distribution", ""))}; }}'
+      ' @bottom-center { content: "DHANDY MECHA"; font-weight: 700; }'
+      ' @bottom-right { content: counter(page) " / " counter(pages); } }'
+      ' @page { @top-left { font: 9pt var(--dd-font); color: #6F6F6F; vertical-align: bottom; padding-bottom: 2.2mm; border-bottom: .5pt solid #111; margin-bottom: 8mm; }'
+      ' @top-center { font: 9pt var(--dd-font); color: #6F6F6F; vertical-align: bottom; padding-bottom: 2.2mm; border-bottom: .5pt solid #111; margin-bottom: 8mm; }'
+      ' @top-right { font-family: var(--dd-font); font-size: 9pt; color: #111; vertical-align: bottom; padding-bottom: 2.2mm; border-bottom: .5pt solid #111; margin-bottom: 8mm; }'
+      ' @bottom-left { font: 9pt var(--dd-font); color: #6F6F6F; vertical-align: top; padding-top: 2.2mm; border-top: .5pt solid #111; margin-top: 9mm; }'
+      ' @bottom-center { font-family: var(--dd-font); font-size: 9pt; color: #111; vertical-align: top; padding-top: 2.2mm; border-top: .5pt solid #111; margin-top: 9mm; }'
+      ' @bottom-right { font: 9pt var(--dd-font); color: #6F6F6F; vertical-align: top; padding-top: 2.2mm; border-top: .5pt solid #111; margin-top: 9mm; } }')
+page = f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(meta.get("html_title", meta["title"]))}</title><style>{CSS}
+{hf}</style></head><body>
+<a class="skip-link" href="#document">본문으로</a>
+<aside class="navigation" aria-label="문서 목차">
+<a class="brand" href="#cover"><img src="{LOGO}" alt="DHANDY MECHA"></a>
+<div class="nav-label">{esc(meta.get("nav_label", meta.get("product", "")))}</div>
+<nav class="document-nav" aria-label="문서"><a href="#" aria-current="page"><span>01</span><span class="document-name">{esc(meta.get("short_title", meta["title"]))}<small>{esc(meta.get("doc_label", ""))}</small></span></a></nav>
+<label class="search-label" for="doc-search">본문 검색</label>
+<input id="doc-search" class="doc-search" type="search" placeholder="{esc(meta.get("search_hint", "검색어"))}">
+<div class="search-count" id="search-count" aria-live="polite"></div>
+<nav class="section-nav" aria-label="장"><div class="topic-group">{"".join(nav)}</div></nav>
+</aside>
+<main class="document" id="document">
+<section class="cover" id="cover"><div class="cover-band word-band" aria-hidden="true"></div><div class="cover-content">
+<img class="cover-logo" src="{LOGO}" alt="DHANDY MECHA">
+<div class="cover-label">{esc(meta.get("doc_label", meta.get("doc_type", "")))}</div>
+{f'<div class="product-name">{esc(meta["product"])}</div>' if meta.get("product") else ""}
+<h1>{esc(title)}{f'<span class="document-abbreviation">{esc(meta["subtitle"])}</span>' if meta.get("subtitle") else ""}</h1>
+{f'<p class="cover-subtitle">{esc(meta["scope"])}</p>' if meta.get("scope") else ""}
+<div class="customer">{esc(meta.get("customer", ""))}</div></div>
+<div class="cover-meta">{cover_meta}</div></section>
+<section class="document-contents" id="contents">{basis_html}<h2>목차</h2><nav>{"".join(toc)}</nav></section>
+{"".join(chapters)}
+<div class="document-end">{esc(meta.get("short_title", meta["title"]))} · DHANDY MECHA</div></main>
+<script>(function(){{const q=document.getElementById('doc-search'),cnt=document.getElementById('search-count');if(!q)return;q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('.chapter').forEach(c=>{{const hit=!v||c.textContent.toLowerCase().includes(v);c.classList.toggle('search-hidden',!hit);if(v&&hit)n++}});cnt.textContent=v?`${{n}}개 장에서 찾음`:''}})}})()</script>
+</body></html>"""
+out.write_text(page, encoding="utf-8", newline="\n")
+print("ok", out, "장", cno, "표", counters["t"], "그림", counters["f"])

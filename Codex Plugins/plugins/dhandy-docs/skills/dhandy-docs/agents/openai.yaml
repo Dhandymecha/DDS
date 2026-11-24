@@ -1,0 +1,6 @@
+interface:
+  display_name: "단디메카 문서 통합"
+  short_description: "Build Word, PDF and HTML documents in the 단디메카 format from one markdown source"
+  default_prompt: "Use $dhandy-docs to build this document in the 단디메카 format."
+policy:
+  allow_implicit_invocation: true

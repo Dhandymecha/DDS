@@ -1,0 +1,23 @@
+# dhandy-docs (단디메카 문서 통합)
+
+하나의 md 원고와 `doc.json`으로 Word·PDF와 웹 HTML을 같은 서식으로 만든다. Excel 표·견적서·WBS와 PPT 작성 규칙도 함께 들어 있다. 사용법은 `skills/dhandy-docs/SKILL.md`.
+
+## 들어 있는 것
+
+| 폴더 | 내용 |
+|---|---|
+| `references/` | 공통 규칙, 글자·간격·인포그래픽 기준(`typography-and-infographics.md`), 원고 md 꼴, `doc.json` 항목 |
+| `word/` | 기준본 `reference-v1.12.docx`, 스타일 가이드, 빌드(`build_word.py`)·Word 구조 QA |
+| `html/` | CSS·템플릿, 빌드(`build_html.py`), PDF 인쇄(`print_pdf.py`), 인포그래픽 도구(`infographic.py`) |
+| `excel/` | 견적서 기준본·규칙, WBS 기준본, md 표 → xlsx |
+| `pptx/` | PPT 작성 규칙. 회사 PPT 템플릿 파일은 공개 저장소에 올리지 않으므로 사내 공유 폴더에서 `pptx/assets/`에 넣어 쓴다 |
+| `qa/` | 표지 풀 블리드 검사, 고객 문서 글자 검사, 그림 해상도·높이 검사 |
+
+## 필요한 것
+
+- Python 3.11 이상, `pymupdf`, `matplotlib`(인포그래픽), Pretendard 글꼴
+- Word PDF는 Windows Word 데스크톱, HTML PDF는 Microsoft Edge
+
+## 버전
+
+- 1.0.0 (2026-11-24): 첫 등록. Word·HTML 글자·간격·색 통일, 인쇄 머리말·바닥글, 인포그래픽 규칙과 도구, 제목 쪽 끝 홀로 남음 방지, 그림 높이 150 mm 제한, 장 번호 주황.

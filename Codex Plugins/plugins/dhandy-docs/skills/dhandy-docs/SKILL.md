@@ -1,0 +1,101 @@
+---
+name: dhandy-docs
+description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·사양서·위험성평가서·SOP·수행계획서·URS·FAT 문서)를 Word+PDF로, 내부 열람 문서를 웹 HTML로, 견적서·WBS·대응표를 Excel로, 제안서·발표 자료를 PPT로 만든다. 하나의 md 원고에서 Word와 HTML을 함께 뽑고, 표지는 어느 형식이든 A4 전체를 채운다(풀 블리드). "문서 만들어", "제출용으로", "Word로", "PDF로", "HTML 문서", "엑셀로", "견적서", "WBS", "제안서", "PPT", "발표 자료", "단디메카 양식" 요청에 쓴다. 예전 dhandy-doc-style·artifact-template-word·artifact-template-dhandy·dhandy-ppt-builder·artifact-template-excel-wbs를 이 스킬이 묶는다.
+---
+
+# 단디메카 문서 통합 스킬
+
+한 곳에서 형식을 고르고, 공통 규칙을 한 번만 지키게 한다. 회사 기준본(Word·Excel·PPT)은 그대로 복사해 쓰고, 이 스킬의 도구가 내용을 채운다.
+
+`SKILL_DIR` = 이 파일이 있는 폴더(`~/.claude/skills/dhandy-docs`, Codex는 `~/.codex/skills/dhandy-docs` 같은 폴더).
+
+## 1. 먼저 형식을 고른다
+
+| 누가 · 어떻게 읽나 | 형식 | 도구 |
+|---|---|---|
+| 고객에게 제출, 인쇄·결재·보관 | **Word + PDF** (기본) | `word/scripts/build_word.py` |
+| 사내·고객이 화면에서 찾아 읽음, 문서 묶음 전환·검색 | **웹 HTML** (+ 필요하면 PDF) | `html/scripts/build_html.py`, `print_pdf.py` |
+| 같은 내용을 제출본과 열람본 둘 다 | **같은 md로 Word와 HTML 둘 다** | 위 둘을 차례로 |
+| 견적서 | Excel 견적 기준본 + 고객용 PDF | `excel/quote/` (quote-rules.md) |
+| 일정·WBS | Excel WBS 기준본 | `excel/wbs/` |
+| 여럿이 같이 고치는 표(대응표·확인 목록·BOM 정리) | Excel 표 | `excel/scripts/md_tables_to_xlsx.py` |
+| 제안서·발표·완료 보고 | PPT 기준본(16:9) | `pptx/` (README.md) |
+| 관리자가 휴대폰으로 고를 결정·시안 | 화이트보드 + 이미지(PNG) | 문서 스킬 대상 아님 |
+
+형식이 둘 이상 맞으면 받는 사람이 실제로 여는 쪽을 고른다. 고객 제출 묶음 안에서는 형식을 섞지 않는다(위험성평가서가 Word면 SOP도 Word).
+
+## 2. 서로 보완하는 방식
+
+- **원고는 md 하나**: 같은 md·같은 `doc.json`을 Word 빌더와 HTML 빌더가 함께 읽는다. 문구를 고치면 둘 다 다시 뽑는다. md 꼴은 `references/md-format.md`.
+- **Word가 기준, HTML이 따라간다**: 표지 띠(폭 30.9 mm, 같은 그라데이션)·문서번호·표 9 pt 규칙·상태 색·ID 열 줄바꿈 금지를 HTML에도 같은 값으로 적용했다.
+- **HTML이 주는 것**: 왼쪽 목차·문서 전환·본문 검색, mermaid 흐름을 번호 단계 블록으로. Word에서는 같은 흐름이 같은 번호의 단계 목록으로 나온다.
+- **Word가 주는 것**: 결재·개정 이력 표, 머리말·바닥글, 자동 목차·쪽 번호, 내장 글꼴(외부 편집용).
+- **표는 Excel로도**: 문서 속 표를 그대로 시트로 뽑아 고객·협력사와 같이 고칠 수 있다.
+
+## 3. 표지는 풀 블리드가 기본
+
+- Word PDF: 기준본 표지 도형(왼쪽 띠)이 종이 위·아래·왼쪽 끝까지 닿는다. Word 데스크톱으로 내보낸다(`render.ps1`).
+- HTML PDF: `@page cover { margin: 0 }`로 표지 쪽만 여백 없이, 본문 쪽은 18/13 mm 여백. Edge 헤드리스(`print_pdf.py`).
+- 둘 다 `qa/check_cover.py`가 띠가 세 끝에 닿는지, 폭이 25~40 mm인지, A4인지 확인한다. 통과하지 않으면 배포하지 않는다.
+
+## 4. 공통 규칙(모든 형식)
+
+`references/common-rules.md`를 따른다. 요점:
+- 고객 문서에 내부 ID(AP-, OI-, DEC-, E0-, D-11xx, 커밋), 사람 이름, AI·세션 언급을 넣지 않는다. 작성자는 "단디메카".
+- 문장은 humanize-korean·unslop 기준. 대시(—)·"핵심은"·번역투를 쓰지 않는다. '원천'이라는 말은 쓰지 않는다.
+- 문서번호 `DM-<종류>-<프로젝트>-<일련>`(예: DM-RA-PRJ-001, DM-SOP-PRJ-001). 버전은 프로젝트 버전 체계(v주.부.패치).
+- 실측·사양·계산·추정을 구분해 적는다. 확인 전 사항은 '협의 필요'·'시운전 확인' 같은 상태 낱말로 표시한다.
+- 날짜 `2026. 11. 23.`, 수치와 단위 사이 한 칸(`0.3 MPa`).
+- 표: ID·번호·코드 열은 줄바꿈 금지, 상태 열은 상태 색.
+- 글자·간격·색·들여쓰기·인포그래픽은 `references/typography-and-infographics.md` 하나로 Word·HTML이 같은 값을 쓴다(본문 11 pt·행간 1.14배(CSS 1.36)·뒤 6 pt, 제목 16/14/12 pt, 표 9 pt, 캡션 10 pt, 색 #111111·#6F6F6F·#C9C9C9·#F2F2F2, 장 번호만 주황). 그림 안 글자는 인쇄 크기 8 pt(범례 7 pt) 이상, 그림 높이 150 mm 이하.
+
+## 5. 절차
+
+### Word + PDF (고객 제출)
+1. 원고 `본문.md`와 `doc.json`을 만든다(`references/doc-json.md`, 예시 `references/doc.example.json`).
+2. `python -I SKILL_DIR/word/scripts/build_word.py 본문.md doc.json 결과.docx`
+   - md → docx(기준본 reference-v1.12 복사본에 채움) → Word로 PDF·쪽 번호 → 목차 쪽 번호 채워 다시 → 최종 PDF
+   - 이어서 Word 구조 QA(`qa_word_template.py`), 표지 풀 블리드 검사, 글자 검사를 돌린다. 하나라도 실패하면 고친다.
+3. 전 쪽을 그림으로 훑어 잘림·겹침·빈 쪽을 본다(PyMuPDF로 쪽 PNG).
+4. Word가 없는 환경이면 `--no-pdf`로 docx만 만들고 "PDF·시각 검사는 Word 환경에서 남음"이라고 보고한다.
+5. 세부 서식 규칙은 `word/assets/style-guide.md`(기준본 v1.12 가이드). 기준본 파일은 고치지 않는다.
+
+### 웹 HTML
+1. 같은 md·doc.json으로 `python -I SKILL_DIR/html/scripts/build_html.py 본문.md doc.json 결과.html` (md 여러 개는 `a.md;b.md`).
+2. PDF가 필요하면 `python -I SKILL_DIR/html/scripts/print_pdf.py 결과.html`.
+3. 1440·390 폭에서 가로 넘침 0, 검색·목차 이동·콘솔 오류 0을 확인한다.
+4. 손으로 HTML을 짤 때는 `html/assets/template.html`과 `dhandy-doc.css`를 쓰고, 로고는 `assets/brand/dhandy_logo.png`(원본, 색 바꾸지 않음).
+
+### Excel
+- 견적서: `excel/quote/quote-rules.md` 절차 그대로(기준본 `reference.xlsx` 복사 → openpyxl로 채움 → Excel로 PDF → `vector_pdf_line_safe.py`). 고객 PDF에 인건비 시트를 넣지 않는다.
+- WBS: `excel/wbs/reference-wbs.xlsx`를 복사해 표지 정보만 채운다. 수식·조건부 서식·간트를 지우지 않는다.
+- 표 묶음: `python -I SKILL_DIR/excel/scripts/md_tables_to_xlsx.py 본문.md doc.json 결과.xlsx` (Pretendard 9 pt, 머리행 회색, 상태 색, ID 열 줄바꿈 금지, A4 인쇄 설정).
+
+### PPT(제안서·발표)
+- `pptx/README.md`를 따른다. 기준본 `pptx/assets/dhandy-presentation-template-f-251031.pptx`를 복사해 슬라이드를 복제·편집한다. 새 빈 프레젠테이션에서 다시 그리지 않는다.
+- 제안서는 문제 → 제안 → 범위 → 일정 → 기대 효과 → 다음 단계 흐름. 다른 고객용이면 기존 고객의 이름·사양 값·도면·가격을 옮기지 않는다.
+
+## 6. 끝내기 전 확인
+
+- 형식별 검사 통과: Word QA failures 0, 표지 검사 통과, 글자 검사 0건(또는 남긴 이유).
+- 개정이면 이전 판과 바뀐 곳을 표로 보고. 이전 판 파일은 이력 폴더로 옮기고 덮어쓰지 않는다.
+- 결과 파일 경로와 형식, 돌린 검사, 남은 사항을 짧게 보고한다. 고객 제출 파일은 SendUserFile로 보낸다.
+
+## 7. 파일 구성
+
+```
+SKILL.md
+references/  common-rules.md · typography-and-infographics.md · md-format.md · doc-json.md · doc.example.json
+assets/brand/dhandy_logo.png            원본 로고(해시 d9695e6080ea…)
+word/assets/  reference-v1.12.docx · style-guide.md · preview.png
+word/scripts/ build_word.py · gen.py · render.ps1 · qa_word_template.py · update_table_contract.py
+html/assets/  dhandy-doc.css · template.html · dhandy_logo.png
+html/scripts/ build_html.py · flow.py · print_pdf.py · infographic.py(단계 흐름 그림 PNG, 인쇄 pt 기준)
+excel/quote/  reference.xlsx · quote-rules.md · finalize_template.ps1 · vector_pdf_line_safe.py · reference.native.pdf
+excel/wbs/    reference-wbs.xlsx
+excel/scripts/md_tables_to_xlsx.py
+pptx/         README.md · template-style-notes.md · assets/dhandy-presentation-template-f-251031.pptx
+qa/           check_cover.py · check_text.py · check_figure.py(그림 해상도·높이)
+```
+
+작성: 2026-11-23 · 근거: 관리자 지시("스킬을 통합해주고 Word 뽑는 스킬을 베이스로 Html로 만들던 스킬과 결합", "통합 문서스킬안에 word, 엑셀등 다양한 기능", "WORD PDF로 만들 땐 html처럼 표지가 풀화면으로 나오게 기본", "제안서 스킬이랑 다 통합").

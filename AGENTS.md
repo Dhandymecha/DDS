@@ -8,6 +8,7 @@
 
 - `dhandy-word-template`: Codex에 `artifact-template-word` 스킬을 제공한다. URS, 기술보고서, 설계 사양서, 수행계획서 및 검증·인수 문서를 단디메카 Word 표준 포맷으로 작성한다.
 - `dhandy-excel-quote-template`: Codex에 `artifact-template-dhandy` 스킬을 제공한다. 견적서와 상세 견적을 단디메카 Excel 견적서 표준 포맷으로 작성하고 고객 제출용 PDF를 함께 만든다.
+- `dhandy-docs`: `dhandy-docs` 스킬을 제공한다. 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 글자·간격·색·인포그래픽 규칙으로 만들고, Excel 표·견적·WBS와 PPT 작성 규칙을 함께 묶는다. Word 기준본은 `dhandy-word-template`과 같은 reference-v1.12.docx다.
 
 ## 작업 시작 시 확인할 파일
 

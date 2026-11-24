@@ -1,0 +1,22 @@
+{
+  "name": "dhandy-docs",
+  "version": "1.0.0",
+  "description": "단디메카 문서 통합 플러그인: 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 서식으로 만들고, Excel 표·견적·WBS와 PPT 작성 규칙을 함께 제공한다",
+  "author": { "name": "주식회사 단디메카" },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "단디메카 문서 통합",
+    "shortDescription": "Word·HTML·Excel·PPT 문서를 같은 단디메카 서식으로 만듭니다.",
+    "longDescription": "보고서·사양서·위험성평가서·SOP 같은 고객 제출 문서를 Word와 PDF로, 내부 열람 문서를 웹 HTML로 같은 원고에서 만듭니다. 글자 크기·문단 간격·색·들여쓰기·인포그래픽 규칙을 두 형식에 똑같이 적용하고, 표지는 A4 전체를 채웁니다. 구조·표지·글자 검사 도구가 들어 있습니다.",
+    "developerName": "주식회사 단디메카",
+    "category": "Productivity",
+    "capabilities": ["Write"],
+    "defaultPrompt": [
+      "단디메카 양식으로 이 원고를 Word와 PDF로 만들어줘.",
+      "같은 원고로 웹 HTML 문서도 만들어줘.",
+      "이 표들을 단디메카 양식 엑셀로 정리해줘."
+    ],
+    "brandColor": "#F04A17",
+    "screenshots": ["./assets/infographic-sample.png"]
+  }
+}
