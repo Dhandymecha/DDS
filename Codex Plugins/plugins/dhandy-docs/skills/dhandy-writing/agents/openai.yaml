@@ -1,0 +1,4 @@
+interface:
+  display_name: "단디메카 문체 기준"
+  short_description: "한국어 문서를 실무자 문장으로 쓰고 AI 문체를 검사합니다."
+  default_prompt: "$dhandy-writing 기준으로 이 원고를 다듬고 check_writing.py 결과를 보여줘."

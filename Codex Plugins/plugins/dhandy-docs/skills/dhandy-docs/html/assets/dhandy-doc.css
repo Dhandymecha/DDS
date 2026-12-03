@@ -20,8 +20,8 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 20px; }
-/* Word 1.14배 × Pretendard 기본 줄 높이 1.193 = 1.36 */
-body { margin: 0; background: var(--page-bg); color: var(--ink); font: 11pt/1.36 var(--dd-font); font-variant-numeric: tabular-nums; }
+/* 줄 간격: 관리자 11/24 'B안' 본문 16.5 pt, 표 12.5 pt(Word 실측 19.5·14.6과 이전 15.0·11.2의 가운데) */
+body { margin: 0; background: var(--page-bg); color: var(--ink); font: 11pt/1.5 var(--dd-font); font-variant-numeric: tabular-nums; }
 a { color: inherit; text-decoration-color: #C5C7CA; text-underline-offset: 3px; }
 a:hover { color: var(--orange); }
 button, input, select { font: inherit; }
@@ -76,6 +76,9 @@ img { max-width: 100%; height: auto; }
 .document-contents nav a.toc2 { padding-left: 8mm; font-size: 10.5pt; }
 .document-contents nav a span { color: var(--orange); font-weight: 700; min-width: 2.2em; }
 .document-contents nav a.toc2 span { color: var(--ink); font-weight: 400; }
+.document-contents nav a .toc-pg { display: none; }
+.document-control { margin: 0 0 14pt; }
+.page-break { display: none; }
 .chapter + .chapter { border-top: 1px solid var(--line); }
 .chapter-kicker { font-size: 8pt; letter-spacing: .08em; color: var(--muted); margin-bottom: 6pt; }
 
@@ -86,7 +89,7 @@ h4 { font-size: 12pt; line-height: 1.19; margin: 10pt 0 5pt; padding-left: var(-
 .h-no { color: var(--orange); font-variant-numeric: tabular-nums; margin-right: .35em; }
 h3 .h-no, h4 .h-no { color: var(--ink); }
 
-/* 본문·목록: 11 pt, 1.36, 앞 0 · 뒤 6 pt */
+/* 본문·목록: 11 pt, 1.5, 앞 0 · 뒤 6 pt */
 p { margin: 0 0 6pt; word-break: keep-all; overflow-wrap: break-word; }
 .lead { font-size: 11.5pt; margin: 3pt 0 10pt; }
 ul, ol { padding-left: 7mm; margin: 0 0 6pt; }
@@ -109,10 +112,12 @@ ol > li::marker { font-size: 11pt; }
 /* 표: 9 pt, 셀 여백 4.5/6 pt, 바깥선 0.75 pt · 안선 0.5 pt 회색, 머리행 연회색 Bold. 8 mm 기준선 */
 .table-wrap { overflow-x: auto; margin: 0 0 6pt var(--obj); }
 .table-wrap.wide { margin-left: var(--obj-wide); }
-table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0; font-size: 9pt; line-height: 1.25; border: .75pt solid var(--line); }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0; font-size: 9pt; line-height: 1.39; border: .75pt solid var(--line); }
 th, td { text-align: left; vertical-align: middle; padding: 4.5pt 6pt; border: .5pt solid var(--line); overflow-wrap: anywhere; word-break: keep-all; }
-th { background: var(--soft); font-weight: 700; line-height: 1.23; }
-caption { text-align: left; color: var(--muted); font-size: 10pt; font-weight: 700; line-height: 1.25; padding: 4pt 0; caption-side: top; }
+th { background: var(--soft); font-weight: 700; }
+caption, .cap-t { text-align: left; color: var(--muted); font-size: 10pt; font-weight: 700; line-height: 1.25; padding: 4pt 0; caption-side: top; word-break: keep-all; }
+.cap-t { margin: 0 0 0 var(--obj); }
+.cap-t.wide { margin-left: var(--obj-wide); }
 .id, .nowrap { white-space: nowrap; }
 td.center, th.center { text-align: center; }
 td.s-ok { background: var(--ok-fill); } td.s-warn { background: var(--warn-fill); } td.s-pending { background: var(--pending-fill); }
@@ -135,6 +140,7 @@ td.s-ok { background: var(--ok-fill); } td.s-warn { background: var(--warn-fill)
 /* 그림: 8 mm 기준선 안 가운데, 높이 150 mm 이하, 캡션 10 pt 회색 앞 4 · 뒤 9 pt */
 figure { margin: 6pt 0 0 var(--obj); break-inside: avoid; }
 figure.wide { margin-left: 0; }
+figure.info svg { width: 100%; max-width: 180mm; height: auto; }
 figure img { display: block; margin: auto; max-height: 150mm; object-fit: contain; }
 figcaption, .caption { font-size: 10pt; color: var(--muted); line-height: 1.25; margin: 4pt 0 9pt; text-align: center; }
 .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: end; margin: 6pt 0 0 var(--obj); }
@@ -183,7 +189,7 @@ mark { background: #FFE0A6; color: inherit; }
 @media screen and (max-width: 420px) { :root { --in1: 0mm; --in2: 0mm; --in3: 0mm; } }
 
 /* 인쇄: Word와 같은 쪽 여백(위·아래 25 mm, 좌우 10 mm), 머리말·바닥글은 build_html.py가 @page 여백 상자로 넣는다.
-   표지는 여백 없이 A4 전체(풀 블리드) */
+   표지는 여백 없이 A4 전체(풀 블리드). 쪽 넘김 규칙은 references/typography-and-infographics.md 6절 */
 @page { size: A4; margin: 25mm 10mm; }
 @page cover { size: A4; margin: 0; }
 @media print {
@@ -192,11 +198,52 @@ mark { background: #FFE0A6; color: inherit; }
   .document { width: auto; margin: 0; transform: none; box-shadow: none; max-width: none; }
   .cover { page: cover; width: 210mm; height: 297mm; break-after: page; border: none; }
   .document-contents, .chapter { padding: 0; break-before: page; border: none !important; }
+  .document-contents { break-after: page; }
   .chapter > h2:first-of-type { margin-top: 0; }
-  h2, h3, h4, caption, .flow-step:has(+ .flow-step) { break-after: avoid; }
-  tr, figure, .note, .pending, pre, .flow-step { break-inside: avoid; }
-  thead { display: table-header-group; }
-  .table-wrap { overflow: visible; }
-  p, li { orphans: 2; widows: 2; }
   .search-hidden { display: block !important; }
+  .page-break { display: block; break-before: page; height: 0; }
+  .pb { break-before: page !important; }        /* print_pdf.py가 홀로 남은 제목에 붙인다 */
+
+  /* 목차 쪽 번호(print_pdf.py가 채운다) */
+  .document-contents nav a { align-items: baseline; break-inside: avoid; padding: 2.6pt 0; }
+  .document-contents nav a.toc2 { padding-left: 8mm; }
+  .document-contents nav a:has(+ a.toc2) { break-after: avoid; }
+  .document-contents nav a .toc-pg { display: inline; margin-left: auto; padding-left: 6mm; color: var(--ink); font-weight: 400; font-style: normal; min-width: 0; }
+
+  /* 제목·표 제목: 바로 아래 내용이 적어도 몇 줄은 같은 쪽에 온다.
+     break-after: avoid는 다음이 표·흐름이면 듣지 않는 때가 있어, 안 보이는 높이를 음수 여백으로 겹쳐 자리를 미리 잡는다. */
+  h2, h3, h4, .cap-t { break-after: avoid; break-inside: avoid; }
+  h3::after, h4::after, .cap-t::after { content: ""; display: block; height: var(--keep, 24mm); margin-bottom: calc(-1 * var(--keep, 24mm)); }
+  .cap-t::after { --keep: 18mm; }
+  h3 { --keep: 30mm; }
+  h4 { --keep: 26mm; }
+
+  /* 표: 행은 안 잘리고, 머리행은 쪽마다 되풀이, 첫 행은 머리행에 붙고 마지막 행은 홀로 넘어가지 않는다.
+     (처음 두 행을 묶으면 긴 행에서 크롬이 행을 갈라 버려 쓰지 않는다) */
+  .table-wrap { overflow: visible; }
+  thead { display: table-header-group; break-after: avoid; }
+  tr { break-inside: avoid; }
+  tbody tr:first-child { break-before: avoid; }
+  tbody tr:last-child:not(:first-child) { break-before: avoid; }
+  .keep { break-inside: avoid; }
+  /* 한두 줄 때문에 쪽이 늘어난 장은 print_pdf.py가 tight를 붙여 조금 당긴다 */
+  .tight th, .tight td { padding-top: 3.6pt; padding-bottom: 3.6pt; }
+  .tight p, .tight li, .tight ul, .tight ol { margin-bottom: 4.5pt; }
+
+  /* 그림·상자·흐름: 통째로 */
+  figure, .figure-pair, .data-grid > div, .note, .pending, pre, .flow-step, .sequence li { break-inside: avoid; }
+  figcaption { break-before: avoid; }
+  figure img { break-after: avoid; }
+  .flow { display: block; }
+  .flow-step { margin: 0 0 4pt; }
+  .flow-step:first-child:not(:last-child) { break-after: avoid; }
+  .flow-step:last-child:not(:first-child) { break-before: avoid; }
+
+  /* 글: 문단 앞뒤 두 줄, 목록은 앞 문장·첫 항목·끝 항목이 홀로 남지 않게 */
+  p, li { orphans: 3; widows: 3; }
+  p:has(+ ul), p:has(+ ol), p.lead { break-after: avoid; }
+  div:has(> p:last-child):has(+ .table-wrap), div:has(> p:last-child):has(+ .cap-t), div:has(> p:last-child):has(+ .flow) { break-after: avoid; }
+  li:first-child:not(:last-child) { break-after: avoid; }
+  li:last-child:not(:first-child) { break-before: avoid; }
+  li { break-inside: avoid; }
 }

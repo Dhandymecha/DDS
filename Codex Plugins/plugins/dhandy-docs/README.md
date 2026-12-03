@@ -8,18 +8,20 @@
 |---|---|
 | `references/` | 공통 규칙, 글자·간격·인포그래픽 기준(`typography-and-infographics.md`), 원고 md 꼴, `doc.json` 항목 |
 | `word/` | 기준본 `reference-v1.12.docx`, 스타일 가이드, 빌드(`build_word.py`)·Word 구조 QA |
-| `html/` | CSS·템플릿, 빌드(`build_html.py`), PDF 인쇄(`print_pdf.py`), 인포그래픽 도구(`infographic.py`) |
+| `html/` | CSS·템플릿, 빌드(`build_html.py`), PDF 인쇄(`print_pdf.py`), 인포그래픽 도구(`infographic.py`, `infosvg.py`) |
 | `excel/` | 견적서 기준본·규칙, WBS 기준본, md 표 → xlsx |
 | `pptx/` | PPT 작성 규칙. 회사 PPT 템플릿 파일은 공개 저장소에 올리지 않으므로 사내 공유 폴더에서 `pptx/assets/`에 넣어 쓴다 |
-| `qa/` | 표지 풀 블리드 검사, 고객 문서 글자 검사, 그림 해상도·높이 검사 |
+| `qa/` | 표지 풀 블리드 검사, HTML PDF 쪽 넘김 검사, 고객 문서 글자 검사, 그림 해상도·높이 검사 |
 | `skills/dhandy-ppt-html/` | PPT 디자인 기반 16:9 HTML 셸·빌더·장표 검수 지침 |
+| `skills/dhandy-writing/` | 한국어 문체 기준(AI 문체·번역투 걷어내기)과 원고 검사 `check_writing.py` |
 
 ## 필요한 것
 
 - Python 3.11 이상, `pymupdf`, `matplotlib`(인포그래픽), Pretendard 글꼴
-- Word PDF는 Windows Word 데스크톱, HTML PDF는 Microsoft Edge
+- Word PDF는 Windows Word 데스크톱, HTML PDF는 Playwright(chromium) 권장, 없으면 Microsoft Edge
 
 ## 버전
 
+- 1.2.0 (2026-12-03) · 문체 기준 스킬 dhandy-writing 추가. HTML→PDF 쪽 넘김 자동 맞춤과 검사(`check_pagebreak.py`), 인포그래픽 SVG 블록(`infosvg.py`), 문서 관리 쪽(`control`), 행간 조정.
 - 1.1.0 (2026-11-24) · PPT(HTML) 스킬 추가. 브라우저 장표 탐색 및 16:9 인쇄를 지원합니다.
 - 1.0.0 (2026-11-24): 첫 등록. Word·HTML 글자·간격·색 통일, 인쇄 머리말·바닥글, 인포그래픽 규칙과 도구, 제목 쪽 끝 홀로 남음 방지, 그림 높이 150 mm 제한, 장 번호 주황.

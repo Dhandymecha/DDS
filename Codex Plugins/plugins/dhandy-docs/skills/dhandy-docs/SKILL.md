@@ -1,6 +1,6 @@
 ---
 name: dhandy-docs
-description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·사양서·위험성평가서·SOP·수행계획서·URS·FAT 문서)를 Word+PDF로, 내부 열람 문서를 웹 HTML로, 견적서·WBS·대응표를 Excel로, 제안서·발표 자료를 PPT 또는 16:9 발표용 HTML로 만든다. 하나의 md 원고에서 Word와 HTML을 함께 뽑고, Word와 일반 문서 HTML은 A4 전체를 채우고, 발표 자료는 16:9로 만든다. "문서 만들어", "제출용으로", "Word로", "PDF로", "HTML 문서", "엑셀로", "견적서", "WBS", "제안서", "PPT", "발표 자료", "단디메카 양식" 요청에 쓴다. 예전 dhandy-doc-style·artifact-template-word·artifact-template-dhandy·dhandy-ppt-builder·artifact-template-excel-wbs를 이 스킬이 묶는다.
+description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·사양서·위험성평가서·SOP·수행계획서·URS·FAT 문서)를 Word+PDF로, 내부 열람 문서를 웹 HTML로, 견적서·WBS·대응표를 Excel로, 제안서·발표 자료를 PPT 또는 16:9 발표용 HTML로 만든다. 하나의 md 원고에서 Word와 HTML을 함께 뽑고, 표지는 어느 형식이든 A4 전체를 채운다(풀 블리드). 발표 자료는 16:9로 만든다. "문서 만들어", "제출용으로", "Word로", "PDF로", "HTML 문서", "엑셀로", "견적서", "WBS", "제안서", "PPT", "발표 자료", "단디메카 양식" 요청에 쓴다. 예전 dhandy-doc-style·artifact-template-word·artifact-template-dhandy·dhandy-ppt-builder·artifact-template-excel-wbs를 이 스킬이 묶는다.
 ---
 
 # 단디메카 문서 통합 스킬
@@ -14,6 +14,7 @@ description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·
 | 누가 · 어떻게 읽나 | 형식 | 도구 |
 |---|---|---|
 | 고객에게 제출, 인쇄·결재·보관 | **Word + PDF** (기본) | `word/scripts/build_word.py` |
+| 사용자가 HTML로 만들고 PDF로 제출하라고 함 | **HTML → PDF**(Word 없음, `"control": true`) | `build_html.py`, `print_pdf.py` |
 | 사내·고객이 화면에서 찾아 읽음, 문서 묶음 전환·검색 | **웹 HTML** (+ 필요하면 PDF) | `html/scripts/build_html.py`, `print_pdf.py` |
 | 같은 내용을 제출본과 열람본 둘 다 | **같은 md로 Word와 HTML 둘 다** | 위 둘을 차례로 |
 | 견적서 | Excel 견적 기준본 + 고객용 PDF | `excel/quote/` (quote-rules.md) |
@@ -36,19 +37,19 @@ description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·
 ## 3. 표지는 풀 블리드가 기본
 
 - Word PDF: 기준본 표지 도형(왼쪽 띠)이 종이 위·아래·왼쪽 끝까지 닿는다. Word 데스크톱으로 내보낸다(`render.ps1`).
-- HTML PDF: `@page cover { margin: 0 }`로 표지 쪽만 여백 없이, 본문 쪽은 18/13 mm 여백. Edge 헤드리스(`print_pdf.py`).
+- HTML PDF: `@page cover { margin: 0 }`로 표지 쪽만 여백 없이, 본문 쪽은 위·아래 25 mm, 좌우 10 mm 여백. Chromium(Playwright, 없으면 Edge) 출력(`print_pdf.py`).
 - 둘 다 `qa/check_cover.py`가 띠가 세 끝에 닿는지, 폭이 25~40 mm인지, A4인지 확인한다. 통과하지 않으면 배포하지 않는다.
 
 ## 4. 공통 규칙(모든 형식)
 
 `references/common-rules.md`를 따른다. 요점:
 - 고객 문서에 내부 ID(AP-, OI-, DEC-, E0-, D-11xx, 커밋), 사람 이름, AI·세션 언급을 넣지 않는다. 작성자는 "단디메카".
-- 문장은 humanize-korean·unslop 기준. 대시(—)·"핵심은"·번역투를 쓰지 않는다. '원천'이라는 말은 쓰지 않는다.
+- 문장은 `dhandy-writing` 스킬 기준으로 쓰고, 다 쓴 뒤 그 스킬의 `check_writing.py`를 돌린다. 대시(—)·"핵심은"·번역투를 쓰지 않는다. '원천'이라는 말은 쓰지 않는다.
 - 문서번호 `DM-<종류>-<프로젝트>-<일련>`(예: DM-RA-PRJ-001, DM-SOP-PRJ-001). 버전은 프로젝트 버전 체계(v주.부.패치).
 - 실측·사양·계산·추정을 구분해 적는다. 확인 전 사항은 '협의 필요'·'시운전 확인' 같은 상태 낱말로 표시한다.
 - 날짜 `2026. 11. 23.`, 수치와 단위 사이 한 칸(`0.3 MPa`).
 - 표: ID·번호·코드 열은 줄바꿈 금지, 상태 열은 상태 색.
-- 글자·간격·색·들여쓰기·인포그래픽은 `references/typography-and-infographics.md` 하나로 Word·HTML이 같은 값을 쓴다(본문 11 pt·행간 1.14배(CSS 1.36)·뒤 6 pt, 제목 16/14/12 pt, 표 9 pt, 캡션 10 pt, 색 #111111·#6F6F6F·#C9C9C9·#F2F2F2, 장 번호만 주황). 그림 안 글자는 인쇄 크기 8 pt(범례 7 pt) 이상, 그림 높이 150 mm 이하.
+- 글자·간격·색·들여쓰기·인포그래픽은 `references/typography-and-infographics.md` 하나로 Word·HTML이 같은 값을 쓴다(본문 11 pt·행간 1.14배(CSS 1.5)·뒤 6 pt, 제목 16/14/12 pt, 표 9 pt, 캡션 10 pt, 색 #111111·#6F6F6F·#C9C9C9·#F2F2F2, 장 번호만 주황). 그림 안 글자는 인쇄 크기 8 pt(범례 7 pt) 이상, 그림 높이 150 mm 이하.
 
 ## 5. 절차
 
@@ -63,9 +64,10 @@ description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·
 
 ### 웹 HTML
 1. 같은 md·doc.json으로 `python -I SKILL_DIR/html/scripts/build_html.py 본문.md doc.json 결과.html` (md 여러 개는 `a.md;b.md`).
-2. PDF가 필요하면 `python -I SKILL_DIR/html/scripts/print_pdf.py 결과.html`.
-3. 1440·390 폭에서 가로 넘침 0, 검색·목차 이동·콘솔 오류 0을 확인한다.
-4. 손으로 HTML을 짤 때는 `html/assets/template.html`과 `dhandy-doc.css`를 쓰고, 로고는 `assets/brand/dhandy_logo.png`(원본, 색 바꾸지 않음).
+2. `python -I SKILL_DIR/html/scripts/print_pdf.py 결과.html`로 PDF를 뽑아 쪽 넘김을 확인한다. PDF를 배포하지 않는 HTML도 한 번은 뽑아 본다. 홀로 남은 제목 앞 쪽 나눔, 조금 커서 밀린 그림 맞춤, 목차 쪽 번호를 자동으로 넣고 `check_cover.py`·`check_pagebreak.py`를 돌린다(`references/typography-and-infographics.md` 6절). Playwright(chromium)가 있어야 자동 맞춤이 되고, 없으면 Edge로 뽑기만 한다.
+3. 전 쪽을 그림으로 훑고, 1440·390 폭에서 가로 넘침 0, 검색·목차 이동·콘솔 오류 0을 확인한다.
+4. 순서·비교·등급·안전 기능 흐름은 ` ```infographic ` 블록으로 그려 인포그래픽을 최대한 쓴다(`references/md-format.md`, `references/typography-and-infographics.md` 7절).
+5. 손으로 HTML을 짤 때는 `html/assets/template.html`과 `dhandy-doc.css`를 쓰고, 로고는 `assets/brand/dhandy_logo.png`(원본, 색 바꾸지 않음).
 
 ### Excel
 - 견적서: `excel/quote/quote-rules.md` 절차 그대로(기준본 `reference.xlsx` 복사 → openpyxl로 채움 → Excel로 PDF → `vector_pdf_line_safe.py`). 고객 PDF에 인건비 시트를 넣지 않는다.
@@ -79,7 +81,7 @@ description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·
 
 ## 6. 끝내기 전 확인
 
-- 형식별 검사 통과: Word QA failures 0, 표지 검사 통과, 글자 검사 0건(또는 남긴 이유).
+- 형식별 검사 통과: Word QA failures 0, 표지 검사 통과, HTML PDF는 쪽 넘김 검사 실패 0, 글자 검사 0건(또는 남긴 이유).
 - 개정이면 이전 판과 바뀐 곳을 표로 보고. 이전 판 파일은 이력 폴더로 옮기고 덮어쓰지 않는다.
 - 결과 파일 경로와 형식, 돌린 검사, 남은 사항을 짧게 보고한다. 고객 제출 파일은 SendUserFile로 보낸다.
 
@@ -92,12 +94,12 @@ assets/brand/dhandy_logo.png            원본 로고(해시 d9695e6080ea…)
 word/assets/  reference-v1.12.docx · style-guide.md · preview.png
 word/scripts/ build_word.py · gen.py · render.ps1 · qa_word_template.py · update_table_contract.py
 html/assets/  dhandy-doc.css · template.html · dhandy_logo.png
-html/scripts/ build_html.py · flow.py · print_pdf.py · infographic.py(단계 흐름 그림 PNG, 인쇄 pt 기준)
+html/scripts/ build_html.py · flow.py · infosvg.py(인포그래픽 SVG) · print_pdf.py · infographic.py(단계 흐름 그림 PNG, 인쇄 pt 기준)
 excel/quote/  reference.xlsx · quote-rules.md · finalize_template.ps1 · vector_pdf_line_safe.py · reference.native.pdf
 excel/wbs/    reference-wbs.xlsx
 excel/scripts/md_tables_to_xlsx.py
 pptx/         README.md · template-style-notes.md · assets/dhandy-presentation-template-f-251031.pptx
-qa/           check_cover.py · check_text.py · check_figure.py(그림 해상도·높이)
+qa/           check_cover.py · check_pagebreak.py(쪽 넘김) · check_text.py · check_figure.py(그림 해상도·높이)
 ```
 
 작성: 2026-11-23 · 근거: 관리자 지시("스킬을 통합해주고 Word 뽑는 스킬을 베이스로 Html로 만들던 스킬과 결합", "통합 문서스킬안에 word, 엑셀등 다양한 기능", "WORD PDF로 만들 땐 html처럼 표지가 풀화면으로 나오게 기본", "제안서 스킬이랑 다 통합").
