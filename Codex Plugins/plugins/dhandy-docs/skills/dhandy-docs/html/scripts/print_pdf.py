@@ -48,7 +48,14 @@ else:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1000, "height": 1400})
         pg.goto(html.as_uri(), wait_until="load", timeout=120000)
-        pg.evaluate("async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => 0))) }")
+        broken = pg.evaluate("""async () => {
+            await document.fonts.ready;
+            const images = [...document.images];
+            await Promise.allSettled(images.map(img => img.decode()));
+            return images.filter(img => !img.naturalWidth).map(img => img.alt || '(설명 없음)');
+        }""")
+        if broken:
+            sys.exit("그림을 열 수 없습니다: " + ", ".join(broken))
         # 종이 폭(190 mm)에서 넘치는 표·글이 있는지
         pg.emulate_media(media="print"); pg.set_viewport_size({"width": 718, "height": 1000})
         over = pg.evaluate(r"""() => [...document.querySelectorAll('.chapter table, .chapter pre, .chapter img, .chapter .flow-step')]

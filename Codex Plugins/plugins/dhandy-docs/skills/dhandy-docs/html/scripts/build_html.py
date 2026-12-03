@@ -51,7 +51,13 @@ srcs = [pathlib.Path(p) for p in sys.argv[1].split(";")]
 meta = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
 out = pathlib.Path(sys.argv[3])
 
-CSS = re.sub(r"/\*.*?\*/", "", (SKILL / "html" / "assets" / "dhandy-doc.css").read_text(encoding="utf-8"), flags=re.S)   # 주석(내부 메모)은 문서에 넣지 않는다
+font_dir = SKILL / "assets" / "fonts" / "pretendard"
+font_license = (font_dir / "OFL.txt").read_text(encoding="utf-8")
+CSS = re.sub(r"/\*.*?\*/", "", (SKILL / "html" / "assets" / "dhandy-doc.css").read_text(encoding="utf-8"), flags=re.S)
+for font_name in ("Pretendard-Regular.woff2", "Pretendard-Bold.woff2"):
+    font_url = "data:font/woff2;base64," + base64.b64encode((font_dir / font_name).read_bytes()).decode()
+    CSS = CSS.replace("../../assets/fonts/pretendard/" + font_name, font_url)
+CSS = "/* Pretendard v1.3.9\n" + font_license + "\n*/\n" + CSS
 def uri(p, mime=None):
     b = pathlib.Path(p).read_bytes()
     q = meta.get("jpeg") if "meta" in globals() else None      # doc.json "jpeg": 90 → 큰 PNG 그림(0.4 MB 넘음)을 JPEG로 넣어 PDF를 가볍게
@@ -61,7 +67,13 @@ def uri(p, mime=None):
         im = Image.open(io.BytesIO(b)).convert("RGBA")
         bg = Image.new("RGB", im.size, "white"); bg.paste(im, mask=im.getchannel("A"))
         buf = io.BytesIO(); bg.save(buf, "JPEG", quality=int(q), optimize=True, subsampling=0); b = buf.getvalue()
-    mime = mime or ("image/jpeg" if b[:2] == b"\xff\xd8" else "image/png")
+    if mime is None:
+        if pathlib.Path(p).suffix.lower() == ".svg":
+            mime = "image/svg+xml"
+        elif b[:2] == b"\xff\xd8":
+            mime = "image/jpeg"
+        else:
+            mime = "image/png"
     return f"data:{mime};base64," + base64.b64encode(b).decode()
 LOGO = uri(SKILL / "assets" / "brand" / "dhandy_logo.png")
 FILL = {"ok": ("확정", "충족", "적합", "수용", "완료", "있음"),
@@ -226,7 +238,7 @@ def convert(md_text, base, cno, counters):
             flush()
             lab, txt = (m.group(1), m.group(2)) if m else ("중요", ln[2:])
             blocks.append(f'<div class="note"><strong>{lab}</strong>{inline(txt)}</div>'); i += 1; continue
-        m = re.match(r"!\[(.*?)\]\((.*?)\)(\{wide\})?", ln)
+        m = re.match(r"!\[(.*?)\]\((.*?)\)\s*(\{wide\})?", ln)
         if m:
             flush(); counters["f"] += 1
             from urllib.parse import unquote

@@ -1,6 +1,21 @@
 /* 단디메카 문서 스타일 (웹 문서) · 구조 기준: CURECA Prep 장비 기술문서(HDS) 사이트(2026-11-09 관리자 지정)
    글자·간격·색 기준: Word 기준본 reference-v1.12 (references/typography-and-infographics.md). 인쇄하면 Word판과 같은 값이 나온다.
    구조: 왼쪽 흰 목차(로고·문서 전환·검색·장 목록) + 회색 바탕 위 A4 폭 흰 종이(표지 → 목차 → 장) */
+/* Pretendard v1.3.9, SIL OFL 1.1. build_html.py embeds this file and its license. */
+@font-face {
+  font-family: 'DDS Pretendard';
+  src: url('../../assets/fonts/pretendard/Pretendard-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DDS Pretendard';
+  src: url('../../assets/fonts/pretendard/Pretendard-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+}
 :root {
   /* Word 기준본과 같은 값 */
   --orange: #F04A17; --ink: #111111; --muted: #6F6F6F; --line: #C9C9C9; --soft: #F2F2F2; --tint: #FFF2EC;
@@ -15,7 +30,7 @@
   --dd-warning-text: #79421C; --dd-warning-fill: #FFF4E8;
   /* 기구 도식·인포그래픽 역할색 */
   --dd-mech-context: #AEB7C2; --dd-mech-drive: #4779A8; --dd-mech-contact: #F04A17; --dd-mech-sensor: #419385; --dd-mech-aux: #9B82B8;
-  --dd-font: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --dd-font: 'DDS Pretendard', Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }

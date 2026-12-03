@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `dhandy-word-template` | 단디메카 Word 표준 포맷 기반 문서 생성 | `$artifact-template-word` | `1.0.0+codex.20260723080508` |
 | `dhandy-excel-quote-template` | 단디메카 Excel 견적서 표준 포맷 기반 견적서·PDF 생성 | `$artifact-template-dhandy` | `1.0.3+codex.20260723122714` |
-| `dhandy-docs` | Word·PDF, 웹 HTML, Excel 표·견적·WBS, PPT와 16:9 HTML 발표 | `$dhandy-docs`, `$dhandy-ppt-html` | `1.1.0` |
+| `dhandy-docs` | HTML·PDF 제출 문서, Excel 표·견적·WBS, 16:9 HTML 발표 | `$dhandy-docs`, `$dhandy-writing`, `$dhandy-ppt-html` | `1.3.1` |
 
 ## 디렉터리 구조
 
