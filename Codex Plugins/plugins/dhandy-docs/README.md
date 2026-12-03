@@ -1,6 +1,6 @@
 # dhandy-docs (단디메카 문서 통합)
 
-하나의 md 원고와 `doc.json`으로 Word·PDF와 웹 HTML을 같은 서식으로 만든다. Excel 표·견적서·WBS와 PPT 작성 규칙과 16:9 HTML 발표 양식도 함께 들어 있다. 사용법은 `skills/dhandy-docs/SKILL.md`.
+모든 문서는 md 원고와 `doc.json`에서 HTML로 만들고, 제출본은 그 HTML을 PDF로 변환한다. Word는 고객이 편집 파일을 요구할 때만 같은 원고에서 뽑는다. Excel 표·견적서·WBS와 PPT 작성 규칙과 16:9 HTML 발표 양식도 함께 들어 있다. 사용법은 `skills/dhandy-docs/SKILL.md`.
 
 ## 들어 있는 것
 
@@ -22,6 +22,7 @@
 
 ## 버전
 
+- 1.3.0 (2026-12-03) · 기본 형식을 HTML → PDF로 변경. 발표 자료도 16:9 HTML → PDF. Word·pptx는 요청 때만, 견적·WBS는 Excel 유지.
 - 1.2.0 (2026-12-03) · 문체 기준 스킬 dhandy-writing 추가. HTML→PDF 쪽 넘김 자동 맞춤과 검사(`check_pagebreak.py`), 인포그래픽 SVG 블록(`infosvg.py`), 문서 관리 쪽(`control`), 행간 조정.
 - 1.1.0 (2026-11-24) · PPT(HTML) 스킬 추가. 브라우저 장표 탐색 및 16:9 인쇄를 지원합니다.
 - 1.0.0 (2026-11-24): 첫 등록. Word·HTML 글자·간격·색 통일, 인쇄 머리말·바닥글, 인포그래픽 규칙과 도구, 제목 쪽 끝 홀로 남음 방지, 그림 높이 150 mm 제한, 장 번호 주황.

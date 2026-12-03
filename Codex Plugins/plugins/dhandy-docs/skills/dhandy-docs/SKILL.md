@@ -1,6 +1,6 @@
 ---
 name: dhandy-docs
-description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·사양서·위험성평가서·SOP·수행계획서·URS·FAT 문서)를 Word+PDF로, 내부 열람 문서를 웹 HTML로, 견적서·WBS·대응표를 Excel로, 제안서·발표 자료를 PPT 또는 16:9 발표용 HTML로 만든다. 하나의 md 원고에서 Word와 HTML을 함께 뽑고, 표지는 어느 형식이든 A4 전체를 채운다(풀 블리드). 발표 자료는 16:9로 만든다. "문서 만들어", "제출용으로", "Word로", "PDF로", "HTML 문서", "엑셀로", "견적서", "WBS", "제안서", "PPT", "발표 자료", "단디메카 양식" 요청에 쓴다. 예전 dhandy-doc-style·artifact-template-word·artifact-template-dhandy·dhandy-ppt-builder·artifact-template-excel-wbs를 이 스킬이 묶는다.
+description: 단디메카 문서 통합 스킬. 모든 문서(보고서·사양서·위험성평가서·SOP·수행계획서·URS·FAT 문서·제안서·내부 문서)는 HTML로 만들고, 제출·배포본은 그 HTML을 PDF로 변환해 낸다. 발표 자료는 16:9 HTML에서 PDF로 뽑는다. Word(docx)·PPT(pptx)는 고객이 편집 파일을 요구할 때만 같은 md에서 만든다. 견적서·WBS·대응표는 Excel. 표지는 A4 전체를 채운다(풀 블리드). "문서 만들어", "제출용으로", "Word로", "PDF로", "HTML 문서", "엑셀로", "견적서", "WBS", "제안서", "PPT", "발표 자료", "단디메카 양식" 요청에 쓴다. 예전 dhandy-doc-style·artifact-template-word·artifact-template-dhandy·dhandy-ppt-builder·artifact-template-excel-wbs를 이 스킬이 묶는다.
 ---
 
 # 단디메카 문서 통합 스킬
@@ -13,31 +13,34 @@ description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·
 
 | 누가 · 어떻게 읽나 | 형식 | 도구 |
 |---|---|---|
-| 고객에게 제출, 인쇄·결재·보관 | **Word + PDF** (기본) | `word/scripts/build_word.py` |
-| 사용자가 HTML로 만들고 PDF로 제출하라고 함 | **HTML → PDF**(Word 없음, `"control": true`) | `build_html.py`, `print_pdf.py` |
-| 사내·고객이 화면에서 찾아 읽음, 문서 묶음 전환·검색 | **웹 HTML** (+ 필요하면 PDF) | `html/scripts/build_html.py`, `print_pdf.py` |
-| 같은 내용을 제출본과 열람본 둘 다 | **같은 md로 Word와 HTML 둘 다** | 위 둘을 차례로 |
+**기본은 HTML이다.** 문서는 모두 HTML로 만들고, 내보낼 때는 그 HTML을 PDF로 변환한다. 원본은 늘 HTML(과 그 md 원고)이고 PDF는 변환 결과다. PDF를 고칠 일이 생기면 원고를 고쳐 HTML부터 다시 뽑는다.
+
+| 누가 · 어떻게 읽나 | 형식 | 도구 |
+|---|---|---|
+| 고객에게 제출, 인쇄·결재·보관 | **HTML → PDF** (기본, `"control": true`로 문서 관리 쪽 포함) | `build_html.py`, `print_pdf.py` |
+| 사내·고객이 화면에서 찾아 읽음, 문서 묶음 전환·검색 | **웹 HTML** (+ PDF) | `html/scripts/build_html.py`, `print_pdf.py` |
+| 제안서·발표·완료 보고 | **16:9 HTML → PDF** | [dhandy-ppt-html](../dhandy-ppt-html/SKILL.md) |
+| 고객이 편집 가능한 Word 파일을 요구함 | 같은 md로 Word(docx) 추가 | `word/scripts/build_word.py` |
+| 고객이 pptx 파일을 요구함 | PPT 기준본(16:9) | `pptx/` (README.md) |
 | 견적서 | Excel 견적 기준본 + 고객용 PDF | `excel/quote/` (quote-rules.md) |
 | 일정·WBS | Excel WBS 기준본 | `excel/wbs/` |
 | 여럿이 같이 고치는 표(대응표·확인 목록·BOM 정리) | Excel 표 | `excel/scripts/md_tables_to_xlsx.py` |
-| 제안서·발표·완료 보고 | PPT 기준본(16:9) | `pptx/` (README.md) |
-| PPT(HTML)·브라우저 발표·16:9 HTML 장표 | HTML 발표 자료(16:9) | [dhandy-ppt-html](../dhandy-ppt-html/SKILL.md) |
 | 관리자가 휴대폰으로 고를 결정·시안 | 화이트보드 + 이미지(PNG) | 문서 스킬 대상 아님 |
 
-형식이 둘 이상 맞으면 받는 사람이 실제로 여는 쪽을 고른다. 고객 제출 묶음 안에서는 형식을 섞지 않는다(위험성평가서가 Word면 SOP도 Word).
+Word·pptx는 요청이 있을 때만 만든다. 이때도 HTML·PDF가 기준이고 Word는 같은 md에서 뽑은 편집용 사본이다. 견적서·WBS는 수식과 기준본 서식이 있어 Excel로 둔다.
 
 ## 2. 서로 보완하는 방식
 
-- **원고는 md 하나**: 같은 md·같은 `doc.json`을 Word 빌더와 HTML 빌더가 함께 읽는다. 문구를 고치면 둘 다 다시 뽑는다. md 꼴은 `references/md-format.md`.
-- **Word가 기준, HTML이 따라간다**: 표지 띠(폭 30.9 mm, 같은 그라데이션)·문서번호·표 9 pt 규칙·상태 색·ID 열 줄바꿈 금지를 HTML에도 같은 값으로 적용했다.
-- **HTML이 주는 것**: 왼쪽 목차·문서 전환·본문 검색, mermaid 흐름을 번호 단계 블록으로. Word에서는 같은 흐름이 같은 번호의 단계 목록으로 나온다.
-- **Word가 주는 것**: 결재·개정 이력 표, 머리말·바닥글, 자동 목차·쪽 번호, 내장 글꼴(외부 편집용).
+- **원고는 md 하나**: 같은 md·같은 `doc.json`을 HTML 빌더가 읽고, Word가 필요하면 Word 빌더도 같은 원고를 읽는다. md 꼴은 `references/md-format.md`.
+- **HTML이 기준**: 표지 띠(폭 30.9 mm, 회사 Word 기준본과 같은 그라데이션)·문서번호·표 9 pt 규칙·상태 색·ID 열 줄바꿈 금지를 HTML이 갖고, Word 사본은 기준본 값으로 맞춘다.
+- **HTML이 주는 것**: 왼쪽 목차·문서 전환·본문 검색, 인포그래픽 SVG, mermaid 흐름을 번호 단계 블록으로.
+- **PDF 변환이 주는 것**: 문서 관리 쪽(작성·검토·승인, 개정 이력), 머리말·바닥글, 목차 쪽 번호, 쪽 넘김 자동 맞춤(`print_pdf.py`).
 - **표는 Excel로도**: 문서 속 표를 그대로 시트로 뽑아 고객·협력사와 같이 고칠 수 있다.
 
 ## 3. 표지는 풀 블리드가 기본
 
-- Word PDF: 기준본 표지 도형(왼쪽 띠)이 종이 위·아래·왼쪽 끝까지 닿는다. Word 데스크톱으로 내보낸다(`render.ps1`).
-- HTML PDF: `@page cover { margin: 0 }`로 표지 쪽만 여백 없이, 본문 쪽은 위·아래 25 mm, 좌우 10 mm 여백. Chromium(Playwright, 없으면 Edge) 출력(`print_pdf.py`).
+- HTML PDF(기본): `@page cover { margin: 0 }`로 표지 쪽만 여백 없이, 본문 쪽은 위·아래 25 mm, 좌우 10 mm 여백. Chromium(Playwright, 없으면 Edge) 출력(`print_pdf.py`).
+- Word 사본을 만들 때: 기준본 표지 도형(왼쪽 띠)이 종이 위·아래·왼쪽 끝까지 닿는다.
 - 둘 다 `qa/check_cover.py`가 띠가 세 끝에 닿는지, 폭이 25~40 mm인지, A4인지 확인한다. 통과하지 않으면 배포하지 않는다.
 
 ## 4. 공통 규칙(모든 형식)
@@ -53,35 +56,36 @@ description: 단디메카 문서 통합 스킬. 고객 제출 문서(보고서·
 
 ## 5. 절차
 
-### Word + PDF (고객 제출)
-1. 원고 `본문.md`와 `doc.json`을 만든다(`references/doc-json.md`, 예시 `references/doc.example.json`).
-2. `python -I SKILL_DIR/word/scripts/build_word.py 본문.md doc.json 결과.docx`
-   - md → docx(기준본 reference-v1.12 복사본에 채움) → Word로 PDF·쪽 번호 → 목차 쪽 번호 채워 다시 → 최종 PDF
-   - 이어서 Word 구조 QA(`qa_word_template.py`), 표지 풀 블리드 검사, 글자 검사를 돌린다. 하나라도 실패하면 고친다.
-3. 전 쪽을 그림으로 훑어 잘림·겹침·빈 쪽을 본다(PyMuPDF로 쪽 PNG).
-4. Word가 없는 환경이면 `--no-pdf`로 docx만 만들고 "PDF·시각 검사는 Word 환경에서 남음"이라고 보고한다.
-5. 세부 서식 규칙은 `word/assets/style-guide.md`(기준본 v1.12 가이드). 기준본 파일은 고치지 않는다.
+### HTML → PDF (기본, 모든 문서)
+1. 원고 `본문.md`와 `doc.json`을 만든다(`references/doc-json.md`, 예시 `references/doc.example.json`). 고객 제출본은 `"control": true`로 문서 관리 쪽(기본정보·작성 검토 승인·개정 이력)을 넣는다.
+2. `python -I SKILL_DIR/html/scripts/build_html.py 본문.md doc.json 결과.html` (md 여러 개는 `a.md;b.md`).
+3. `python -I SKILL_DIR/html/scripts/print_pdf.py 결과.html`로 PDF로 변환한다. 화면 열람용 HTML도 한 번은 뽑아 쪽 넘김을 본다. 홀로 남은 제목 앞 쪽 나눔, 조금 커서 밀린 그림 맞춤, 목차 쪽 번호를 자동으로 넣고 `check_cover.py`·`check_pagebreak.py`를 돌린다(`references/typography-and-infographics.md` 6절). Playwright(chromium)가 있어야 자동 맞춤이 되고, 없으면 Edge로 뽑기만 한다.
+4. PDF 전 쪽을 그림으로 훑어 잘림·겹침·빈 쪽을 보고, HTML은 1440·390 폭에서 가로 넘침 0, 검색·목차 이동·콘솔 오류 0을 확인한다.
+5. 순서·비교·등급·안전 기능 흐름은 ` ```infographic ` 블록으로 그려 인포그래픽을 최대한 쓴다(`references/md-format.md`, `references/typography-and-infographics.md` 7절).
+6. 손으로 HTML을 짤 때는 `html/assets/template.html`과 `dhandy-doc.css`를 쓰고, 로고는 `assets/brand/dhandy_logo.png`(원본, 색 바꾸지 않음).
+7. 내보내는 파일은 PDF다. HTML은 원본으로 함께 보관한다.
 
-### 웹 HTML
-1. 같은 md·doc.json으로 `python -I SKILL_DIR/html/scripts/build_html.py 본문.md doc.json 결과.html` (md 여러 개는 `a.md;b.md`).
-2. `python -I SKILL_DIR/html/scripts/print_pdf.py 결과.html`로 PDF를 뽑아 쪽 넘김을 확인한다. PDF를 배포하지 않는 HTML도 한 번은 뽑아 본다. 홀로 남은 제목 앞 쪽 나눔, 조금 커서 밀린 그림 맞춤, 목차 쪽 번호를 자동으로 넣고 `check_cover.py`·`check_pagebreak.py`를 돌린다(`references/typography-and-infographics.md` 6절). Playwright(chromium)가 있어야 자동 맞춤이 되고, 없으면 Edge로 뽑기만 한다.
-3. 전 쪽을 그림으로 훑고, 1440·390 폭에서 가로 넘침 0, 검색·목차 이동·콘솔 오류 0을 확인한다.
-4. 순서·비교·등급·안전 기능 흐름은 ` ```infographic ` 블록으로 그려 인포그래픽을 최대한 쓴다(`references/md-format.md`, `references/typography-and-infographics.md` 7절).
-5. 손으로 HTML을 짤 때는 `html/assets/template.html`과 `dhandy-doc.css`를 쓰고, 로고는 `assets/brand/dhandy_logo.png`(원본, 색 바꾸지 않음).
+### Word 사본 (고객이 편집 파일을 요구할 때만)
+1. 위와 같은 md·doc.json으로 `python -I SKILL_DIR/word/scripts/build_word.py 본문.md doc.json 결과.docx`.
+   - md → docx(기준본 reference-v1.12 복사본에 채움) → Word로 PDF·쪽 번호 → 목차 쪽 번호 채워 다시
+   - Word 구조 QA(`qa_word_template.py`), 표지 풀 블리드 검사, 글자 검사를 돌린다.
+2. 고객에게 주는 PDF는 HTML에서 변환한 것을 쓴다. Word에서 뽑은 PDF는 확인용이다.
+3. Word가 없는 환경이면 `--no-pdf`로 docx만 만든다.
+4. 세부 서식 규칙은 `word/assets/style-guide.md`(기준본 v1.12 가이드). 기준본 파일은 고치지 않는다.
 
 ### Excel
 - 견적서: `excel/quote/quote-rules.md` 절차 그대로(기준본 `reference.xlsx` 복사 → openpyxl로 채움 → Excel로 PDF → `vector_pdf_line_safe.py`). 고객 PDF에 인건비 시트를 넣지 않는다.
 - WBS: `excel/wbs/reference-wbs.xlsx`를 복사해 표지 정보만 채운다. 수식·조건부 서식·간트를 지우지 않는다.
 - 표 묶음: `python -I SKILL_DIR/excel/scripts/md_tables_to_xlsx.py 본문.md doc.json 결과.xlsx` (Pretendard 9 pt, 머리행 회색, 상태 색, ID 열 줄바꿈 금지, A4 인쇄 설정).
 
-### PPT(제안서·발표)
-- PPT(HTML) 또는 16:9 HTML을 요청하면 [dhandy-ppt-html](../dhandy-ppt-html/SKILL.md)의 셸을 사용한다.
-- `pptx/README.md`를 따른다. 기준본 `pptx/assets/dhandy-presentation-template-f-251031.pptx`를 복사해 슬라이드를 복제·편집한다. 새 빈 프레젠테이션에서 다시 그리지 않는다.
+### 발표 자료(제안서·발표)
+- 기본은 [dhandy-ppt-html](../dhandy-ppt-html/SKILL.md)의 16:9 HTML 셸로 만들고 PDF로 뽑는다.
+- 고객이 pptx 파일을 요구할 때만 `pptx/README.md`를 따른다. 기준본 `pptx/assets/dhandy-presentation-template-f-251031.pptx`를 복사해 슬라이드를 복제·편집한다. 새 빈 프레젠테이션에서 다시 그리지 않는다.
 - 제안서는 문제 → 제안 → 범위 → 일정 → 기대 효과 → 다음 단계 흐름. 다른 고객용이면 기존 고객의 이름·사양 값·도면·가격을 옮기지 않는다.
 
 ## 6. 끝내기 전 확인
 
-- 형식별 검사 통과: Word QA failures 0, 표지 검사 통과, HTML PDF는 쪽 넘김 검사 실패 0, 글자 검사 0건(또는 남긴 이유).
+- 검사 통과: 표지 검사 통과, 쪽 넘김 검사 실패 0, 글자 검사 0건(또는 남긴 이유), Word 사본을 만들었으면 Word QA failures 0.
 - 개정이면 이전 판과 바뀐 곳을 표로 보고. 이전 판 파일은 이력 폴더로 옮기고 덮어쓰지 않는다.
 - 결과 파일 경로와 형식, 돌린 검사, 남은 사항을 짧게 보고한다. 고객 제출 파일은 SendUserFile로 보낸다.
 
@@ -103,3 +107,4 @@ qa/           check_cover.py · check_pagebreak.py(쪽 넘김) · check_text.py 
 ```
 
 작성: 2026-11-23 · 근거: 관리자 지시("스킬을 통합해주고 Word 뽑는 스킬을 베이스로 Html로 만들던 스킬과 결합", "통합 문서스킬안에 word, 엑셀등 다양한 기능", "WORD PDF로 만들 땐 html처럼 표지가 풀화면으로 나오게 기본", "제안서 스킬이랑 다 통합").
+개정: 2026-12-03 · 근거: 사용자 지시("기본적으로 모든문서는 html 기반으로 만들고 변환만 pdf로"). Word·pptx는 요청 때만, 견적·WBS는 Excel 유지.
