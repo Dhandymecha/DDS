@@ -299,7 +299,7 @@ if meta.get("control"):
         body = "".join("<tr>" + "".join(f"<{tg}>{c}</{tg}>" for tg, c in r) + "</tr>" for r in (rows[1:] if hdr else rows))
         head = "<thead><tr>" + "".join(f"<{tg}>{c}</{tg}>" for tg, c in rows[0]) + "</tr></thead>" if hdr else ""
         return f'<div class="table-wrap keep"><table>{g}{head}<tbody>{body}</tbody></table></div>'
-    A, V = meta.get("author", "단디메카"), meta.get("version", "")
+    A, V = meta.get("author", "국형주"), meta.get("version", "")
     th, td = (lambda x: ("th", x)), (lambda x: ("td", inline(x)))
     info = tab((12, 32, 18, 38), [[th("문서명"), td(meta["title"]), th("문서번호"), td(meta["docno"])],
                                   [th("작성자") if meta.get("org", A) != A else th("작성부서"), td(f'{A} ({meta["org"]})' if meta.get("org", A) != A else A), th("버전"), td(V)],
@@ -311,7 +311,7 @@ if meta.get("control"):
                [[td(h[0]), td(h[1]), td(A), td(h[2])] for h in meta.get("history", [])])
     control_html = (f'<section class="document-contents document-control" id="control"><h2>문서 관리</h2>'
                     f'{cap("문서 기본정보")}{info}{cap("작성·검토·승인")}{sign}{cap("개정 이력")}{hist}</section>')
-cover_meta = [("작성일", meta.get("date", "")), ("작성", meta.get("author", "단디메카")), ("문서번호", meta["docno"]),
+cover_meta = [("작성일", meta.get("date", "")), ("작성", meta.get("author", "국형주")), ("문서번호", meta["docno"]),
               ("버전", meta.get("version", "")), ("배포", meta.get("distribution", ""))]
 cover_meta = "".join(f"<div><span>{a}</span><strong>{esc(b)}</strong></div>" for a, b in cover_meta if b)
 title = meta.get("cover_title", meta["title"])

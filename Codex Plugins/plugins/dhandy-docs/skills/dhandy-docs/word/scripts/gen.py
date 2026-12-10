@@ -35,7 +35,7 @@ def title_rpr(t):
 def build_replace(m):
     if "replace" in m:                      # 예전 meta.json(위험성평가서) 그대로 지원
         return m["replace"]
-    ver, author = m.get("version", "v1.0.0"), m.get("author", "단디메카")
+    ver, author = m.get("version", "v1.0.0"), m.get("author", "국형주")
     cover_title = m.get("cover_title", m["title"])
     hist = (m.get("history") or [[ver, m.get("date", ""), "최초 작성"]])[0]
     return [
