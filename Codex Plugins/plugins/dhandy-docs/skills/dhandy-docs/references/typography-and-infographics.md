@@ -65,7 +65,7 @@ Word 값 하나로 통일한다. HTML도 같은 값을 쓴다.
 
 ### 4.2 글자
 - 그림 안 글자는 인쇄 크기에서 8 pt 이상(라벨), 7 pt 이상(범례·축 눈금). 180 mm 폭 2,400 px 그림이면 글꼴 크기 8 pt = 약 38 px, 7 pt = 약 33 px다. STEP 렌더 그림은 라벨 42 px·범례 36 px 이상으로 만든다(30 px면 인쇄 시 약 6 pt로 작다).
-- 글꼴은 Pretendard 하나. 굵기는 Regular와 Bold만.
+- 글꼴은 Pretendard 하나. 굵기는 Regular와 Bold만. 인포그래픽·SVG·PNG·STEP 렌더 라벨·차트까지 예외 없이 Pretendard로 쓴다. SVG는 루트에 `font-family="Pretendard, sans-serif"`를 넣고, PNG·matplotlib·렌더 도구는 Pretendard가 설치돼 있는지 먼저 확인한다(없으면 맑은 고딕 등으로 바뀌므로 그리지 말고 설치부터). 다 그린 뒤 PDF 글꼴 목록(pdffonts 등)에 Pretendard 외 글꼴이 없는지 확인한다.
 - 라벨은 명사형으로 짧게(`U3 캡퍼·분주`). 문장 설명은 그림 밖 본문이나 캡션에 쓴다.
 
 ### 4.3 색

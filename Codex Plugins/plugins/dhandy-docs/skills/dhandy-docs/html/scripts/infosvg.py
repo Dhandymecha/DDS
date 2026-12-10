@@ -47,7 +47,7 @@ def arrow(x0, y0, x1, y1):
 
 
 def svg(body, h, label):
-    return f'<svg viewBox="0 0 {W} {h:.0f}" width="180mm" role="img" aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg">{body}</svg>'
+    return f'<svg viewBox="0 0 {W} {h:.0f}" width="180mm" font-family="Pretendard, sans-serif" role="img" aria-label="{html.escape(label)}" xmlns="http://www.w3.org/2000/svg">{body}</svg>'
 
 
 def row_boxes(items, x0, y0, width, gap, label_no=True, tag=False):

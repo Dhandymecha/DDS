@@ -15,7 +15,7 @@ Word·HTML·Excel 빌더가 함께 읽는다. 예시는 `doc.example.json`.
 | `docno` | 예 | 모두 | `DM-<종류>-<프로젝트>-<일련>` |
 | `version` |  | 모두 | v주.부.패치 |
 | `date` |  | 모두 | `2026. 11. 23.` |
-| `author` |  | 모두 | 기본 `단디메카` |
+| `author` |  | 모두 | 기본 `국형주` |
 | `distribution` |  | HTML 표지 | `고객 제출용` / `검토용` |
 | `header_title` |  | Word 머리말·Excel | 머리말용 짧은 문서명 |
 | `short_title` |  | HTML 목차·끝줄 | 짧은 이름 |
