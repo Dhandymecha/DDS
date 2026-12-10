@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "reference": "../assets/reference.xlsx",
+  "sheets": {
+    "cover": {
+      "name": "1. 견적서",
+      "print_area": "A1:M50",
+      "content_columns": "B:L",
+      "summary": {
+        "header_row": 24,
+        "first_row": 25,
+        "last_row": 33,
+        "code": "B:C",
+        "item": "D:F",
+        "basis": "G:I",
+        "amount": "J:L"
+      },
+      "final_amount": "G35:L36",
+      "korean_amount": "G37:L37",
+      "vat_amount": "G38:L38",
+      "logo": {"left_pt": 30.75, "top_pt": 35.0},
+      "stamp": {"left_pt": 680.5, "top_pt": 36.0}
+    },
+    "detail": {
+      "name": "2. 상세견적",
+      "print_area": "A1:K47",
+      "customer_table": "B:J",
+      "internal_analysis_start_column": "L",
+      "first_data_row": 11,
+      "last_total_row": 41
+    },
+    "labor": {
+      "name": "3. 인건비 기준",
+      "print_area": "A1:H25",
+      "rates": {
+        "junior": {"cell": "D10", "amount": 350000},
+        "intermediate": {"cell": "D11", "amount": 400000},
+        "senior": {"cell": "D12", "amount": 450000}
+      }
+    }
+  },
+  "page_setup": {
+    "paper_size": 9,
+    "orientation": 1,
+    "order": 1,
+    "margins_pt": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0,
+      "header": 0,
+      "footer": 0
+    },
+    "cover": {"fit_wide": 1, "fit_tall": 1, "center_horizontal": false},
+    "detail": {"fit_wide": 1, "fit_tall": 1, "center_horizontal": false},
+    "labor": {"fit_wide": 1, "fit_tall": 1, "center_horizontal": true}
+  },
+  "typography_pt": [28, 18, 10, 9],
+  "customer_pdf_sheets": ["1. 견적서", "2. 상세견적"]
+}

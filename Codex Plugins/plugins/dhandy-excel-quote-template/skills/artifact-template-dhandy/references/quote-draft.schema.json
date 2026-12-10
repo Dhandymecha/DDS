@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dhandy.co.kr/schemas/quote-draft.schema.json",
+  "title": "Dhandy quotation review draft",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workflow",
+    "quote",
+    "client",
+    "project",
+    "categories",
+    "charges"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "workflow": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "enum": ["draft", "approved"]
+        },
+        "approved_hash": {
+          "type": ["string", "null"]
+        },
+        "approved_at": {
+          "type": ["string", "null"]
+        },
+        "approved_by": {
+          "type": ["string", "null"]
+        },
+        "delivery_format": {
+          "type": ["string", "null"],
+          "enum": ["html_pdf", "excel_pdf", null]
+        }
+      },
+      "additionalProperties": false
+    },
+    "quote": {
+      "type": "object",
+      "required": ["quote_no", "quote_date"],
+      "properties": {
+        "quote_no": {"type": "string"},
+        "quote_date": {"type": "string"},
+        "currency": {"type": "string", "default": "KRW"},
+        "vat_rate": {"type": "number", "minimum": 0, "default": 0.1},
+        "valid_days": {"type": "integer", "minimum": 1, "default": 60},
+        "target_supply_price": {"type": ["integer", "null"], "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "client": {
+      "type": "object",
+      "required": ["company", "recipient"],
+      "properties": {
+        "company": {"type": "string"},
+        "recipient": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "required": ["title", "scope"],
+      "properties": {
+        "title": {"type": "string"},
+        "scope": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "commercial": {
+      "type": "object",
+      "properties": {
+        "payment_terms": {"type": "string", "default": "별도 협의"},
+        "delivery": {"type": "string"},
+        "installation": {"type": "string"},
+        "notes": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "labor_rates": {
+      "type": "object",
+      "properties": {
+        "junior": {"type": "integer", "minimum": 0, "default": 350000},
+        "intermediate": {"type": "integer", "minimum": 0, "default": 400000},
+        "senior": {"type": "integer", "minimum": 0, "default": 450000}
+      },
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "basis", "items"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[0-9]{2}\\.[0-9]{2}$"},
+          "name": {"type": "string"},
+          "basis": {"type": "string"},
+          "declared_amount": {"type": ["integer", "null"], "minimum": 0},
+          "subcategories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["code", "name", "basis", "item_codes"],
+              "properties": {
+                "code": {"type": "string", "pattern": "^[0-9]{2}\\.[0-9]{2}$"},
+                "name": {"type": "string"},
+                "basis": {"type": "string"},
+                "item_codes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {"type": "string", "pattern": "^[0-9]{2}\\.[0-9]{2}$"},
+                  "uniqueItems": true
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["code", "name", "basis", "unit", "quantity"],
+              "properties": {
+                "code": {"type": "string", "pattern": "^[0-9]{2}\\.[0-9]{2}$"},
+                "name": {"type": "string"},
+                "basis": {"type": "string"},
+                "unit": {"type": "string"},
+                "quantity": {"type": "number", "minimum": 0},
+                "unit_price": {"type": ["integer", "null"], "minimum": 0},
+                "labor_grade": {
+                  "type": ["string", "null"],
+                  "enum": ["junior", "intermediate", "senior", null]
+                },
+                "cost_type": {
+                  "type": ["string", "null"],
+                  "enum": ["재료비", "인건비", "경비", null]
+                },
+                "declared_amount": {"type": ["integer", "null"], "minimum": 0},
+                "note": {"type": ["string", "null"]}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "charges": {
+      "type": "object",
+      "required": ["management_rate", "profit_rate"],
+      "properties": {
+        "management_rate": {"type": "number", "minimum": 0},
+        "management_base_codes": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[0-9]{2}\\.[0-9]{2}$"},
+          "uniqueItems": true
+        },
+        "management_round_to": {"type": "integer", "minimum": 1, "default": 1},
+        "profit_rate": {"type": "number", "minimum": 0},
+        "profit_base": {
+          "enum": ["direct", "direct_plus_management", "management_base_plus_management"],
+          "default": "direct_plus_management"
+        },
+        "profit_round_to": {"type": "integer", "minimum": 1, "default": 1000},
+        "adjustment": {"type": "integer", "maximum": 0, "default": 0},
+        "negotiation": {"type": "integer", "maximum": 0, "default": 0}
+      },
+      "additionalProperties": false
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}
