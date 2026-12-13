@@ -112,10 +112,34 @@ Two execution paths. Pick by what the session actually has, and tell the user wh
 
 - Set all three worksheets to A4 portrait.
 - Set top, bottom, left, right, header, and footer print margins to `0` for edge-filling PDF output. Keep readable spacing through the worksheet layout itself rather than printer margins.
-- Keep the cover print range at `A1:M50` and at A4 proportions so the company footer reaches the physical bottom edge. Row `47` is the flexible spacer; calculate its height from the current print-range width instead of relying on a fixed value.
-- Fit the cover to one page wide by one page tall.
-- Fit the detail sheet to one page wide. For a single-page detail, fit it to one A4 portrait page; for longer quotations, repeat the gradient/footer treatment on every exported page and keep VAT, the disclaimer, and the final footer together on the last page.
-- Fit the labor-rate sheet to one page wide by one page tall for internal use.
+- Keep the cover print range at `A1:M50` so the company footer reaches the physical bottom edge. Row `39` is the flexible spacer; `finalize_template.ps1` sizes it.
+- Cover and labor sheet print on one A4 page each; the detail sheet prints one A4 page per page block, with VAT, the disclaimer, and the final footer together on the last block.
+- Scaling is a fixed zoom measured by `finalize_template.ps1`, never FitToPages, and there are no repeated title rows.
+
+### A4 page fit and page blocks
+
+Why pages did not fill A4: Excel paginates with the active printer's paper metrics. On a PC whose default printer cannot print A4 (for example `Solid Edge PS Printer`), Excel silently uses Letter, and FitToPages then picks a conservative zoom that leaves white strips on the right and bottom of every A4 page.
+
+`finalize_template.ps1` therefore:
+
+1. selects `Microsoft Print to PDF` for its own Excel session only (`-Printer` to override; the Windows default printer is not changed) and sets A4 portrait and zero margins;
+2. finds the largest whole-percent zoom at which the print width fits one page (reference: cover `76`, detail `76`, labor `88`);
+3. widens the blank margin columns (`A`/`M` cover, `A`/`K` detail, `A`/`H` labor) to the last pixel that still fits and stretches the top gradient to the new width;
+4. grows each page block's spacer row until one more step would spill, so the footer reaches the bottom edge;
+5. sets manual page breaks at the first row of every later block and fails if the page count differs from the block count (`-FitReportJson` records zoom, pages, and spacer heights).
+
+Detail page-block rule:
+
+- A page block is rows `1:10` on the first page, or 5 rows (gradient + table header) on later pages; then table rows; one spacer row; the 3 footer rows. The last block also holds DIRECT through VAT and the disclaimer.
+- Capacity at zoom 76 with 20 pt rows: first block about 46 table rows, middle blocks about 50, a last block that starts a new page about 38. Wrapped rows reduce this; the finalizer stops with an error naming the block that does not fit.
+- Split only before a major category row (`20.00`, `30.00`, ...):
+
+  ```powershell
+  add_detail_page_block.ps1 -Workbook <work.xlsx> -BreakBeforeRow <category row> -DetailLastRow <last footer row>
+  finalize_template.ps1 -Artifact <work.xlsx> -Output <out.xlsx> -NativePdf <out.native.pdf> -DetailLastRow <new last row> -DetailVatRow <VAT row> -DetailPageBreakRows <block first rows, e.g. 67> -FitReportJson <fit.json>
+  ```
+
+- Verify after every layout change: `python check_a4_fit.py <out.native.pdf> --expected-pages <1 + detail blocks> --preview-dir <dir>`. Every page must be A4 portrait with content touching all four edges within `1.5 pt` and no shape crossing a page's bottom edge; then inspect every preview PNG.
 - Export the customer PDF from sheets `1. 견적서` and `2. 상세견적` only, in that order. Never include `3. 인건비 기준` in the external PDF.
 - Native Excel PDF export can retain printer-driver hard margins even when every margin is zero. Post-process the exported PDF to remove those hard margins while preserving the A4 media box; do not describe a file as borderless until the rendered cover gradient touches the top/left/right edges and the company footer reaches the bottom edge.
 - Measure each native PDF page's non-white pixel bounds after every layout change and map that bounding box back to PDF points.

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -171,8 +173,12 @@ def main() -> None:
     parser.add_argument("output", type=Path)
     parser.add_argument("--pdftoppm", type=Path, required=True)
     parser.add_argument("--dpi", type=int, default=200)
+    parser.add_argument("--preview-dir", type=Path)
+    parser.add_argument("--report-json", type=Path)
+    parser.add_argument("--expected-pages", type=int, default=2)
     args = parser.parse_args()
 
+    preview_paths: list[str] = []
     with tempfile.TemporaryDirectory(prefix="quote-pdf-") as temp_name:
         temp = Path(temp_name)
         native_images = render_pdf(args.source, temp / "native", args.pdftoppm, args.dpi)
@@ -182,26 +188,57 @@ def main() -> None:
         final_images = render_pdf(args.output, temp / "final", args.pdftoppm, args.dpi)
         final_bboxes = [visible_bbox(path) for path in final_images]
         final_sizes = [Image.open(path).size for path in final_images]
+        if args.preview_dir:
+            args.preview_dir.mkdir(parents=True, exist_ok=True)
+            for index, image_path in enumerate(final_images, 1):
+                target = args.preview_dir / f"page-{index}.png"
+                shutil.copy2(image_path, target)
+                preview_paths.append(str(target.resolve()))
 
     native_metrics = rule_metrics(args.source)
     final_metrics = rule_metrics(args.output)
     compare_metrics(native_metrics, final_metrics)
 
     check = PdfReader(str(args.output))
-    if len(check.pages) != 2:
-        raise AssertionError(f"expected 2 pages, got {len(check.pages)}")
+    if len(check.pages) != args.expected_pages:
+        raise AssertionError(f"expected {args.expected_pages} pages, got {len(check.pages)}")
     if not all((page.extract_text() or "").strip() for page in check.pages):
         raise AssertionError("selectable text is missing")
     for bbox, size in zip(final_bboxes, final_sizes, strict=True):
-        if bbox != (0, 0, size[0], size[1]):
+        left, top, right, bottom = bbox
+        if max(left, top, size[0] - right, size[1] - bottom) > 1:
             raise AssertionError(f"page is not full bleed: bbox={bbox}, size={size}")
+
+    report_payload = {
+        "source": str(args.source.resolve()),
+        "output": str(args.output.resolve()),
+        "pages": len(check.pages),
+        "selectable_text": True,
+        "line_width_normalized": True,
+        "full_bleed": True,
+        "transforms": reports,
+        "native_rule_metrics": native_metrics,
+        "final_rule_metrics": final_metrics,
+        "final_bboxes": final_bboxes,
+        "preview_paths": preview_paths,
+    }
+    if args.report_json:
+        args.report_json.parent.mkdir(parents=True, exist_ok=True)
+        args.report_json.write_text(
+            json.dumps(report_payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
 
     for report in reports:
         print(report)
     print("native_rule_metrics=", native_metrics)
     print("final_rule_metrics=", final_metrics)
     print("final_bboxes=", final_bboxes)
-    print("pages=2 selectable_text=true line_width_normalized=true full_bleed=true")
+    if preview_paths:
+        print("preview_paths=", preview_paths)
+    if args.report_json:
+        print("report_json=", args.report_json)
+    print(f"pages={len(check.pages)} selectable_text=true line_width_normalized=true full_bleed=true")
 
 
 if __name__ == "__main__":
