@@ -51,9 +51,11 @@
       "header": 0,
       "footer": 0
     },
-    "cover": {"fit_wide": 1, "fit_tall": 1, "center_horizontal": false},
-    "detail": {"fit_wide": 1, "fit_tall": 1, "center_horizontal": false},
-    "labor": {"fit_wide": 1, "fit_tall": 1, "center_horizontal": true}
+    "export_printer": "Microsoft Print to PDF",
+    "scaling": "fixed zoom measured by scripts/finalize_template.ps1; never FitToPages",
+    "cover": {"zoom": 76, "pages": 1, "spacer_row": 39, "margin_columns": ["A", "M"], "center_horizontal": false},
+    "detail": {"zoom": 76, "page_block_rows": "1:47", "spacer_row": 44, "footer_rows": 3, "continuation_header_rows": 5, "margin_columns": ["A", "K"], "center_horizontal": false},
+    "labor": {"zoom": 88, "pages": 1, "margin_columns": ["A", "H"], "center_horizontal": true}
   },
   "typography_pt": [28, 18, 10, 9],
   "customer_pdf_sheets": ["1. 견적서", "2. 상세견적"]

@@ -60,9 +60,11 @@ Use only when `workflow.delivery_format` is `excel_pdf`.
 2. Load the spreadsheet capability and import `assets/reference.xlsx`.
 3. Preserve the three-sheet structure, formulas, shapes, print layout, and internal-analysis exclusion.
 4. Write approved data and formulas in batches. Avoid intermediate workbook rendering.
-5. Run `scripts/finalize_template.ps1` once to recalculate and export the native PDF.
-6. Run `scripts/vector_pdf_line_safe.py` once with `--preview-dir` and `--report-json`.
-7. Verify totals against `quote-review.summary.json`, scan formula errors, inspect every customer-facing preview page, and deliver the matching `.xlsx` and `.pdf`.
+5. If the detail list is longer than one A4 page, add page blocks with `scripts/add_detail_page_block.ps1`, splitting only before major category rows (rule and capacities: **A4 page fit and page blocks** in format-rules.md).
+6. Run `scripts/finalize_template.ps1` once with `-DetailLastRow`, `-DetailVatRow`, `-DetailPageBreakRows` (later block first rows) and `-FitReportJson`. It selects `Microsoft Print to PDF`, measures a fixed zoom, fills every page to the A4 edges, recalculates, and exports the native PDF. If it stops on a block that does not fit, move that break up to the previous major category and rerun.
+7. Run `python scripts/check_a4_fit.py <native.pdf> --expected-pages <n> --preview-dir <dir>` and fix any failure before continuing.
+8. Run `scripts/vector_pdf_line_safe.py` once with `--preview-dir` and `--report-json`.
+9. Verify totals against `quote-review.summary.json`, scan formula errors, inspect every customer-facing preview page, and deliver the matching `.xlsx` and `.pdf`.
 
 ## Shared calculation rules
 
@@ -92,4 +94,6 @@ Use only when `workflow.delivery_format` is `excel_pdf`.
 - HTML PDF exporter: `scripts/html_to_pdf.mjs`
 - Excel finalizer: `scripts/finalize_template.ps1`
 - Excel PDF normalizer: `scripts/vector_pdf_line_safe.py`
+- Detail page-block adder: `scripts/add_detail_page_block.ps1`
+- A4 fit checker: `scripts/check_a4_fit.py` (needs `pymupdf` and `Pillow`)
 - Retained workbook: `assets/reference.xlsx`
