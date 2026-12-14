@@ -1,5 +1,17 @@
 # PPT(제안서·발표·완료 보고)
 
+## 테마 선택(먼저 정한다)
+
+| 테마 | 기준본 | 쓰는 법 |
+|---|---|---|
+| 기존 디자인 | `assets/dhandy-presentation-template-f-251031.pptx`(사내 공유 폴더에서 복사) | 아래 '만드는 법' |
+| Lumen Light | `dhandy-ppt-template` 플러그인 `assets/dhandy-lumen.potx`의 마스터 Lumen Light | `$artifact-template-ppt`, `new_deck.py --theme lumen-light` |
+| Lumen Dark | 같은 파일의 마스터 Lumen Dark | `$artifact-template-ppt`, `new_deck.py --theme lumen-dark` |
+
+**Lumen**(루멘, 빛의 단위): 실험실의 빛 번짐 그래픽과 회사의 정밀함을 함께 담은 새 테마. 기존 디자인을 대체하지 않는다. 사용자가 테마를 말하지 않았으면 세 가지 중 무엇으로 할지 묻는다(기본값을 임의로 적용하지 않는다). Lumen 규칙은 그 플러그인의 `references/lumen-rules.md`.
+
+## 기존 디자인
+
 기준본: `assets/dhandy-presentation-template-f-251031.pptx` (16:9, 마스터 1·레이아웃 5·슬라이드 5). 스타일 요약은 `template-style-notes.md`.
 
 ## 만드는 법

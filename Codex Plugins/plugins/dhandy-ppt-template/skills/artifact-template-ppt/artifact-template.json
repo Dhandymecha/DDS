@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "kind": "presentation",
+  "reference": "assets/dhandy-lumen.potx",
+  "referenceDeck": "assets/dhandy-lumen-reference.pptx",
+  "preview": "assets/preview.png",
+  "themes": ["legacy", "lumen-light", "lumen-dark"]
+}
