@@ -1,0 +1,22 @@
+{
+  "name": "dhandy-ppt-template",
+  "version": "1.0.0",
+  "description": "단디메카 PPT 템플릿 플러그인: 기존 디자인(F_251031)과 새 테마 Lumen(Light·Dark, 한 파일 마스터 2개) 중 골라 편집 가능한 PowerPoint 발표 자료를 만든다",
+  "author": { "name": "주식회사 단디메카" },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "단디메카 PPT 템플릿 (Lumen)",
+    "shortDescription": "테마를 골라 단디메카 PowerPoint 발표 자료를 만듭니다.",
+    "longDescription": "Lumen(루멘, 빛의 단위)은 실험실의 빛 번짐 그래픽과 회사의 정밀함을 담은 단디메카 PPT 테마입니다. Lumen Light와 Lumen Dark 두 마스터가 한 템플릿에 있어 장마다 섞어 쓸 수 있고, 레이아웃 11종(표지·보고 순서·섹션·본문·카드 3·표·숫자·타임라인·2단 비교·이미지·마무리)의 글자는 모두 편집 가능한 자리 표시자입니다. 기존 디자인(F_251031)도 선택지로 유지합니다.",
+    "developerName": "주식회사 단디메카",
+    "category": "Productivity",
+    "capabilities": ["Write"],
+    "defaultPrompt": [
+      "단디메카 PPT 템플릿으로 회장님 보고 자료를 만들어줘.",
+      "Lumen Dark 테마로 성과 보고 PPT를 만들어줘.",
+      "Lumen Light로 만들고 표지와 숫자 장만 Dark로 바꿔줘."
+    ],
+    "brandColor": "#EB4F1B",
+    "screenshots": ["./assets/template-preview.png"]
+  }
+}

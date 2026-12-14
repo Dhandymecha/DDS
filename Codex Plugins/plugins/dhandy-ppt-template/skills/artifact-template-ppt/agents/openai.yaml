@@ -1,0 +1,7 @@
+interface:
+  display_name: "단디메카 PPT 템플릿 (기존 디자인 · Lumen)"
+  short_description: "Create 단디메카 PowerPoint decks with a chosen theme: legacy, Lumen Light or Lumen Dark"
+  icon_large: "./assets/preview.png"
+  default_prompt: "Use $artifact-template-ppt to create a new deck. Ask which theme (기존 디자인 / Lumen Light / Lumen Dark) if not given."
+policy:
+  allow_implicit_invocation: true

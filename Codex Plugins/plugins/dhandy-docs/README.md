@@ -10,7 +10,7 @@
 | `word/` | 기준본 `reference-v1.12.docx`, 스타일 가이드, 빌드(`build_word.py`)·Word 구조 QA |
 | `html/` | CSS·템플릿, 빌드(`build_html.py`), PDF 인쇄(`print_pdf.py`), 인포그래픽 도구(`infographic.py`, `infosvg.py`) |
 | `excel/` | 견적서 기준본·규칙, WBS 기준본, md 표 → xlsx |
-| `pptx/` | PPT 작성 규칙. 회사 PPT 템플릿 파일은 공개 저장소에 올리지 않으므로 사내 공유 폴더에서 `pptx/assets/`에 넣어 쓴다 |
+| `pptx/` | PPT 작성 규칙과 테마 선택(기존 디자인 / Lumen Light / Lumen Dark). 기존 회사 PPT 템플릿 파일은 공개 저장소에 올리지 않으므로 사내 공유 폴더에서 `pptx/assets/`에 넣어 쓴다. Lumen은 `dhandy-ppt-template` 플러그인 |
 | `qa/` | 표지 풀 블리드 검사, HTML PDF 쪽 넘김 검사, 고객 문서 글자 검사, 그림 해상도·높이 검사 |
 | `skills/dhandy-ppt-html/` | PPT 디자인 기반 16:9 HTML 셸·빌더·장표 검수 지침 |
 | `skills/dhandy-writing/` | 한국어 문체 기준(AI 문체·번역투 걷어내기)과 원고 검사 `check_writing.py` |
@@ -22,6 +22,7 @@
 
 ## 버전
 
+- 1.3.5 (2026-12-14) · PPT 테마 선택 추가: 기존 디자인 / Lumen Light / Lumen Dark. Lumen 템플릿은 `dhandy-ppt-template` 플러그인(`$artifact-template-ppt`). 기존 기준본은 그대로.
 - 1.3.0 (2026-12-03) · 기본 형식을 HTML → PDF로 변경. 발표 자료도 16:9 HTML → PDF. Word·pptx는 요청 때만, 견적·WBS는 Excel 유지.
 - 1.2.0 (2026-12-03) · 문체 기준 스킬 dhandy-writing 추가. HTML→PDF 쪽 넘김 자동 맞춤과 검사(`check_pagebreak.py`), 인포그래픽 SVG 블록(`infosvg.py`), 문서 관리 쪽(`control`), 행간 조정.
 - 1.1.0 (2026-11-24) · PPT(HTML) 스킬 추가. 브라우저 장표 탐색 및 16:9 인쇄를 지원합니다.
