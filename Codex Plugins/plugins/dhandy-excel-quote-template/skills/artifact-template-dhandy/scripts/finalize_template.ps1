@@ -430,7 +430,7 @@ try {
         $fitReport += Fit-SheetToA4 $labor 'H' 2.44 @(@{ First = 1; Last = 25; Spacer = 0 }) $MinSpacerPt
     }
 
-    # Company stamp: always on the cover, beside SUPPLIER INFORMATION,
+    # Company stamp: always on the cover, top right beside the OFFICIAL QUOTE block,
     # inside the print area. Re-add it from assets/company-stamp.png when an
     # earlier edition lost it, so a revised quotation never inherits a missing stamp.
     $stampPath = @((Join-Path $PSScriptRoot '..\assets\company-stamp.png'), (Join-Path $PSScriptRoot 'company-stamp.png')) |
@@ -447,9 +447,9 @@ try {
     }
     $stamp.Name = 'COMPANY_STAMP'
     $stamp.LockAspectRatio = -1
-    $stamp.Height = 40
-    $stamp.Left = $cover.Range('L20').Left + $cover.Range('L20').Width - $stamp.Width - 4
-    $stamp.Top = $cover.Range('G20').Top + 5
+    $stamp.Height = 34
+    $stamp.Left = $cover.Range('L5').Left + 22
+    $stamp.Top = $cover.Range('L5').Top + 3.75
 
     $excel.CalculateFullRebuild()
     $cover.Activate()

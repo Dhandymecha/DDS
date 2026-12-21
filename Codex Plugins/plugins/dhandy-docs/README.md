@@ -22,6 +22,7 @@
 
 ## 버전
 
+- 1.3.7 (2026-12-21) · 견적서 도장 위치를 표지 오른쪽 위 OFFICIAL QUOTE 묶음 옆(26pt)으로 되돌림.
 - 1.3.6 (2026-12-21) · 견적서 표지에 회사 도장 기본 포함(공급자 정보 옆), 도장·발행일 검수 항목과 수정 견적서 인계 주의 추가.
 - 1.3.5 (2026-12-14) · PPT 테마 선택 추가: 기존 디자인 / Lumen Light / Lumen Dark. Lumen 템플릿은 `dhandy-ppt-template` 플러그인(`$artifact-template-ppt`). 기존 기준본은 그대로.
 - 1.3.0 (2026-12-03) · 기본 형식을 HTML → PDF로 변경. 발표 자료도 16:9 HTML → PDF. Word·pptx는 요청 때만, 견적·WBS는 Excel 유지.

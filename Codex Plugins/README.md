@@ -7,8 +7,8 @@
 | 플러그인 | 용도 | 호출 스킬 | 현재 버전 |
 |---|---|---|---|
 | `dhandy-word-template` | 단디메카 Word 표준 포맷 기반 문서 생성 | `$artifact-template-word` | `1.0.0+codex.20260723080508` |
-| `dhandy-excel-quote-template` | 단디메카 Excel 견적서 표준 포맷 기반 견적서·PDF 생성 | `$artifact-template-dhandy` | `1.0.6+codex.20261221` |
-| `dhandy-docs` | HTML·PDF 제출 문서, Excel 표·견적·WBS, 16:9 HTML 발표 | `$dhandy-docs`, `$dhandy-writing`, `$dhandy-ppt-html` | `1.3.6` |
+| `dhandy-excel-quote-template` | 단디메카 Excel 견적서 표준 포맷 기반 견적서·PDF 생성 | `$artifact-template-dhandy` | `1.0.7+codex.20261221` |
+| `dhandy-docs` | HTML·PDF 제출 문서, Excel 표·견적·WBS, 16:9 HTML 발표 | `$dhandy-docs`, `$dhandy-writing`, `$dhandy-ppt-html` | `1.3.7` |
 | `dhandy-ppt-template` | PowerPoint 발표 자료: 테마 선택(기존 디자인 / Lumen Light / Lumen Dark) | `$artifact-template-ppt` | `1.0.0` |
 
 ## 디렉터리 구조
