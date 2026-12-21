@@ -29,5 +29,5 @@ node scripts/html_to_pdf.mjs <output-dir>/quotation.html <output-dir>/quotation.
 - HTML과 PDF의 최종 공급가 및 VAT 포함 금액이 검토 요약과 일치해야 한다.
 - PDF 텍스트가 선택 가능해야 한다.
 - 모든 미리보기 페이지에서 잘림, 겹침, 고아 분류 행, 불균일한 표 높이가 없어야 한다.
-- 표지 `SUPPLIER INFORMATION` 옆에 도장이 보여야 하고, 발행일이 이번 판 날짜여야 한다. `python scripts/check_stamp.py <pdf> --issue-date <YYYY-MM-DD>`로 확인한다.
+- 표지 오른쪽 위 `OFFICIAL QUOTE` 묶음 옆에 도장이 보여야 하고, 발행일이 이번 판 날짜여야 한다. `python scripts/check_stamp.py <pdf> --issue-date <YYYY-MM-DD>`로 확인한다.
 - 전달물은 `.html`과 `.pdf` 두 파일이며 Excel은 생성하지 않는다.

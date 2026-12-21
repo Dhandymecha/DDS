@@ -14,7 +14,7 @@ Create a quotation workbook from the retained company template. Preserve its for
 The retained reference workbook is the source of truth for the current reusable format. Apply these rules unless the user explicitly requests a project-specific exception:
 
 - Cover sheet: keep row `4` as a white `8 pt` spacer above the `OFFICIAL QUOTE` block and row `8` at `45 pt` to retain breathing room above the main `QUOTATION` title. Keep rows `5:7` at `12 pt` row height. Typography uses integer levels only: `28`, `18`, `10`, and `9 pt`.
-- Cover objects: position the logo at `Left 30.75 pt / Top 35 pt` after all row sizing is complete. The company stamp (`COMPANY_STAMP`, `company-stamp.png`, 40 pt, transparent) is mandatory and sits beside `SUPPLIER INFORMATION`, inside the print area: right edge at the right edge of `L20` minus 4 pt, top at `G20` top plus 5 pt. `finalize_template.ps1` places it and re-adds it from `company-stamp.png` (next to the script) if the workbook lost it. Do not move either object by changing row heights.
+- Cover objects: position the logo at `Left 30.75 pt / Top 35 pt` after all row sizing is complete. The company stamp (`COMPANY_STAMP`, `company-stamp.png`, 34 pt, transparent) is mandatory and sits at the top right, right of the `OFFICIAL QUOTE` block, inside the print area (`L5` left + 22 pt, `L5` top + 3.75 pt). `finalize_template.ps1` places it and re-adds it from `company-stamp.png` (next to the script) if the workbook lost it. Do not move either object by changing row heights.
 - Cover summary: use `B:L` with `Code B:C`, `Item D:F`, `Basis G:I`, and `Amount J:L`. Apply one indent level to left-aligned item/basis cells and right-aligned amount cells in body rows.
   - Keep all four summary-header labels centered. Use the English label `CODE` in the first header cell; the Korean `코드` glyph creates a false underline/stair-step artifact in Excel PDF rendering at this size. In body rows, keep code centered, item/basis left aligned, and amount right aligned.
   - Keep `B:C` unmerged in summary rows and use `Center Across Selection` for the code label. Numbered codes must be numeric values with `0.00` number format; reserve text values for `ADJ.` and `NEG.` only.
@@ -73,7 +73,7 @@ Two execution paths. Pick by what the session actually has, and tell the user wh
 - Preserve the top horizontal orange-to-dark gradient, aligned logo, and A4 bottom company bar.
 - Keep a modest white gap between the top gradient and the logo/OFFICIAL QUOTE block; do not crowd those elements against the gradient.
 - Keep row `4` as a white `8` pt spacer above the OFFICIAL QUOTE block, row `8` at `45` pt above the main QUOTATION title, and rows `5:7` at the same `12` pt height.
-- Position the logo and stamp as shapes with explicit coordinates after row sizing; never create their spacing by changing an unrelated cell height. In the retained reference, the logo is at `Left 30.75 / Top 35` pt and the stamp is beside the supplier block as described above.
+- Position the logo and stamp as shapes with explicit coordinates after row sizing; never create their spacing by changing an unrelated cell height. In the retained reference, the logo is at `Left 30.75 / Top 35` pt and the stamp is at the top right as described above.
 - Use `별도 협의` as the default payment condition unless the user supplies project-specific terms.
 - Set the cover cost-summary header and rows to `10` pt, with the black header row at `23` pt height and summary rows at `20` pt height.
 - Build the cover summary as `코드 | 항목 | 구성 기준 | 금액` using `B:C | D:F | G:I | J:L`. Use short customer-readable basis text rather than leaving the center of the table empty.
@@ -166,7 +166,7 @@ Preserve formulas, number formats, merged cells, dimensions, images, print areas
 
 Checklist before delivery (quotations DM-QT-TASS-003 and -004 went out without the stamp):
 
-1. 도장이 들어갔는지: cover has `COMPANY_STAMP` beside `SUPPLIER INFORMATION`.
+1. 도장이 들어갔는지: cover has `COMPANY_STAMP` at the top right beside `OFFICIAL QUOTE`.
 2. PDF 표지에 도장이 보이는지: look at page 1 of the final PDF, then run `python check_stamp.py <pdf> --issue-date <YYYY-MM-DD> --xlsx <xlsx>` (the checker lives in the `artifact-template-dhandy` plugin skill; with only this skill, check page 1 by eye).
 3. 발행일이 이번 판 날짜인지: the cover date cell is this edition's issue date.
 

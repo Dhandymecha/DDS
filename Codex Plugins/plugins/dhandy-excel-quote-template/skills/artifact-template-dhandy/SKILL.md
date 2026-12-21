@@ -68,18 +68,18 @@ Use only when `workflow.delivery_format` is `excel_pdf`.
 
 ## Stamp, issue date, and revised editions
 
-Every customer quotation carries the company stamp (`assets/company-stamp.png`, transparent PNG) on the cover beside `SUPPLIER INFORMATION`, inside the print area, and shows the issue date of this edition. Quotations DM-QT-TASS-003 and -004 shipped without the stamp; these checks exist so that cannot recur.
+Every customer quotation carries the company stamp (`assets/company-stamp.png`, transparent PNG) on the cover at the top right beside the `OFFICIAL QUOTE` / quote number / date block, inside the print area, and shows the issue date of this edition. Quotations DM-QT-TASS-003 and -004 shipped without the stamp; these checks exist so that cannot recur.
 
 Delivery checklist (all three must pass before the files go out):
 
-1. **도장 포함**: the stamp is on the cover. HTML path: `generate_customer_html.py` embeds it. Excel path: `finalize_template.ps1` places the shape `COMPANY_STAMP` (40 pt, beside the supplier block) and re-adds it from `assets/company-stamp.png` if the workbook lost it.
+1. **도장 포함**: the stamp is on the cover. HTML path: `generate_customer_html.py` embeds it. Excel path: `finalize_template.ps1` places the shape `COMPANY_STAMP` (34 pt, top right beside the OFFICIAL QUOTE block) and re-adds it from `assets/company-stamp.png` if the workbook lost it.
 2. **PDF 표지에 도장이 보임**: open page 1 of the final PDF preview and look at it; then run
 
    ```powershell
    python scripts/check_stamp.py <quotation.pdf> --issue-date <YYYY-MM-DD> [--xlsx <quotation.xlsx>]
    ```
 
-   It fails when the stamp image is missing, outside the page, or not beside `SUPPLIER INFORMATION`.
+   It fails when the stamp image is missing, outside the page, or not at the top right beside `OFFICIAL QUOTE`.
 3. **발행일 = 이번 판 날짜**: `quote.quote_date` in the draft (HTML) or the cover date cell (Excel) equals the date this edition is issued, and the same `--issue-date` passes the check above.
 
 Revised editions (번호를 올린 판, e.g. `-003` to `-004`):
