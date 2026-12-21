@@ -49,7 +49,7 @@ Use only when `workflow.delivery_format` is `html_pdf`. Read [references/html-ou
    node scripts/html_to_pdf.mjs <quotation.html> <quotation.pdf> --preview-dir <output-dir>/_preview
    ```
 
-3. Inspect every retained preview page. Verify page count, uniform detail-row heights, no clipping or overlap, selectable PDF text, and totals matching `quote-review.summary.json`.
+3. Inspect every retained preview page. Verify the stamp is visible on the cover, the issue date is this edition's date (`scripts/check_stamp.py`), page count, uniform detail-row heights, no clipping or overlap, selectable PDF text, and totals matching `quote-review.summary.json`.
 4. Deliver the matching `.html` and `.pdf`. Do not create or open Excel in this path.
 
 ## Phase 2B: Excel + PDF path
@@ -64,7 +64,30 @@ Use only when `workflow.delivery_format` is `excel_pdf`.
 6. Run `scripts/finalize_template.ps1` once with `-DetailLastRow`, `-DetailVatRow`, `-DetailPageBreakRows` (later block first rows) and `-FitReportJson`. It selects `Microsoft Print to PDF`, measures a fixed zoom, fills every page to the A4 edges, recalculates, and exports the native PDF. If it stops on a block that does not fit, move that break up to the previous major category and rerun.
 7. Run `python scripts/check_a4_fit.py <native.pdf> --expected-pages <n> --preview-dir <dir>` and fix any failure before continuing.
 8. Run `scripts/vector_pdf_line_safe.py` once with `--preview-dir` and `--report-json`.
-9. Verify totals against `quote-review.summary.json`, scan formula errors, inspect every customer-facing preview page, and deliver the matching `.xlsx` and `.pdf`.
+9. Run `python scripts/check_stamp.py <pdf> --issue-date <date> --xlsx <xlsx>`. Verify totals against `quote-review.summary.json`, scan formula errors, inspect every customer-facing preview page, and deliver the matching `.xlsx` and `.pdf`.
+
+## Stamp, issue date, and revised editions
+
+Every customer quotation carries the company stamp (`assets/company-stamp.png`, transparent PNG) on the cover beside `SUPPLIER INFORMATION`, inside the print area, and shows the issue date of this edition. Quotations DM-QT-TASS-003 and -004 shipped without the stamp; these checks exist so that cannot recur.
+
+Delivery checklist (all three must pass before the files go out):
+
+1. **도장 포함**: the stamp is on the cover. HTML path: `generate_customer_html.py` embeds it. Excel path: `finalize_template.ps1` places the shape `COMPANY_STAMP` (40 pt, beside the supplier block) and re-adds it from `assets/company-stamp.png` if the workbook lost it.
+2. **PDF 표지에 도장이 보임**: open page 1 of the final PDF preview and look at it; then run
+
+   ```powershell
+   python scripts/check_stamp.py <quotation.pdf> --issue-date <YYYY-MM-DD> [--xlsx <quotation.xlsx>]
+   ```
+
+   It fails when the stamp image is missing, outside the page, or not beside `SUPPLIER INFORMATION`.
+3. **발행일 = 이번 판 날짜**: `quote.quote_date` in the draft (HTML) or the cover date cell (Excel) equals the date this edition is issued, and the same `--issue-date` passes the check above.
+
+Revised editions (번호를 올린 판, e.g. `-003` to `-004`):
+
+- Start from `assets/reference.xlsx` or the approved JSON, not from the previous edition's PDF/XLSX. Copy only the changed content from the earlier edition.
+- Never inherit the earlier edition's issue date. Set `quote_no` and `quote_date` for the new edition, and ask the user for the date if it is unclear.
+- Never assume the earlier edition had its stamp. If you do reuse an earlier XLSX, run the finalizer (it restores a missing stamp) and the checklist above anyway.
+- Loading and saving a workbook with `openpyxl` drops shapes, and drops pictures when Pillow is missing. Rebuild through the finalizer and verify with `check_stamp.py`; do not trust the file just because it opened.
 
 ## Shared calculation rules
 
@@ -95,5 +118,7 @@ Use only when `workflow.delivery_format` is `excel_pdf`.
 - Excel finalizer: `scripts/finalize_template.ps1`
 - Excel PDF normalizer: `scripts/vector_pdf_line_safe.py`
 - Detail page-block adder: `scripts/add_detail_page_block.ps1`
+- Stamp / issue-date checker: `scripts/check_stamp.py` (needs `pymupdf`)
+- Company stamp: `assets/company-stamp.png`
 - A4 fit checker: `scripts/check_a4_fit.py` (needs `pymupdf` and `Pillow`)
 - Retained workbook: `assets/reference.xlsx`

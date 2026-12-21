@@ -15,7 +15,7 @@ Read this file only after the user approves the latest quotation review draft.
 - Print area: `A1:M50`, A4 portrait, one page wide and tall.
 - Keep columns `A` and `M` as equal white safety margins. Customer content stays in `B:L`; gradient and footer may extend through `A:M`.
 - Keep row `4` as an `8 pt` white spacer, rows `5:7` at `12 pt`, row `8` at `45 pt`, and row `34` as a `12 pt` separator.
-- Position logo at `Left 30.75 pt / Top 35 pt` and stamp at `Left 680.5 pt / Top 36 pt` after row sizing. Do not move shapes by changing row heights.
+- Position the logo at `Left 30.75 pt / Top 35 pt` after row sizing. The company stamp (`COMPANY_STAMP`, `company-stamp.png`, 40 pt, transparent) sits beside `SUPPLIER INFORMATION`: right edge at the right edge of `L20` minus 4 pt, top at `G20` top plus 5 pt. It is mandatory and must stay inside the print area; `finalize_template.ps1` places it and re-adds it if missing. Do not move shapes by changing row heights.
 - Keep the horizontal orange-to-dark gradient, aligned logo, `OFFICIAL QUOTE` block, main `QUOTATION` title, and A4 bottom footer.
 - Use `28 pt` for `QUOTATION`, `18 pt` for final amount, `10 pt` for section/table emphasis and Korean amount, and `9 pt` for body and notes.
 - Use `별도 협의` as the default payment condition unless the approved draft specifies another condition.
