@@ -83,6 +83,7 @@ Word·pptx는 요청이 있을 때만 만든다. 이때도 HTML·PDF가 기준�
 
 ### Excel
 - 견적서: `excel/quote/quote-rules.md` 절차 그대로(기준본 `reference.xlsx` 복사 → openpyxl로 채움 → Excel로 PDF → `vector_pdf_line_safe.py`). 고객 PDF에 인건비 시트를 넣지 않는다.
+  - 검수 3가지: ① 도장(`COMPANY_STAMP`, 표지 공급자 정보 옆)이 들어갔는지 ② PDF 표지에 도장이 보이는지 ③ 발행일이 이번 판 날짜인지. 수정 견적서(번호를 올린 판)는 이전 판의 발행일과 도장 누락을 물려받지 않게 기준본에서 새로 시작한다. 세부는 `excel/quote/quote-rules.md` 끝 절.
 - WBS: `excel/wbs/reference-wbs.xlsx`를 복사해 표지 정보만 채운다. 수식·조건부 서식·간트를 지우지 않는다.
 - 표 묶음: `python -I SKILL_DIR/excel/scripts/md_tables_to_xlsx.py 본문.md doc.json 결과.xlsx` (Pretendard 9 pt, 머리행 회색, 상태 색, ID 열 줄바꿈 금지, A4 인쇄 설정).
 

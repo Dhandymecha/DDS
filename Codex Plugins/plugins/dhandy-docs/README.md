@@ -22,6 +22,7 @@
 
 ## 버전
 
+- 1.3.6 (2026-12-21) · 견적서 표지에 회사 도장 기본 포함(공급자 정보 옆), 도장·발행일 검수 항목과 수정 견적서 인계 주의 추가.
 - 1.3.5 (2026-12-14) · PPT 테마 선택 추가: 기존 디자인 / Lumen Light / Lumen Dark. Lumen 템플릿은 `dhandy-ppt-template` 플러그인(`$artifact-template-ppt`). 기존 기준본은 그대로.
 - 1.3.0 (2026-12-03) · 기본 형식을 HTML → PDF로 변경. 발표 자료도 16:9 HTML → PDF. Word·pptx는 요청 때만, 견적·WBS는 Excel 유지.
 - 1.2.0 (2026-12-03) · 문체 기준 스킬 dhandy-writing 추가. HTML→PDF 쪽 넘김 자동 맞춤과 검사(`check_pagebreak.py`), 인포그래픽 SVG 블록(`infosvg.py`), 문서 관리 쪽(`control`), 행간 조정.

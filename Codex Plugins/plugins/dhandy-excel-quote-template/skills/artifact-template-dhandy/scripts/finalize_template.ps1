@@ -419,16 +419,37 @@ try {
         $detailBlocks += @{ First = $start; Last = $DetailLastRow; Spacer = $DetailLastRow - $FooterRows }
 
         $fitReport += Fit-SheetToA4 $cover 'M' 4.56 @(@{ First = 1; Last = 50; Spacer = $CoverSpacerRow }) $MinSpacerPt
-        # Columns before the logo and stamp may have changed width.
+        # Columns before the logo may have changed width.
         foreach ($shape in $cover.Shapes) {
             if ($shape.Type -ne 13) { continue }
+            if ($shape.Name -eq 'COMPANY_STAMP') { continue }
             if ($shape.TopLeftCell.Column -le 4) { $shape.Left = $cover.Range('B5').Left }
-            else { $shape.Left = $cover.Range('L5').Left + 22 }
         }
         $fitReport += Fit-SheetToA4 $detail 'K' 4.56 $detailBlocks $MinSpacerPt
         $labor = $outputBook.Worksheets.Item(3)
         $fitReport += Fit-SheetToA4 $labor 'H' 2.44 @(@{ First = 1; Last = 25; Spacer = 0 }) $MinSpacerPt
     }
+
+    # Company stamp: always on the cover, beside SUPPLIER INFORMATION,
+    # inside the print area. Re-add it from assets/company-stamp.png when an
+    # earlier edition lost it, so a revised quotation never inherits a missing stamp.
+    $stampPath = @((Join-Path $PSScriptRoot '..\assets\company-stamp.png'), (Join-Path $PSScriptRoot 'company-stamp.png')) |
+        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    $stamp = $null
+    foreach ($shape in $cover.Shapes) {
+        if ($shape.Type -ne 13) { continue }
+        if ($shape.Name -eq 'COMPANY_STAMP' -or $shape.TopLeftCell.Column -gt 4) { $stamp = $shape; break }
+    }
+    if ($null -eq $stamp) {
+        if (-not $stampPath) { throw "Company stamp image not found next to finalize_template.ps1" }
+        $stamp = $cover.Shapes.AddPicture((Resolve-Path -LiteralPath $stampPath).Path, 0, -1, 0, 0, 40, 40)
+        Write-Output 'Stamp was missing; re-added company-stamp.png.'
+    }
+    $stamp.Name = 'COMPANY_STAMP'
+    $stamp.LockAspectRatio = -1
+    $stamp.Height = 40
+    $stamp.Left = $cover.Range('L20').Left + $cover.Range('L20').Width - $stamp.Width - 4
+    $stamp.Top = $cover.Range('G20').Top + 5
 
     $excel.CalculateFullRebuild()
     $cover.Activate()

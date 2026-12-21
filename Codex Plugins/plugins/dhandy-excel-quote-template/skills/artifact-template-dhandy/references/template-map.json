@@ -19,7 +19,7 @@
       "korean_amount": "G37:L37",
       "vat_amount": "G38:L38",
       "logo": {"left_pt": 30.75, "top_pt": 35.0},
-      "stamp": {"left_pt": 680.5, "top_pt": 36.0}
+      "stamp": {"name": "COMPANY_STAMP", "asset": "assets/company-stamp.png", "height_pt": 40.0, "placement": "beside SUPPLIER INFORMATION: right edge of L20 minus 4 pt, top of G20 plus 5 pt", "required": true}
     },
     "detail": {
       "name": "2. 상세견적",
