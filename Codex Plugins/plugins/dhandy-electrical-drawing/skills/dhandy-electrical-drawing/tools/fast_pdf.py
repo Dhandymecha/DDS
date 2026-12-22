@@ -1,11 +1,11 @@
 r"""make_pdf.py의 빠른 판. 책을 묶음으로 나눠 Edge 여러 개로 인쇄하고 합친 뒤 쪽 링크를 다시 건다. 품질 검사는 make_pdf.check 그대로.
 Edge는 126 MB 한 파일 인쇄에 12분이 걸리지만 묶음마다 쓰는 사진만 넣으면 몇백 쪽도 몇 분 안에 끝난다.
-python fast_pdf.py <html> <pdf> [묶음 수 6]  """
+python fast_pdf.py <html> <pdf> [묶음 수. 비우면 60쪽까지 1, 넘으면 6]  """
 import json, re, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pymupdf
-sys.path.insert(0, '.')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
 import make_pdf as MP
 
 
@@ -26,11 +26,11 @@ def wait_pdf(p, limit=600):
     raise FileNotFoundError(f'Edge PDF 출력이 {limit}초 안에 끝나지 않음: {p}')
 
 
-def main(html, pdf, n=6):
-    t0 = time.time(); n = int(n); pdf = Path(pdf); s = Path(html).read_text(encoding='utf-8')
+def main(html, pdf, n=None):
+    t0 = time.time(); pdf = Path(pdf); s = Path(html).read_text(encoding='utf-8')
     i = s.index('<section class="pg">'); head = s[:i]
-    secs = re.findall(r'<section class="pg">.*?</section>', s[i:], re.S); k = -(-len(secs) // n)
-    ids = {}
+    secs = re.findall(r'<section class="pg">.*?</section>', s[i:], re.S); n = int(n) if n else 6 if len(secs) > 60 else 1; k = -(-len(secs) // n); n = -(-len(secs) // k)      # 빈 묶음은 만들지 않는다
+    ids = {}; edge = MP.find_edge()
     for j, x in enumerate(secs):
         for a in re.findall(r'\sid="([^"]+)"', x): ids.setdefault(a, j)   # 앵커 id → 전체 쪽 순서
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
@@ -40,7 +40,7 @@ def main(html, pdf, n=6):
             body = ''.join(part); own = set(re.findall(r'\sid="([^"]+)"', body))
             stub = ''.join(f'<i id="{t}" style="position:absolute;left:0;top:0;width:0;height:0"></i>' for t in sorted(set(re.findall(r'href="#([^"]+)"', body)) - own) if t in ids)   # 다른 묶음 앵커 자리표: 없으면 Edge가 링크를 버린다
             f = Path(d) / f'p{j}.html'; f.write_text(h + stub + '\n'.join(part) + '</body></html>', encoding='utf-8'); o = Path(d) / f'p{j}.pdf'
-            subprocess.run([str(MP.EDGE), '--headless=new', '--disable-gpu', f'--user-data-dir={Path(d) / f"e{j}"}', '--no-pdf-header-footer', f'--print-to-pdf={o}', f.as_uri()],
+            subprocess.run([str(edge), '--headless=new', '--disable-gpu', f'--user-data-dir={Path(d) / f"e{j}"}', '--no-pdf-header-footer', f'--print-to-pdf={o}', f.as_uri()],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
             return wait_pdf(o)
         with ThreadPoolExecutor(n) as ex: outs = list(ex.map(one, range(n)))

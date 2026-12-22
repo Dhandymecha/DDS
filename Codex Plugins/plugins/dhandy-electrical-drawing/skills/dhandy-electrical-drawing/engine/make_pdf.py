@@ -7,11 +7,18 @@
 3. 품질 검사: 도곽 밖 글자, 글자끼리 겹침, 글자를 지나는 선을 쪽별로 센다 → 품질검사.json.
 대상 PDF가 잠겨 있으면 같은 폴더에 '_새판' 이름으로 저장하고 알린다.
 """
-import json, os, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import pymupdf
 
-EDGE = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft/Edge/Application/msedge.exe'
+def find_edge():
+    """Edge 실행 파일: 환경 변수 EDGE_PATH → 기본 설치 자리 → PATH 순서로 찾는다."""
+    e = os.environ; c = [e.get('EDGE_PATH')] + [str(Path(e[k]) / 'Microsoft/Edge/Application/msedge.exe') for k in ('ProgramFiles(x86)', 'ProgramFiles', 'LOCALAPPDATA') if e.get(k)] + [shutil.which('msedge'), shutil.which('microsoft-edge')]
+    f = next((Path(x) for x in c if x and Path(x).is_file()), None)
+    if not f: raise SystemExit('Microsoft Edge를 찾지 못했다. 설치하거나 환경 변수 EDGE_PATH에 msedge.exe 경로를 준다')
+    return f
+
+
 FRAME = (3.0, 3.0, 1189.0, 841.0)   # 도곽 안쪽 (A3 1190.55 × 841.89 pt)
 
 
@@ -34,7 +41,7 @@ def wait_pdf(p, limit=600):
 
 def print_pdf(html, tmp):
     url = Path(html).resolve().as_uri()
-    subprocess.run([str(EDGE), '--headless=new', '--disable-gpu', f'--user-data-dir={Path(tmp).parent / "edge"}', '--no-pdf-header-footer', f'--print-to-pdf={tmp}', url],
+    subprocess.run([str(find_edge()), '--headless=new', '--disable-gpu', f'--user-data-dir={Path(tmp).parent / "edge"}', '--no-pdf-header-footer', f'--print-to-pdf={tmp}', url],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
     wait_pdf(tmp)
 

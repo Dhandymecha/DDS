@@ -36,6 +36,7 @@ python <스킬>/tools/run_checks.py out/도면.html         # PDF + 검사 전�
 | `part_pdf.py <html> <pdf> 3,5-7` | 고른 쪽만 빨리. 쪽 사이 링크는 끊긴다(확인용) |
 | `fast_pdf.py <html> <pdf> [묶음 수]` | 링크가 살아 있는 전체 PDF. 60쪽이 넘으면 묶음 6 |
 | `pagecrop.py <pdf> <폴더> [dpi]` · `cropx.py <pdf> <png> 쪽:x:y …` | 쪽 PNG · 부분 확대 |
+| `get_photo.py <형번> <주소 또는 파일> [--dir 사진] [--maker] [--list] [--pick n] [--page n] [--clip x0,y0,x1,y1] [--series 형번]` · `get_photo.py --csv 목록.csv` | 제품 사진을 받아 다듬고 출처를 적는다([05](05-part-notation.md)). 받지 못하면 종료 코드 1 |
 | `grepdoc.py <pdf> '정규식' …` | PDF 글 검색 |
 | `tdiff.py` · `tdiff2.py <옛> <새> <json>` | 글 차이(쪽 번호로 · 쪽 제목으로 짝) |
 | `lostl.py <옛> <새>` | 괄호가 사라지거나 짧아진 줄(값 손실) |

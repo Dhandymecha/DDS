@@ -95,7 +95,28 @@ def line_hits(page):
         a0, b0, a1, b1 = x0 + dx, y0 + dy, x1 - dx, y1 - dy
         if any(b0 < s_[1] < b1 and min(s_[0], s_[2]) < a1 and max(s_[0], s_[2]) > a0 for s_ in hs): hit.setdefault(txt[:40], ['가로선', round(x0), round(y0)])
         elif any(a0 < s_[0] < a1 and min(s_[1], s_[3]) < b1 and max(s_[1], s_[3]) > b0 for s_ in vs): hit.setdefault(txt[:40], ['세로선', round(x0), round(y0)])
+    for (x0, y0, x1, y1), vert, txt in runs(page):      # 글자와 글자 사이(빈칸 포함)로 가로질러 가는 선
+        if vert and any(y0 < s_[1] < y1 and min(s_[0], s_[2]) < x1 and max(s_[0], s_[2]) > x0 for s_ in hs): hit.setdefault(txt[:40], ['가로선', round(x0), round(y0)])
+        elif not vert and any(x0 < s_[0] < x1 and min(s_[1], s_[3]) < y1 and max(s_[1], s_[3]) > y0 for s_ in vs): hit.setdefault(txt[:40], ['세로선', round(x0), round(y0)])
     return hit
+
+
+def runs(page):
+    """글 묶음의 안쪽 상자: 양 끝 글자는 0.4 크기만큼, 줄 두께는 30 %씩 뺀다. 글자 크기의 0.6배 넘게 벌어진 곳은 다른 칸의 글로 보고 나눈다. 두 글자 이하는 기호 속 글자('I>')라 뺀다."""
+    out = []
+    for b in page.get_text('rawdict')['blocks']:
+        for ln in b.get('lines', []):
+            vert = abs(ln['dir'][0]) < 0.5; k = 1 if vert else 0
+            for s in ln['spans']:
+                cs = [c for c in s['chars'] if c['c'].strip()]; cs.sort(key=lambda c: c['bbox'][k]); g = []
+                for c in cs + [None]:
+                    if g and (c is None or c['bbox'][k] - g[-1]['bbox'][k + 2] > 0.6 * s['size']):
+                        x0, y0 = (min(q['bbox'][i] for q in g) for i in (0, 1)); x1, y1 = (max(q['bbox'][i] for q in g) for i in (2, 3)); e = 0.4 * s['size']; w = 0.3 * ((x1 - x0) if vert else (y1 - y0))
+                        r = (x0 + w, y0 + e, x1 - w, y1 - e) if vert else (x0 + e, y0 + w, x1 - e, y1 - w)
+                        if len(g) > 2 and r[2] > r[0] and r[3] > r[1]: out.append((r, vert, ''.join(q['c'] for q in g)))
+                        g = []
+                    if c: g.append(c)
+    return out
 
 
 def main(pdf, out=None):

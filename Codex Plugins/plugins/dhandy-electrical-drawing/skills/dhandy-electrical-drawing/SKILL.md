@@ -25,7 +25,7 @@ description: 단디메카 전장도면 작성 스킬. 전장도면(단선도 · 
 | [02](chapters/02-book-structure.md) | 쪽 순서 · 번호 · 식별 코드 · 도곽 |
 | [03](chapters/03-typography-tables.md) | 글자 · 표 · 도면에 쓰지 않는 글 |
 | [04](chapters/04-wires-cables.md) | 선 색 · 선번 · 케이블 · 기호 |
-| [05](chapters/05-part-notation.md) | 부품 표기 · 설명 블록 · 사진 |
+| [05](chapters/05-part-notation.md) | 부품 표기 · 설명 블록 · 제품 사진 받아 쓰기 |
 | [06](chapters/06-crossref-links.md) | 쪽 연결 · 링크 |
 | [07](chapters/07-power-distribution.md) | 단선도 · 분기 · SMPS · 단자대 · 접지 |
 | [08](chapters/08-plc-io-safety.md) | PLC I/O · 안전 회로 |

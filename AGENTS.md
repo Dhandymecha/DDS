@@ -11,6 +11,7 @@
 - `dhandy-docs`: `dhandy-docs` 스킬을 제공한다. 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 글자·간격·색·인포그래픽 규칙으로 만들고, Excel 표·견적·WBS와 PPT 작성 규칙을 함께 묶는다. Word 기준본은 `dhandy-word-template`과 같은 reference-v1.12.docx다. `dhandy-ppt-html`은 PPT 양식을 이어받은 16:9 브라우저 발표 자료를 만든다.
 - `dhandy-ppt-template`: `artifact-template-ppt` 스킬을 제공한다. PowerPoint 발표 자료를 테마를 골라 만든다: 기존 디자인(템플릿 F_251031) / Lumen Light / Lumen Dark. Lumen(루멘, 빛의 단위)은 실험실의 빛 번짐 그래픽과 회사의 정밀함을 담은 새 테마로, 기존 디자인을 대체하지 않는 선택지다.
 - `dhandy-electrical-drawing`: 같은 이름의 스킬을 제공한다. 전장도면(단선도·결선도·PLC I/O·안전 회로·배치도)을 파이썬 엔진으로 A3 HTML·PDF로 만들고 검사한다. 작도 규칙 17장과 실행 예제 2개가 들어 있다.
+- `dhandy-pneumatic-drawing`: 같은 이름의 스킬을 제공한다. 공압도면(회로도·공급 계통·밸브 터미널·부품 목록·배관 목록)을 ISO 1219 기호로 A3 HTML·PDF로 만들고 검사한다. 전장도면 스킬과 엔진·도곽이 같고, PLC 채널에서 전장도면으로 가는 링크를 단다. 작도 규칙 14장과 실행 예제 2개가 들어 있다.
 
 ## 작업 시작 시 확인할 파일
 
@@ -56,6 +57,12 @@ ID 열이 없는 일반 문서는 `--require-id-column`만 제외한다. 구조 
 - 고친 뒤에는 예제 두 개를 빌드해 `tools/run_checks.py`를 통과시키고 쪽 그림을 본다. `qa/check_skill.py`로 링크와 개인 경로를 점검한다.
 - 고객 이름·설비 코드·고객 사양·제조사 로고와 제품 사진은 넣지 않는다. 예제의 값과 회로는 지어낸 것만 쓴다.
 
+### 공압도면
+
+- 스킬: `Codex Plugins/plugins/dhandy-pneumatic-drawing/skills/dhandy-pneumatic-drawing/` (폴더 구성은 전장도면 스킬과 같다)
+- 고친 뒤의 검사와 넣지 않는 것은 전장도면과 같다. 회로 검사에서 막힌 것을 `accept`로 넘길 때는 까닭을 적는다.
+- `engine/iec_lib.py`·`engine/book_style.py`·`engine/make_pdf.py`와 `tools/get_photo.py`는 전장도면 스킬과 함께 쓴다. 한쪽을 고치면 다른 쪽에도 넣고 두 스킬의 예제를 모두 검사한다.
+
 ### Excel 견적서 표준 포맷
 
 - 기준본: `Codex Plugins/plugins/dhandy-excel-quote-template/skills/artifact-template-dhandy/assets/reference.xlsx`
@@ -75,7 +82,7 @@ GitHub 저장소 초대와 Codex의 GitHub 계정 연결만으로 플러그인�
    - `codex plugin marketplace add "<DDS 저장소 경로>/Codex Plugins"`
 4. ChatGPT/Codex 데스크톱 앱을 재시작한다.
 5. Plugins에서 `단디메카 Codex Plugins`를 선택하고 필요한 플러그인을 설치·활성화한다.
-6. 새 작업에서 Word는 `$artifact-template-word`, Excel 견적서는 `$artifact-template-dhandy`, PowerPoint는 `$artifact-template-ppt`, 전장도면은 `$dhandy-electrical-drawing`을 사용한다.
+6. 새 작업에서 Word는 `$artifact-template-word`, Excel 견적서는 `$artifact-template-dhandy`, PowerPoint는 `$artifact-template-ppt`, 전장도면은 `$dhandy-electrical-drawing`, 공압도면은 `$dhandy-pneumatic-drawing`을 사용한다.
 
 ## 업데이트 흐름
 

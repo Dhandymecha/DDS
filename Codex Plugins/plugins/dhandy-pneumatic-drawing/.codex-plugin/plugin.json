@@ -1,0 +1,22 @@
+{
+  "name": "dhandy-pneumatic-drawing",
+  "version": "1.0.0",
+  "description": "단디메카 공압도면 작성 플러그인: 작도 규칙, 파이썬 도면 엔진, 빌드 · 검사 도구, 실행 예제로 A3 공압도면(HTML · PDF)을 만든다",
+  "author": { "name": "주식회사 단디메카" },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "단디메카 공압도면",
+    "shortDescription": "공압 회로도·공급 계통·밸브 터미널·배관 목록을 A3로 만들고 검사합니다.",
+    "longDescription": "밸브·구동기·센서 표를 받아 ISO 1219 기호로 A3 공압도면을 HTML과 PDF로 만듭니다. 배관 목록과 부품 목록은 회로에서 자동으로 뽑고, PLC 채널에는 전장도면으로 가는 링크를 답니다. 번호 없는 배관, 짝 없는 행선, 튜브 지름 어긋남, 채널 겹침, 글자 겹침을 자동으로 검사합니다. 기존 도면 수정과 현장 배관 변경 반영 절차도 들어 있습니다.",
+    "developerName": "주식회사 단디메카",
+    "category": "Productivity",
+    "capabilities": ["Write"],
+    "defaultPrompt": [
+      "이 밸브 표와 구동기 표로 새 설비 공압도면을 그려줘.",
+      "이 공압도면을 검사하고 고칠 곳을 알려줘.",
+      "전장도면이 새 판으로 바뀌었어. 공압도면 링크를 다시 걸어줘."
+    ],
+    "brandColor": "#F04A17",
+    "screenshots": ["./assets/drawing-sample.png"]
+  }
+}
