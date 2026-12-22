@@ -1,4 +1,4 @@
-"""쪽 확대 시트. python cropx.py <pdf> <out.png> 쪽:cx:cy ... (창 300x110 pt, 2.4배, 2열)"""
+"""쪽 확대 시트. python cropx.py <pdf> <out.png> 쪽:cx:cy ... (창 300x130 pt, 2.4배, 2열)"""
 import sys,io,pymupdf
 from PIL import Image,ImageDraw
 pdf,out=sys.argv[1:3]; items=[a.split(':') for a in sys.argv[3:]]

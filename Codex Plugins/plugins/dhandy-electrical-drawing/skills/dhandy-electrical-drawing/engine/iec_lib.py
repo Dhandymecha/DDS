@@ -17,7 +17,7 @@ _DEVICE_NAME = re.compile(r'^(?:\+\+[A-Z0-9]+)?(?:\+[A-Z0-9]+)?[-+][A-Z][A-Za-z0
 F_MIN = 7                                   # 최소 글자 (A3 출력 가독성). keep=True인 고정 칸 글자만 예외
 LW, LW_SYM = 0.708, 0.6                                 # 도체, 기호 선
 GREEN, GREY, RED = '#7CA552', '#505050', '#E30613'   # 보조 글자는 진한 회색
-SAFE_PREFIX = set()   # 안전 카드 채널 접두(예 '2.02') → X·Y 대신 SX·SY
+SAFE_PREFIX = set()   # 안전 카드 채널 접두(예 '9.01') → X·Y 대신 SX·SY
 TOP_SHIFT, CONTENT_SCALE = 14, 0.985   # 위 여백: 도곽 안 내용을 내려 그린다
 # 그래픽 색. 실제 피복색은 선 옆 글자로 따로 적는다.
 # 선 색: AC 상별 실제 선색(흰 바탕 대비 조정), DC P 빨강·N 진청
@@ -72,7 +72,7 @@ _ALIAS = re.compile(r'^((?:P24E|P48E|M00E)\d{2,3}|\d{3}[LN]\d?)\.\d+$')
 
 
 def pot(s):
-    """전위명 뒤 구멍 별칭(.n)을 뗀다: 선번은 전위명만 쓰고 단자 위치는 단자 번호 칸에만 둔다 (도면 2쪽 '양 끝 같은 선번')."""
+    """전위명 뒤 구멍 별칭(.n)을 뗀다: 선번은 전위명만 쓰고 단자 위치는 단자 번호 칸에만 둔다 (한 선은 양 끝이 같은 선번)."""
     m = _ALIAS.match((s or '').strip()); return m.group(1) if m else s
 
 
@@ -161,7 +161,7 @@ class Book:
             return 2 if '요약표' in t else 1 if 'I/O 목록' in t else 0
         pinmap = getattr(self, 'pinmap', {})
         for x in self.xrefs:
-            if '@@PIN@@' in (x['target'] or ''):   # 인입 쪽 도착 단자: XTB 쪽에서 실제로 그려진 행
+            if '@@PIN@@' in (x['target'] or ''):   # 인입 쪽 도착 단자: 단자대 쪽에서 실제로 그려진 행
                 x['target'] = re.sub(r'@@PIN@@(.+?)@@(.*)', lambda m_: pinmap.get(m_.group(1), m_.group(2)), x['target'])
             mates = [m for m in by[x['key']] if m is not x]
             # 링크 대상 우선순위: 장치 쪽 → I/O 목록 → 요약표, 다른 쪽 먼저, 같은 위치(+MP·+Ux) 먼저
@@ -201,7 +201,7 @@ def brief(s, width=20, lines=2, cut_arrow=True):
     """장치 설명을 글자 수로 자르지 않고 요약해 줄로 나눈다.
     1) 경위 괄호 · (화살표 뒤 행선) 빼기 2) 태그 범위는 그릴 때처럼 풀어서 잰다 3) 줄바꿈 (괄호 묶음은 한 덩어리, '+'는 다음 줄 앞)
     4) 줄이 모자라면 괄호 보충을 빼고 다시 5) 그래도 넘칠 때만 '…'."""
-    s = strip_notes(s or '').strip()   # 경위 괄호 먼저 (괄호 안 '750 → 400 W'에서 끊기지 않게)
+    s = strip_notes(s or '').strip()   # 경위 괄호 먼저 (괄호 안 '200 → 100 W' 같은 글에서 끊기지 않게)
     if cut_arrow:   # 화살표 뒤 행선은 괄호 밖에서만 끊는다
         depth = 0
         for i, c in enumerate(s):
@@ -217,7 +217,7 @@ def brief(s, width=20, lines=2, cut_arrow=True):
             else: words.append(w)
         out, cur = [], ''
         for w in words:
-            cand = (cur + ('' if w[:1] in '.,;:)' else ' ') + w).strip() if cur else w   # '(17장) .' 같은 띄어쓰기 없앰
+            cand = (cur + ('' if w[:1] in '.,;:)' else ' ') + w).strip() if cur else w   # '(주) .' 같은 띄어쓰기 없앰
             if text_units(cand) <= width or not cur: cur = cand; continue
             out.append(cur); cur = w
         return out + ([cur] if cur else [])
@@ -303,13 +303,13 @@ _SAFE_RE = re.compile(r'(?<![\d.])(\d+\.\d\d)([XY])(\d\d)')
 
 
 def safe_ch(s):
-    """안전 카드 채널 2.02X00 → 2.02SX00, 2.06Y01 → 2.06SY01."""
+    """안전 카드 채널 9.01X00 → 9.01SX00, 9.02Y01 → 9.02SY01."""
     if not SAFE_PREFIX or not any(c in s for c in 'XY'): return s
     return _SAFE_RE.sub(lambda m: m.group(1) + ('S' + m.group(2) if m.group(1) in SAFE_PREFIX else m.group(2)) + m.group(3), s)
 
 
 def split_tag_ranges(s):
-    """장치 태그 범위(B2~B3, -SD1~SD3, -TB-SPS1~6)를 하나씩 쓴다. 0으로 시작하는 채널 번호(I00~I22)·케이블(W-EC01~14)은 그대로."""
+    """장치 태그 범위(B2~B3, -SD1~SD3, -TB-PS1~3)를 하나씩 쓴다. 0으로 시작하는 채널 번호(I00~I22)·케이블(W-AB01~05)은 그대로."""
     def rep(m):
         pre, let, a, b = m.group(1), m.group(2), int(m.group(3)), int(m.group(5))
         if m.group(4) not in (None, let) or not a < b <= a + 7: return m.group(0)
@@ -409,7 +409,7 @@ class Sheet:
     def wire_name(self, x, y, num, right=False, link=True):
         """선 이름(전위)만 선 왼쪽에 세로로 (right면 오른쪽: 왼쪽에 다른 글이 있을 때). 색 · 굵기는 cable()이 케이블 줄에 쓴다."""
         self.__dict__.setdefault('labels', []).append((x, y))
-        if link: self.__dict__.setdefault('netlabels', []).append((x, y, pot(num), right))   # 링크 점검용 (netlink.py). link=False: 공급처 미정 선 (원본 '현장 확인 🟨') = 쪽 연결 없음
+        if link: self.__dict__.setdefault('netlabels', []).append((x, y, pot(num), right))   # 링크 점검용 (netlink.py). link=False: 공급처 미정 선 ('현장 확인 🟨') = 쪽 연결 없음
         self.line([(x - 2.8, y + 2.8), (x + 2.8, y - 2.8)])   # 선번 사선
         self.t(x + 9.2 if right else x - 4.6, y, pot(num), F_WIRE, 'middle', -90)
     def cable(self, xs, y, no, spec, colors=(), side='left', ext=None, wrap2=False, lines=None):
@@ -431,7 +431,7 @@ class Sheet:
             for k_, s_ in enumerate(lines or [spec]): self.t(x0 - 3, y + 7 + 7.5 * k_, s_, 4.6, 'end')   # lines: cable_fit이 나눈 두 줄 규격
             spec = max(lines or [spec], key=lambda z: text_len(z, F_MIN))
         else:
-            sl_ = list(lines) if lines else [s_.strip() for s_ in spec.rsplit('·', 1)] if wrap2 and '·' in spec and text_len(spec, F_MIN) > 52 else [spec]   # 긴 규격은 두 줄 (옆 케이블 사선에 글자 끝이 안 닿게, G-03)
+            sl_ = list(lines) if lines else [s_.strip() for s_ in spec.rsplit('·', 1)] if wrap2 and '·' in spec and text_len(spec, F_MIN) > 52 else [spec]   # 긴 규격은 두 줄 (옆 케이블 사선에 글자 끝이 안 닿게)
             self.t(x1 + 3, y - 1.5, no, F_DET)
             for k_, s_ in enumerate(sl_): self.t(x1 + 3, y + 7 + 7.5 * k_, s_, 4.6)
             spec = max(sl_, key=lambda z: text_len(z, F_MIN))
@@ -439,7 +439,7 @@ class Sheet:
     def cable_fit(self, xs, y, no, spec, colors=(), lo=None, hi=None, pad=4, wrap=False, tight=False):
         """cable()을 옆 그림과 안 겹치게 긋는다: 케이블 번호 · 규격 글자가 lo(왼쪽 한계 x) ~ hi(오른쪽 한계 x) 안에 드는 쪽을 고른다.
         왼쪽 → 오른쪽 → 끝을 짧게 → (wrap이면 규격을 두 줄로) → 규격에서 길이를 빼고 → 그래도 안 되면 번호만 (규격은 장치 정보 · 케이블 표에 있음).
-        wrap: 문 스위치 8심 케이블 줄.
+        wrap: 심수가 많아 긴 케이블 줄.
         tight: 두 줄도 안 되면 한 줄 전체를 덜 넉넉한 어림값(_tl_tight)으로 한 번 더 본다.
         길이 끝 🟨(원본 근거 🟨) 때문에 안 들어가면 길이를 빼기 전에 🟨만 뺀 규격을 먼저 본다."""
         xs = sorted(xs); sp = cable_spec(spec); sp0 = re.sub(r'\s*🟨$', '', sp)
@@ -448,7 +448,7 @@ class Sheet:
         for s, ln, tt in cands:
             w = max([text_len(no, F_DET)] + [(_tl_tight if tt else text_len)(z, F_MIN) for z in (ln or [s])])
             for side, ext in (('left', 22), ('right', 22), ('left', 10), ('right', 10)):
-                if side == 'left' and (lo is None or xs[0] - ext - 3 - w >= lo + pad + (8 if tt else 0)): return self.cable(xs, y, no, s, colors, side, ext, lines=ln)   # tight 왼쪽은 8 pt 더 띄운다: lo 바로 옆 앞 묶음 '−' 표시와 1.21 pt로 붙던 것
+                if side == 'left' and (lo is None or xs[0] - ext - 3 - w >= lo + pad + (8 if tt else 0)): return self.cable(xs, y, no, s, colors, side, ext, lines=ln)   # tight 왼쪽은 8 pt 더 띄운다: lo 바로 옆 앞 묶음 '−' 표시와 붙지 않게
                 if side == 'right' and (hi is None or xs[-1] + max(ext, _cw(colors, len(xs))) + 3 + w <= hi - pad): return self.cable(xs, y, no, s, colors, side, ext, lines=ln)
         return self.cable(xs, y, no, '', colors, 'left' if (xs[0] - (lo or 0)) >= ((hi or W) - xs[-1]) else 'right', 10)
     def vcable(self, x, ys, no, spec, colors=(), ext=30):
@@ -481,7 +481,7 @@ class Sheet:
         self.t(xr, y, tag, F_TAG, anchor)
         yy = y + 13
         dev = tag.split('-', 1)[-1] if '-' in tag else None
-        if tag.startswith('+') and not tag.startswith('+MP'): dev = tag   # 유닛 기기(+UR-EQ1 등)는 위치까지 key에 (다른 유닛 같은 태그와 링크 금지)
+        if tag.startswith('+') and not tag.startswith('+MP'): dev = tag   # 유닛 기기(+LOC-Q1 등)는 위치까지 key에 (다른 유닛 같은 태그와 링크 금지)
         for s in lines:   # (글, 색) 튜플이면 그 색
             if isinstance(s, tuple): self.t(xr, yy, s[0], F_DET, anchor, color=s[1])
             else: self.t(xr, yy, s, F_DET, anchor)   # 설명 블록 제조사는 글자

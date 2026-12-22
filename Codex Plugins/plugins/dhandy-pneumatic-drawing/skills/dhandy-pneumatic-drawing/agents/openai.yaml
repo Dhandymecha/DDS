@@ -1,0 +1,7 @@
+interface:
+  display_name: "단디메카 공압도면"
+  short_description: "A3 공압도면(회로도 · 공급 계통 · 밸브 터미널 · 배관 목록)을 만들고 검사합니다"
+  default_prompt: "Use $dhandy-pneumatic-drawing to create or revise a pneumatic drawing set from the source tables."
+
+policy:
+  allow_implicit_invocation: true

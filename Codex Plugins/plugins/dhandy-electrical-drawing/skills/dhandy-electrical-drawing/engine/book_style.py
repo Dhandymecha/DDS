@@ -1,4 +1,4 @@
-"""A2 공통 글자·표 스타일. 기술 값은 줄바꿈만 하며 줄이거나 생략하지 않는다."""
+"""도면 공통 글자 · 표 스타일. 기술 값은 줄바꿈만 하며 줄이거나 생략하지 않는다."""
 import html
 import math
 import re
@@ -38,7 +38,7 @@ def wrap(value, width, nowrap=False):
         tokens = re.findall(r'\S+?(?:[·,]\s*|\s+|$)', value) or [value]
     else:
         tokens, at = [], 0
-        def chars(seg):   # 한글은 글자 단위, 영문 · 숫자 낱말('SID800')은 한 덩어리. 칸보다 긴 낱말만 글자로 쪼갠다
+        def chars(seg):   # 한글은 글자 단위, 영문 · 숫자 낱말('ABC800')은 한 덩어리. 칸보다 긴 낱말만 글자로 쪼갠다
             out_ = []
             for w_ in re.findall(r'[A-Za-z0-9][A-Za-z0-9_.\-/×]*|.', seg, re.S):
                 out_.extend(w_ if text_len(w_, F_BODY) > width else [w_])

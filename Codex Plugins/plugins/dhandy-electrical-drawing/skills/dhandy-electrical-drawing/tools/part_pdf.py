@@ -3,7 +3,8 @@ python part_pdf.py <도면.html> <출력.pdf> 325,326,1025 또는 325-327,334
 쪽 번호는 도면 PAGE 칸 번호. 쪽 사이 링크는 끊긴다. 정식 판정에는 쓰지 않고 수정 확인용으로만 쓴다."""
 import re, subprocess, sys, tempfile, time
 from pathlib import Path
-EDGE = Path(r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
+import make_pdf
 
 
 def wait_pdf(p, limit=600):
@@ -42,7 +43,7 @@ def main(html, pdf, arg):
     head = re.sub(r'<symbol id="(ph-[^"]+)".*?</symbol>', lambda m: m.group(0) if m.group(1) in used else '', head, flags=re.S)
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / 'part.html'; f.write_text(head + '\n'.join(keep) + '</body></html>', encoding='utf-8')
-        subprocess.run([str(EDGE), '--headless=new', '--disable-gpu', f'--user-data-dir={Path(d) / "edge"}', '--no-pdf-header-footer', f'--print-to-pdf={Path(pdf).resolve()}', f.as_uri()],
+        subprocess.run([str(make_pdf.find_edge()), '--headless=new', '--disable-gpu', f'--user-data-dir={Path(d) / "edge"}', '--no-pdf-header-footer', f'--print-to-pdf={Path(pdf).resolve()}', f.as_uri()],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
         wait_pdf(Path(pdf).resolve())
     print(f'쪽 {len(keep)} / 찾는 쪽 {len(ws)} · 사진 {len(used)} · {time.time() - t0:.0f} s')
