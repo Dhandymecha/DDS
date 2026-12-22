@@ -10,6 +10,7 @@
 - `dhandy-excel-quote-template`: Codex에 `artifact-template-dhandy` 스킬을 제공한다. 견적서와 상세 견적을 단디메카 Excel 견적서 표준 포맷으로 작성하고 고객 제출용 PDF를 함께 만든다.
 - `dhandy-docs`: `dhandy-docs` 스킬을 제공한다. 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 글자·간격·색·인포그래픽 규칙으로 만들고, Excel 표·견적·WBS와 PPT 작성 규칙을 함께 묶는다. Word 기준본은 `dhandy-word-template`과 같은 reference-v1.12.docx다. `dhandy-ppt-html`은 PPT 양식을 이어받은 16:9 브라우저 발표 자료를 만든다.
 - `dhandy-ppt-template`: `artifact-template-ppt` 스킬을 제공한다. PowerPoint 발표 자료를 테마를 골라 만든다: 기존 디자인(템플릿 F_251031) / Lumen Light / Lumen Dark. Lumen(루멘, 빛의 단위)은 실험실의 빛 번짐 그래픽과 회사의 정밀함을 담은 새 테마로, 기존 디자인을 대체하지 않는 선택지다.
+- `dhandy-electrical-drawing`: 같은 이름의 스킬을 제공한다. 전장도면(단선도·결선도·PLC I/O·안전 회로·배치도)을 파이썬 엔진으로 A3 HTML·PDF로 만들고 검사한다. 작도 규칙 17장과 실행 예제 2개가 들어 있다.
 
 ## 작업 시작 시 확인할 파일
 
@@ -49,6 +50,12 @@ ID 열이 없는 일반 문서는 `--require-id-column`만 제외한다. 구조 
 
 테마는 사용자가 고른다. 지정이 없으면 기존 디자인 / Lumen Light / Lumen Dark 중 무엇으로 할지 묻고, 임의로 하나를 적용하지 않는다. Lumen 템플릿을 바꾼 뒤에는 `scripts/qa_lumen.ps1 -Path <reference.pptx>`가 통과해야 한다(마스터·레이아웃 이름, 글자 넘침 0건, Pretendard 외 글꼴 없음, 로고 5 mm 이상). 템플릿은 `build_lumen.py` → `assemble_lumen.ps1`로 다시 만들고 `.potx`를 손으로 고치지 않는다.
 
+### 전장도면
+
+- 스킬: `Codex Plugins/plugins/dhandy-electrical-drawing/skills/dhandy-electrical-drawing/` (`chapters/` 규칙, `engine/` 도면 엔진, `tools/` 검사, `examples/` 예제)
+- 고친 뒤에는 예제 두 개를 빌드해 `tools/run_checks.py`를 통과시키고 쪽 그림을 본다. `qa/check_skill.py`로 링크와 개인 경로를 점검한다.
+- 고객 이름·설비 코드·고객 사양·제조사 로고와 제품 사진은 넣지 않는다. 예제의 값과 회로는 지어낸 것만 쓴다.
+
 ### Excel 견적서 표준 포맷
 
 - 기준본: `Codex Plugins/plugins/dhandy-excel-quote-template/skills/artifact-template-dhandy/assets/reference.xlsx`
@@ -68,7 +75,7 @@ GitHub 저장소 초대와 Codex의 GitHub 계정 연결만으로 플러그인�
    - `codex plugin marketplace add "<DDS 저장소 경로>/Codex Plugins"`
 4. ChatGPT/Codex 데스크톱 앱을 재시작한다.
 5. Plugins에서 `단디메카 Codex Plugins`를 선택하고 필요한 플러그인을 설치·활성화한다.
-6. 새 작업에서 Word는 `$artifact-template-word`, Excel 견적서는 `$artifact-template-dhandy`, PowerPoint는 `$artifact-template-ppt`를 사용한다.
+6. 새 작업에서 Word는 `$artifact-template-word`, Excel 견적서는 `$artifact-template-dhandy`, PowerPoint는 `$artifact-template-ppt`, 전장도면은 `$dhandy-electrical-drawing`을 사용한다.
 
 ## 업데이트 흐름
 
