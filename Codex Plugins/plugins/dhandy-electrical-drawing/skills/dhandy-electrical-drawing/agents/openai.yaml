@@ -1,0 +1,7 @@
+interface:
+  display_name: "단디메카 전장도면"
+  short_description: "A3 전장도면(결선도 · 단선도 · I/O · 안전 회로)을 만들고 검사합니다"
+  default_prompt: "Use $dhandy-electrical-drawing to create or revise an electrical drawing set from the source tables."
+
+policy:
+  allow_implicit_invocation: true

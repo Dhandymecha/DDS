@@ -10,6 +10,7 @@
 | `dhandy-excel-quote-template` | 단디메카 Excel 견적서 표준 포맷 기반 견적서·PDF 생성 | `$artifact-template-dhandy` | `1.0.7+codex.20261221` |
 | `dhandy-docs` | HTML·PDF 제출 문서, Excel 표·견적·WBS, 16:9 HTML 발표 | `$dhandy-docs`, `$dhandy-writing`, `$dhandy-ppt-html` | `1.3.7` |
 | `dhandy-ppt-template` | PowerPoint 발표 자료: 테마 선택(기존 디자인 / Lumen Light / Lumen Dark) | `$artifact-template-ppt` | `1.0.0` |
+| `dhandy-electrical-drawing` | 전장도면 작성·수정·검사(A3 HTML·PDF, 단선도·결선도·I/O·안전 회로) | `$dhandy-electrical-drawing` | `1.0.0` |
 
 ## 디렉터리 구조
 
@@ -31,10 +32,14 @@ DDS/
       │  └─ skills/
       │     ├─ dhandy-docs/
       │     └─ dhandy-ppt-html/
-      └─ dhandy-ppt-template/
+      ├─ dhandy-ppt-template/
+      │  ├─ .codex-plugin/plugin.json
+      │  ├─ README.md
+      │  └─ skills/artifact-template-ppt/
+      └─ dhandy-electrical-drawing/
          ├─ .codex-plugin/plugin.json
          ├─ README.md
-         └─ skills/artifact-template-ppt/
+         └─ skills/dhandy-electrical-drawing/
 ```
 
 ## 사용자별 최초 설치
@@ -46,7 +51,7 @@ DDS/
    - 마켓플레이스 파일: `Codex Plugins/.agents/plugins/marketplace.json`
 4. ChatGPT/Codex 데스크톱 앱을 재시작합니다.
 5. Plugins에서 `단디메카 Codex Plugins`를 선택하고 필요한 플러그인을 설치·활성화합니다.
-6. 새 작업에서 Word는 `$artifact-template-word`, Excel 견적서는 `$artifact-template-dhandy`, 브라우저 발표는 `$dhandy-ppt-html`, PowerPoint 파일은 `$artifact-template-ppt`를 사용합니다.
+6. 새 작업에서 Word는 `$artifact-template-word`, Excel 견적서는 `$artifact-template-dhandy`, 브라우저 발표는 `$dhandy-ppt-html`, PowerPoint 파일은 `$artifact-template-ppt`, 전장도면은 `$dhandy-electrical-drawing`을 사용합니다.
 
 > GitHub 저장소 접근 권한이나 Codex의 GitHub 계정 연결만으로 플러그인이 자동 설치되는 것은 아닙니다. 마켓플레이스 등록과 플러그인 설치를 각각 완료해야 합니다.
 
@@ -63,10 +68,11 @@ DDS/
 1. Word 기준본은 `plugins/dhandy-word-template/skills/artifact-template-word/assets/reference-v1.12.docx`에서 관리합니다.
 2. Excel 견적서 기준본은 `plugins/dhandy-excel-quote-template/skills/artifact-template-dhandy/assets/reference.xlsx`에서 관리합니다.
 3. PPT는 테마를 골라 씁니다. 기존 디자인(템플릿 F_251031)은 사내 공유 폴더에, 새 테마 **Lumen**(루멘, 빛의 단위: 실험실의 빛 번짐 그래픽과 회사의 정밀함)은 `plugins/dhandy-ppt-template/skills/artifact-template-ppt/assets/dhandy-lumen.potx`(마스터 Lumen Light·Lumen Dark)에서 관리합니다. 테마를 정하지 않은 요청은 먼저 어느 테마로 할지 묻습니다.
-4. 템플릿을 바꾸면 미리보기, 관련 기준 파일 및 스킬 지침도 함께 점검합니다. Word는 본문·목록 간격 일치, 데이터 표 9 pt와 ID류 한 줄 표시 자동 QA를 통과해야 합니다. Excel PDF는 네이티브 출력본과 최종 출력본의 선 개수를 대조하고, 일반선은 `0.50 pt`, 강조선은 최대 `0.72 pt`로 검증합니다.
-5. 해당 `.codex-plugin/plugin.json`의 버전을 올리고, 위 표의 현재 버전도 동일하게 맞춥니다.
-6. 원본을 덮어쓰기 전에 문서·스프레드시트 렌더링과 플러그인 검증을 완료합니다.
-7. 변경 사유가 드러나는 커밋 메시지로 `main` 브랜치에 반영합니다.
+4. 전장도면 스킬은 `plugins/dhandy-electrical-drawing/skills/dhandy-electrical-drawing/`에서 관리합니다. 규칙은 `chapters/`, 도면 엔진은 `engine/`에 있습니다. 고치면 예제 두 개를 `tools/run_checks.py`로 검사하고 `qa/check_skill.py`를 통과시킵니다. 공개 저장소이므로 고객 이름·설비 코드·고객 사양·제조사 로고와 사진은 넣지 않습니다.
+5. 템플릿을 바꾸면 미리보기, 관련 기준 파일 및 스킬 지침도 함께 점검합니다. Word는 본문·목록 간격 일치, 데이터 표 9 pt와 ID류 한 줄 표시 자동 QA를 통과해야 합니다. Excel PDF는 네이티브 출력본과 최종 출력본의 선 개수를 대조하고, 일반선은 `0.50 pt`, 강조선은 최대 `0.72 pt`로 검증합니다.
+6. 해당 `.codex-plugin/plugin.json`의 버전을 올리고, 위 표의 현재 버전도 동일하게 맞춥니다.
+7. 원본을 덮어쓰기 전에 문서·스프레드시트 렌더링과 플러그인 검증을 완료합니다.
+8. 변경 사유가 드러나는 커밋 메시지로 `main` 브랜치에 반영합니다.
 
 파일명은 기존 산출물과의 연결을 위해 유지하되, 큰 규격 변경 시 기준 파일명과 버전을 함께 올립니다.
 
