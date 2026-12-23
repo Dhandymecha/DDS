@@ -1,14 +1,14 @@
 {
   "name": "dhandy-codex-plugins",
   "interface": {
-    "displayName": "단디메카 Codex Plugins"
+    "displayName": "단디메카 표준 도구"
   },
   "plugins": [
     {
       "name": "dhandy-word-template",
       "source": {
         "source": "local",
-        "path": "./plugins/dhandy-word-template"
+        "path": "./packages/dhandy-word-template"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -20,7 +20,7 @@
       "name": "dhandy-excel-quote-template",
       "source": {
         "source": "local",
-        "path": "./plugins/dhandy-excel-quote-template"
+        "path": "./packages/dhandy-excel-quote-template"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -32,7 +32,7 @@
       "name": "dhandy-docs",
       "source": {
         "source": "local",
-        "path": "./plugins/dhandy-docs"
+        "path": "./packages/dhandy-docs"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -44,7 +44,7 @@
       "name": "dhandy-ppt-template",
       "source": {
         "source": "local",
-        "path": "./plugins/dhandy-ppt-template"
+        "path": "./packages/dhandy-ppt-template"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -56,7 +56,7 @@
       "name": "dhandy-electrical-drawing",
       "source": {
         "source": "local",
-        "path": "./plugins/dhandy-electrical-drawing"
+        "path": "./packages/dhandy-electrical-drawing"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -68,7 +68,7 @@
       "name": "dhandy-pneumatic-drawing",
       "source": {
         "source": "local",
-        "path": "./plugins/dhandy-pneumatic-drawing"
+        "path": "./packages/dhandy-pneumatic-drawing"
       },
       "policy": {
         "installation": "AVAILABLE",
