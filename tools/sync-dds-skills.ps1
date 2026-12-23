@@ -3,7 +3,7 @@ param([string]$GitExecutable = 'git')
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-$git = (Get-Command $GitExecutable -CommandType Application -ErrorAction Stop).Source
+$git = (Get-Command $GitExecutable -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 
 function Invoke-DdsGit {
     param([string[]]$GitArguments)
@@ -22,9 +22,9 @@ Invoke-DdsGit -GitArguments @('pull','--ff-only','origin','main')
 
 $revision = Invoke-DdsGit -GitArguments @('rev-parse','--short','HEAD')
 Write-Output "DDS main $revision"
-$catalog = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $PSScriptRoot '.agents/plugins/marketplace.json') | ConvertFrom-Json
+$catalog = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $repo '.agents/plugins/marketplace.json') | ConvertFrom-Json
 foreach ($entry in $catalog.plugins) {
-    $plugin = Join-Path $PSScriptRoot $entry.source.path
+    $plugin = Join-Path $repo $entry.source.path
     $manifest = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $plugin '.codex-plugin/plugin.json') | ConvertFrom-Json
     $skillRoot = Join-Path $plugin $manifest.skills
     Get-ChildItem -Directory -LiteralPath $skillRoot | ForEach-Object {

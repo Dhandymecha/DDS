@@ -1,0 +1,10 @@
+{
+  "name": "dhandy-pneumatic-drawing",
+  "displayName": "단디메카 공압도면",
+  "version": "1.0.0",
+  "description": "단디메카 공압도면 작성 플러그인: 작도 규칙, 파이썬 도면 엔진, 빌드 · 검사 도구, 실행 예제로 A3 공압도면(HTML · PDF)을 만든다",
+  "author": {
+    "name": "주식회사 단디메카"
+  },
+  "skills": "./skills/"
+}

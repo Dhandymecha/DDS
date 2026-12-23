@@ -1,0 +1,45 @@
+{
+  "name": "dhandy-tools",
+  "description": "단디메카 표준 도구: 문서·견적·발표·도면 스킬 꾸러미",
+  "owner": {
+    "name": "주식회사 단디메카"
+  },
+  "plugins": [
+    {
+      "name": "dhandy-word-template",
+      "source": "./packages/dhandy-word-template",
+      "description": "단디메카 공식 Word 표준 포맷을 재사용하기 위한 문서 템플릿 플러그인",
+      "category": "Productivity"
+    },
+    {
+      "name": "dhandy-excel-quote-template",
+      "source": "./packages/dhandy-excel-quote-template",
+      "description": "단디메카 Excel 견적서 표준 포맷을 재사용하기 위한 견적 템플릿 플러그인",
+      "category": "Productivity"
+    },
+    {
+      "name": "dhandy-docs",
+      "source": "./packages/dhandy-docs",
+      "description": "단디메카 문서 통합 플러그인: 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 서식으로 만들고, Excel 표·견적·WBS, PPT와 16:9 발표용 HTML을 함께 제공한다",
+      "category": "Productivity"
+    },
+    {
+      "name": "dhandy-ppt-template",
+      "source": "./packages/dhandy-ppt-template",
+      "description": "단디메카 PPT 템플릿 플러그인: 기본형(F_251031), 보고용(업체 주간보고·정기 보고), 대외 PT용(Lumen Light·Dark) 중 골라 편집 가능한 PowerPoint 파일을 만든다",
+      "category": "Productivity"
+    },
+    {
+      "name": "dhandy-electrical-drawing",
+      "source": "./packages/dhandy-electrical-drawing",
+      "description": "단디메카 전장도면 작성 플러그인: 작도 규칙, 파이썬 도면 엔진, 빌드 · 검사 도구, 실행 예제로 A3 전장도면(HTML · PDF)을 만든다",
+      "category": "Productivity"
+    },
+    {
+      "name": "dhandy-pneumatic-drawing",
+      "source": "./packages/dhandy-pneumatic-drawing",
+      "description": "단디메카 공압도면 작성 플러그인: 작도 규칙, 파이썬 도면 엔진, 빌드 · 검사 도구, 실행 예제로 A3 공압도면(HTML · PDF)을 만든다",
+      "category": "Productivity"
+    }
+  ]
+}

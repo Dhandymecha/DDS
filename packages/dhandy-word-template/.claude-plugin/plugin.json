@@ -1,0 +1,10 @@
+{
+  "name": "dhandy-word-template",
+  "displayName": "단디메카 Word 표준 포맷",
+  "version": "1.0.0+codex.20260723080508",
+  "description": "단디메카 공식 Word 표준 포맷을 재사용하기 위한 문서 템플릿 플러그인",
+  "author": {
+    "name": "주식회사 단디메카"
+  },
+  "skills": "./skills/"
+}
