@@ -1,7 +1,7 @@
 # Lumen 사용 규칙
 
 **Lumen**(루멘, 빛의 단위): 실험실의 빛 번짐 그래픽과 회사의 정밀함을 함께 담은 단디메카 PPT 테마.
-기준본은 `assets/dhandy-lumen.potx`(마스터 2개: Lumen Light, Lumen Dark). 기존 디자인(템플릿 F_251031)은 그대로 두고 선택지로 쓴다.
+기준본은 `assets/dhandy-lumen.potx`(마스터 2개: Lumen Light, Lumen Dark). PPT 형식 세 가지(기본형, 보고용, 대외 PT용) 중 대외 PT용에 쓴다.
 
 ## 1. 공통 구조
 

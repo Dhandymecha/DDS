@@ -1,25 +1,55 @@
 ---
 name: artifact-template-ppt
-description: "단디메카 PPT(pptx) 발표 자료를 테마를 골라 만든다. 기존 디자인(템플릿 F_251031), Lumen Light, Lumen Dark 중 하나를 쓰고, Lumen은 dhandy-lumen.potx 기준본의 마스터·레이아웃을 그대로 쓴다. 회장님·임원 보고, 사업계획, 성과 보고, 제안 발표처럼 편집 가능한 PowerPoint 파일이 필요할 때, 또는 사용자가 Lumen, 단디메카 PPT 템플릿, $artifact-template-ppt를 말할 때 쓴다."
+description: "단디메카 PPT(pptx)를 세 가지 형식 중 골라 만든다. 기본형(템플릿 F_251031), 보고용(업체 주간보고·정기 보고: 간트, 이슈, 자재, 사진 증빙), 대외 PT용(Lumen Light / Lumen Dark). 주간보고, 공정 보고, 회장님·임원 보고, 사업계획, 성과 보고, 제안 발표처럼 편집 가능한 PowerPoint 파일이 필요할 때, 또는 사용자가 보고용 PPT, Lumen(루멘), 단디메카 PPT 템플릿, $artifact-template-ppt를 말할 때 쓴다."
 ---
 
-# 단디메카 PPT 템플릿 (테마 선택: 기존 디자인 · Lumen Light · Lumen Dark)
+# 단디메카 PPT 템플릿 (기본형 · 보고용 · 대외 PT용)
 
-**Lumen**(루멘, 빛의 단위): 실험실의 빛 번짐 그래픽과 회사의 정밀함을 함께 담은 단디메카 PPT 테마. 기존 디자인을 대체하지 않고 선택지로 더한다.
+## 0. 형식부터 정한다 (기본값 없음)
 
-## 0. 테마부터 정한다 (기본값 없음)
+사용자가 형식을 말하지 않았으면 **만들기 전에 묻는다.** 임의로 하나를 골라 적용하지 않는다.
 
-사용자가 테마를 말하지 않았으면 **만들기 전에 묻는다.** 임의로 하나를 골라 적용하지 않는다.
+> 어떤 PPT로 만들까요?
+> ① **기본형**: 사내 자료와 일반 발표. 주황 표지와 주황 머리 막대를 쓰는 회사 기본 양식
+> ② **보고용**: 업체 주간보고와 정기 보고. 흰 바탕에 표·간트·증빙 중심
+> ③ **대외 PT용**: 고객 발표와 제안 발표. Lumen 시리즈
 
-> 어느 테마로 만들까요? ① 기존 디자인(주황 표지·주황 머리 막대, 템플릿 F_251031) ② Lumen Light(밝은 바탕·주황 오라) ③ Lumen Dark(검정 바탕·큰 주황 빛)
+③을 고르면 이어서 묻는다.
 
-| 선택 | 기준본 | 만드는 법 |
-|---|---|---|
-| 기존 디자인 | 사내 공유 폴더의 `단디메카 프레젠테이션 템플릿_F_251031.pptx`(공개 저장소에 두지 않음) | dhandy-docs `pptx/README.md`의 복제·편집 절차 |
-| Lumen Light | `assets/dhandy-lumen.potx` 의 마스터 **Lumen Light** | 아래 1~5 |
-| Lumen Dark | 같은 파일의 마스터 **Lumen Dark** | 아래 1~5 |
+> 밝은 바탕의 **Lumen Light**와 검정 바탕의 **Lumen Dark** 중 어느 쪽으로 할까요?
 
-Lumen은 두 마스터가 한 파일에 있어 한 덱 안에서 장마다 Light/Dark를 섞을 수 있다(섞는 규칙은 `references/lumen-rules.md` 3장).
+- 업체 주간보고·정기 보고 요청이면 ② 옆에, 고객 발표·제안 발표 요청이면 ③ 옆에 `(추천)`을 붙여 묻는다. 추천은 표시일 뿐이고 고르는 것은 사용자다.
+- 이미 말한 것은 다시 묻지 않는다. "보고용으로", "루멘 다크로"처럼 말했으면 바로 만든다. "루멘으로"까지만 말했으면 Light/Dark만 묻는다.
+- "기존 디자인", "기존 템플릿", "F_251031"은 기본형으로 알아듣는다.
+
+| 형식 | 쓰는 때 | 기준본 | 만드는 법 |
+|---|---|---|---|
+| 기본형 | 사내 자료, 일반 발표 | 사내 공유 폴더의 `단디메카 프레젠테이션 템플릿_F_251031.pptx`(공개 저장소에 두지 않음) | dhandy-docs `pptx/README.md`의 복제·편집 절차 |
+| 보고용 | 업체 주간보고, 정기 보고 | `assets/report/dhandy-report.potx`, 예시 `dhandy-report-example.pptx` | 아래 **보고용 만들기** |
+| 대외 PT용 · Lumen Light | 고객 발표, 제안 발표(밝은 바탕) | `assets/dhandy-lumen.potx`의 마스터 **Lumen Light** | 아래 1~5 |
+| 대외 PT용 · Lumen Dark | 고객 발표, 제안 발표(검정 바탕) | 같은 파일의 마스터 **Lumen Dark** | 아래 1~5 |
+
+**Lumen**(루멘, 빛의 단위)은 실험실의 빛 번짐 그래픽과 회사의 정밀함을 함께 담은 테마다. 두 마스터가 한 파일에 있어 한 덱 안에서 장마다 Light/Dark를 섞을 수 있다(섞는 규칙은 `references/lumen-rules.md` 3장).
+
+## 보고용 만들기
+
+먼저 `references/report-rules.md`를 전부 읽는다. 쪽별 내용, 이유 → 근거 → 영향 쓰는 법, 행 한도, 상태 색, 간트, 증빙 규칙이 있다. JSON 필드는 `references/report-spec.md`에 있다.
+
+1. 받은 자료에서 기준 주, 공정률, 금주 실적, 이슈, 자재, 고객 결정 사항, 증빙 사진을 뽑는다. 비어 있는 값은 지어내지 않고 사용자에게 한 번에 묻는다. 답이 없으면 `확인 중(날짜)`로 적는다.
+2. `references/report.blank.json`을 작업 폴더에 복사해 필요한 쪽만 남기고 채운다. 채운 모습은 `references/report.example.json`에서 본다. 예시의 글과 숫자는 보고에 옮기지 않는다.
+3. 검사하고 만든다. `고칠 것`이 나오면 파일이 만들어지지 않으므로 JSON을 고쳐 다시 돌린다. `알림`에 나온 빈 증빙은 어떤 자료가 필요한지 사용자에게 알린다.
+
+```text
+python scripts/new_report.py --data report.json --check
+python scripts/new_report.py --data report.json --out "주간보고_52주차.pptx"
+python scripts/qa_report.py "주간보고_52주차.pptx" --out png
+```
+
+4. `qa_report.py`가 뽑은 전 쪽 PNG를 눈으로 본다. 고객에게 보내기 전에는 `report-rules.md`의 증빙 확인 항목을 확인한다.
+
+사람이 PowerPoint에서 직접 쓸 때는 `assets/report/dhandy-report.potx`로 새 파일을 만들고, 끝에 있는 숨긴 작성 안내 장을 보며 채운 뒤 그 장들을 지운다.
+
+아래 1~5는 대외 PT용(Lumen)에 쓴다.
 
 ## 1. 읽을 것
 
@@ -37,7 +67,7 @@ python scripts/new_deck.py --theme lumen-dark  --spec deck.json --out "결과.pp
 python scripts/new_deck.py --theme legacy --legacy-template "<사내 공유 폴더>\단디메카 프레젠테이션 템플릿_F_251031.pptx" --out "결과.pptx"
 ```
 
-  `--theme`은 필수(기본값 없음). 장마다 `"theme": "dark"`/`"light"`로 바꿀 수 있다. 생성기는 `assets/dhandy-lumen-reference.pptx`에서 견본 장을 지우고 레이아웃으로 새 장을 만들며, 채우지 않은 자리 표시자는 지운다.
+  `--theme`은 필수(기본값 없음). `legacy`는 기본형이다. 장마다 `"theme": "dark"`/`"light"`로 바꿀 수 있다. 생성기는 `assets/dhandy-lumen-reference.pptx`에서 견본 장을 지우고 레이아웃으로 새 장을 만들며, 채우지 않은 자리 표시자는 지운다.
 - PowerPoint에서 직접: `dhandy-lumen.potx`로 새 프레젠테이션을 만들고 **새 슬라이드 → 레이아웃**에서 `Lumen Light · 본문` 같은 이름을 고른다. 빈 프레젠테이션에 다시 그리지 않는다(마스터·빛·로고가 빠진다).
 - 기준본(`.potx`, reference `.pptx`)은 고치지 않는다. 템플릿 자체를 바꿀 때만 `scripts/build_lumen.py` → `scripts/assemble_lumen.ps1`로 다시 만든다(README 참고).
 

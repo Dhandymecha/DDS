@@ -1,16 +1,23 @@
 # PPT(제안서·발표·완료 보고)
 
-## 테마 선택(먼저 정한다)
+## 형식 선택(먼저 정한다)
 
-| 테마 | 기준본 | 쓰는 법 |
-|---|---|---|
-| 기존 디자인 | `assets/dhandy-presentation-template-f-251031.pptx`(사내 공유 폴더에서 복사) | 아래 '만드는 법' |
-| Lumen Light | `dhandy-ppt-template` 플러그인 `assets/dhandy-lumen.potx`의 마스터 Lumen Light | `$artifact-template-ppt`, `new_deck.py --theme lumen-light` |
-| Lumen Dark | 같은 파일의 마스터 Lumen Dark | `$artifact-template-ppt`, `new_deck.py --theme lumen-dark` |
+| 형식 | 쓰는 때 | 기준본 | 쓰는 법 |
+|---|---|---|---|
+| 기본형 | 사내 자료, 일반 발표 | `assets/dhandy-presentation-template-f-251031.pptx`(사내 공유 폴더에서 복사) | 아래 '만드는 법' |
+| 보고용 | 업체 주간보고, 정기 보고 | `dhandy-ppt-template` 플러그인 `assets/report/dhandy-report.potx` | `$artifact-template-ppt`, `new_report.py` |
+| 대외 PT용 | 고객 발표, 제안 발표 | 같은 플러그인 `assets/dhandy-lumen.potx`(마스터 Lumen Light·Lumen Dark) | `$artifact-template-ppt`, `new_deck.py --theme lumen-light` 또는 `lumen-dark` |
 
-**Lumen**(루멘, 빛의 단위): 실험실의 빛 번짐 그래픽과 회사의 정밀함을 함께 담은 새 테마. 기존 디자인을 대체하지 않는다. 사용자가 테마를 말하지 않았으면 세 가지 중 무엇으로 할지 묻는다(기본값을 임의로 적용하지 않는다). Lumen 규칙은 그 플러그인의 `references/lumen-rules.md`.
+사용자가 형식을 말하지 않았으면 이렇게 묻는다(기본값을 임의로 적용하지 않는다).
 
-## 기존 디자인
+> 어떤 PPT로 만들까요?
+> ① **기본형**: 사내 자료와 일반 발표. 주황 표지와 주황 머리 막대를 쓰는 회사 기본 양식
+> ② **보고용**: 업체 주간보고와 정기 보고. 흰 바탕에 표·간트·증빙 중심
+> ③ **대외 PT용**: 고객 발표와 제안 발표. Lumen 시리즈
+
+③을 고른 때만 밝은 바탕의 Lumen Light와 검정 바탕의 Lumen Dark 중 하나를 이어서 묻는다. 주간보고·정기 보고 요청이면 ②에, 고객 발표·제안 발표 요청이면 ③에 `(추천)`을 붙인다. "루멘 다크로"처럼 이미 말했으면 다시 묻지 않는다. "기존 디자인"은 기본형이다.
+
+## 기본형
 
 기준본: `assets/dhandy-presentation-template-f-251031.pptx` (16:9, 마스터 1·레이아웃 5·슬라이드 5). 스타일 요약은 `template-style-notes.md`.
 

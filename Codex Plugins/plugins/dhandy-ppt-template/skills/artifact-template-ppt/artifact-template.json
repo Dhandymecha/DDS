@@ -4,5 +4,15 @@
   "reference": "assets/dhandy-lumen.potx",
   "referenceDeck": "assets/dhandy-lumen-reference.pptx",
   "preview": "assets/preview.png",
-  "themes": ["legacy", "lumen-light", "lumen-dark"]
+  "themes": ["legacy", "lumen-light", "lumen-dark"],
+  "types": {
+    "기본형": { "theme": "legacy" },
+    "보고용": {
+      "reference": "assets/report/dhandy-report.potx",
+      "referenceDeck": "assets/report/dhandy-report-example.pptx",
+      "preview": "assets/report/preview.png",
+      "generator": "scripts/new_report.py"
+    },
+    "대외 PT용": { "themes": ["lumen-light", "lumen-dark"] }
+  }
 }

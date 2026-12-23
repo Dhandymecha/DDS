@@ -6,7 +6,7 @@
   python new_deck.py --theme legacy --legacy-template "<사내 공유 폴더>/단디메카 프레젠테이션 템플릿_F_251031.pptx" --out 결과.pptx
 
 --theme은 필수다(기본값 없음). 사용자가 테마를 정하지 않았으면 먼저 물어본다.
- - legacy      : 기존 디자인(템플릿 F_251031). 기준본을 복사만 한다. 내용은 dhandy-docs pptx/README.md의
+ - legacy      : 기본형(템플릿 F_251031). 기준본을 복사만 한다. 내용은 dhandy-docs pptx/README.md의
                  '복제·편집' 방식으로 채운다(이 스크립트가 자동으로 채우지 않는다).
  - lumen-light : Lumen Light 마스터로 생성. 장마다 "theme": "dark"로 바꿔 섞어 쓸 수 있다.
  - lumen-dark  : Lumen Dark 마스터로 생성. 장마다 "theme": "light"로 바꿔 섞어 쓸 수 있다.
@@ -132,16 +132,16 @@ def build_lumen(theme, spec, out):
 def main():
     ap = argparse.ArgumentParser(description='단디메카 PPT 생성기(테마 선택 필수)')
     ap.add_argument('--theme', required=True, choices=['legacy', 'lumen-light', 'lumen-dark'],
-                    help='legacy=기존 디자인(F_251031), lumen-light / lumen-dark=Lumen 테마. 기본값 없음.')
+                    help='legacy=기본형(F_251031), lumen-light / lumen-dark=Lumen 테마. 기본값 없음.')
     ap.add_argument('--spec', help='내용 JSON(Lumen 테마일 때 필수)')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--legacy-template', help='기존 디자인 기준본 pptx 경로(사내 공유 폴더)')
+    ap.add_argument('--legacy-template', help='기본형 기준본 pptx 경로(사내 공유 폴더)')
     a = ap.parse_args()
     if a.theme == 'legacy':
         if not a.legacy_template or not Path(a.legacy_template).exists():
-            raise SystemExit('기존 디자인은 사내 공유 폴더의 기준본이 필요합니다: --legacy-template "<단디메카 프레젠테이션 템플릿_F_251031.pptx>"')
+            raise SystemExit('기본형은 사내 공유 폴더의 기준본이 필요합니다: --legacy-template "<단디메카 프레젠테이션 템플릿_F_251031.pptx>"')
         shutil.copyfile(a.legacy_template, a.out)
-        print(f'기존 디자인 기준본을 복사했습니다: {a.out}\n내용은 dhandy-docs pptx/README.md의 복제·편집 절차로 채웁니다.')
+        print(f'기본형 기준본을 복사했습니다: {a.out}\n내용은 dhandy-docs pptx/README.md의 복제·편집 절차로 채웁니다.')
         return
     if not a.spec:
         raise SystemExit('--spec 내용 JSON이 필요합니다(references/deck-spec.md).')
