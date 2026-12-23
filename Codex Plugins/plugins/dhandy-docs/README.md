@@ -10,7 +10,7 @@
 | `word/` | 기준본 `reference-v1.12.docx`, 스타일 가이드, 빌드(`build_word.py`)·Word 구조 QA |
 | `html/` | CSS·템플릿, 빌드(`build_html.py`), PDF 인쇄(`print_pdf.py`), 인포그래픽 도구(`infographic.py`, `infosvg.py`) |
 | `excel/` | 견적서 기준본·규칙, WBS 기준본, md 표 → xlsx |
-| `pptx/` | PPT 작성 규칙과 테마 선택(기존 디자인 / Lumen Light / Lumen Dark). 기존 회사 PPT 템플릿 파일은 공개 저장소에 올리지 않으므로 사내 공유 폴더에서 `pptx/assets/`에 넣어 쓴다. Lumen은 `dhandy-ppt-template` 플러그인 |
+| `pptx/` | PPT 작성 규칙과 형식 선택(기본형 / 보고용 / 대외 PT용). 기본형 템플릿 파일은 공개 저장소에 올리지 않으므로 사내 공유 폴더에서 `pptx/assets/`에 넣어 쓴다. 보고용과 대외 PT용(Lumen)은 `dhandy-ppt-template` 플러그인 |
 | `qa/` | 표지 풀 블리드 검사, HTML PDF 쪽 넘김 검사, 고객 문서 글자 검사, 그림 해상도·높이 검사 |
 | `skills/dhandy-ppt-html/` | PPT 디자인 기반 16:9 HTML 셸·빌더·장표 검수 지침 |
 | `skills/dhandy-writing/` | 한국어 문체 기준(AI 문체·번역투 걷어내기)과 원고 검사 `check_writing.py` |
@@ -22,6 +22,7 @@
 
 ## 버전
 
+- 1.3.8 (2026-12-23) · PPT 형식 이름을 기본형 / 보고용 / 대외 PT용으로 정리. 업체 주간보고·정기 보고용 "보고용"은 `dhandy-ppt-template` 1.1.0에 있다.
 - 1.3.7 (2026-12-21) · 견적서 도장 위치를 표지 오른쪽 위 OFFICIAL QUOTE 묶음 옆(26pt)으로 되돌림.
 - 1.3.6 (2026-12-21) · 견적서 표지에 회사 도장 기본 포함(공급자 정보 옆), 도장·발행일 검수 항목과 수정 견적서 인계 주의 추가.
 - 1.3.5 (2026-12-14) · PPT 테마 선택 추가: 기존 디자인 / Lumen Light / Lumen Dark. Lumen 템플릿은 `dhandy-ppt-template` 플러그인(`$artifact-template-ppt`). 기존 기준본은 그대로.

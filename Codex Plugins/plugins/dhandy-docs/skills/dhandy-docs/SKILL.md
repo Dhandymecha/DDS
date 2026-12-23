@@ -21,7 +21,7 @@ description: 단디메카 문서 통합 스킬. 모든 문서(보고서·사양�
 | 사내·고객이 화면에서 찾아 읽음, 문서 묶음 전환·검색 | **웹 HTML** (+ PDF) | `html/scripts/build_html.py`, `print_pdf.py` |
 | 제안서·발표·완료 보고 | **16:9 HTML → PDF** | [dhandy-ppt-html](../dhandy-ppt-html/SKILL.md) |
 | 고객이 편집 가능한 Word 파일을 요구함 | 같은 md로 Word(docx) 추가 | `word/scripts/build_word.py` |
-| 고객이 pptx 파일을 요구함 | PPT 기준본(16:9), 테마 선택: 기존 디자인 / Lumen Light / Lumen Dark | `pptx/` (README.md), Lumen은 `$artifact-template-ppt` |
+| 고객이 pptx 파일을 요구함 | PPT(16:9), 형식 선택: 기본형 / 보고용 / 대외 PT용 | 기본형은 `pptx/` (README.md), 보고용과 대외 PT용은 `$artifact-template-ppt` |
 | 견적서 | Excel 견적 기준본 + 고객용 PDF | `excel/quote/` (quote-rules.md) |
 | 일정·WBS | Excel WBS 기준본 | `excel/wbs/` |
 | 여럿이 같이 고치는 표(대응표·확인 목록·BOM 정리) | Excel 표 | `excel/scripts/md_tables_to_xlsx.py` |
@@ -89,8 +89,8 @@ Word·pptx는 요청이 있을 때만 만든다. 이때도 HTML·PDF가 기준�
 
 ### 발표 자료(제안서·발표)
 - 기본은 [dhandy-ppt-html](../dhandy-ppt-html/SKILL.md)의 16:9 HTML 셸로 만들고 PDF로 뽑는다.
-- pptx를 만들 때는 먼저 테마를 정한다: 기존 디자인 / Lumen Light / Lumen Dark. 사용자가 정하지 않았으면 묻는다(임의 적용 금지). Lumen은 `dhandy-ppt-template` 플러그인의 `$artifact-template-ppt`와 `dhandy-lumen.potx`를 쓴다.
-- 고객이 pptx 파일을 요구할 때만 `pptx/README.md`를 따른다. 기준본 `pptx/assets/dhandy-presentation-template-f-251031.pptx`를 복사해 슬라이드를 복제·편집한다. 새 빈 프레젠테이션에서 다시 그리지 않는다.
+- pptx를 만들 때는 먼저 형식을 정한다: 기본형(사내 자료·일반 발표) / 보고용(업체 주간보고·정기 보고) / 대외 PT용(고객 발표·제안 발표). 사용자가 정하지 않았으면 `pptx/README.md`의 문구로 묻는다(임의 적용 금지). 대외 PT용일 때만 Lumen Light / Lumen Dark를 이어서 묻는다. "기존 디자인"은 기본형이다. 보고용과 대외 PT용은 `dhandy-ppt-template` 플러그인의 `$artifact-template-ppt`를 쓴다.
+- 고객이 pptx 파일을 요구할 때만 `pptx/README.md`를 따른다. 기본형은 기준본 `pptx/assets/dhandy-presentation-template-f-251031.pptx`를 복사해 슬라이드를 복제·편집한다. 새 빈 프레젠테이션에서 다시 그리지 않는다.
 - 제안서는 문제 → 제안 → 범위 → 일정 → 기대 효과 → 다음 단계 흐름. 다른 고객용이면 기존 고객의 이름·사양 값·도면·가격을 옮기지 않는다.
 
 ## 6. 끝내기 전 확인

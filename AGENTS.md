@@ -9,7 +9,7 @@
 - `dhandy-word-template`: Codex에 `artifact-template-word` 스킬을 제공한다. URS, 기술보고서, 설계 사양서, 수행계획서 및 검증·인수 문서를 단디메카 Word 표준 포맷으로 작성한다.
 - `dhandy-excel-quote-template`: Codex에 `artifact-template-dhandy` 스킬을 제공한다. 견적서와 상세 견적을 단디메카 Excel 견적서 표준 포맷으로 작성하고 고객 제출용 PDF를 함께 만든다.
 - `dhandy-docs`: `dhandy-docs` 스킬을 제공한다. 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 글자·간격·색·인포그래픽 규칙으로 만들고, Excel 표·견적·WBS와 PPT 작성 규칙을 함께 묶는다. Word 기준본은 `dhandy-word-template`과 같은 reference-v1.12.docx다. `dhandy-ppt-html`은 PPT 양식을 이어받은 16:9 브라우저 발표 자료를 만든다.
-- `dhandy-ppt-template`: `artifact-template-ppt` 스킬을 제공한다. PowerPoint 발표 자료를 테마를 골라 만든다: 기존 디자인(템플릿 F_251031) / Lumen Light / Lumen Dark. Lumen(루멘, 빛의 단위)은 실험실의 빛 번짐 그래픽과 회사의 정밀함을 담은 새 테마로, 기존 디자인을 대체하지 않는 선택지다.
+- `dhandy-ppt-template`: `artifact-template-ppt` 스킬을 제공한다. PowerPoint 파일을 세 가지 형식 중 골라 만든다: 기본형(템플릿 F_251031) / 보고용(업체 주간보고·정기 보고) / 대외 PT용(Lumen Light·Lumen Dark).
 - `dhandy-electrical-drawing`: 같은 이름의 스킬을 제공한다. 전장도면(단선도·결선도·PLC I/O·안전 회로·배치도)을 파이썬 엔진으로 A3 HTML·PDF로 만들고 검사한다. 작도 규칙 17장과 실행 예제 2개가 들어 있다.
 - `dhandy-pneumatic-drawing`: 같은 이름의 스킬을 제공한다. 공압도면(회로도·공급 계통·밸브 터미널·부품 목록·배관 목록)을 ISO 1219 기호로 A3 HTML·PDF로 만들고 검사한다. 전장도면 스킬과 엔진·도곽이 같고, PLC 채널에서 전장도면으로 가는 링크를 단다. 작도 규칙 14장과 실행 예제 2개가 들어 있다.
 
@@ -42,14 +42,15 @@ Word 기준본이나 산출물을 수정한 뒤 다음 검사를 반드시 통�
 
 ID 열이 없는 일반 문서는 `--require-id-column`만 제외한다. 구조 검사 통과 후 전 페이지를 렌더링해 표의 잘림, ID 줄바꿈, 겹침과 비정상 페이지 나눔을 시각적으로 확인한다.
 
-### PPT 템플릿 (테마 선택)
+### PPT 템플릿 (형식 선택)
 
-- 기존 디자인: 사내 공유 폴더의 `단디메카 프레젠테이션 템플릿_F_251031.pptx`(공개 저장소에 올리지 않음). 작성 규칙은 `Codex Plugins/plugins/dhandy-docs/skills/dhandy-docs/pptx/README.md`.
-- Lumen 템플릿: `Codex Plugins/plugins/dhandy-ppt-template/skills/artifact-template-ppt/assets/dhandy-lumen.potx` (마스터 2개 Lumen Light·Lumen Dark, 레이아웃 11종씩)
+- 기본형: 사내 공유 폴더의 `단디메카 프레젠테이션 템플릿_F_251031.pptx`(공개 저장소에 올리지 않음). 작성 규칙은 `Codex Plugins/plugins/dhandy-docs/skills/dhandy-docs/pptx/README.md`.
+- 보고용: `Codex Plugins/plugins/dhandy-ppt-template/skills/artifact-template-ppt/assets/report/` (작성 틀 `dhandy-report.potx`, 예시 `dhandy-report-example.pptx`, `preview.png`). 규칙은 `references/report-rules.md`
+- 대외 PT용 Lumen 템플릿: `Codex Plugins/plugins/dhandy-ppt-template/skills/artifact-template-ppt/assets/dhandy-lumen.potx` (마스터 2개 Lumen Light·Lumen Dark, 레이아웃 11종씩)
 - Lumen 견본 덱: 같은 폴더 `dhandy-lumen-reference.pptx`, 미리보기 `preview.png`·`layouts/`
-- 사용 규칙: `Codex Plugins/plugins/dhandy-ppt-template/skills/artifact-template-ppt/references/lumen-rules.md`
+- Lumen 사용 규칙: `Codex Plugins/plugins/dhandy-ppt-template/skills/artifact-template-ppt/references/lumen-rules.md`
 
-테마는 사용자가 고른다. 지정이 없으면 기존 디자인 / Lumen Light / Lumen Dark 중 무엇으로 할지 묻고, 임의로 하나를 적용하지 않는다. Lumen 템플릿을 바꾼 뒤에는 `scripts/qa_lumen.ps1 -Path <reference.pptx>`가 통과해야 한다(마스터·레이아웃 이름, 글자 넘침 0건, Pretendard 외 글꼴 없음, 로고 5 mm 이상). 템플릿은 `build_lumen.py` → `assemble_lumen.ps1`로 다시 만들고 `.potx`를 손으로 고치지 않는다.
+형식은 사용자가 고른다. 지정이 없으면 기본형 / 보고용 / 대외 PT용 중 무엇으로 할지 묻고, 대외 PT용일 때만 Lumen Light / Lumen Dark를 이어서 묻는다. 임의로 하나를 적용하지 않는다. 보고용 틀을 바꾼 뒤에는 예시와 작성 틀을 `new_report.py`로 다시 만들어 `scripts/qa_report.py`를 통과시키고 전 쪽 그림을 본다. 예시에는 지어낸 이름과 값만 쓰고 고객사 이름·실제 금액·현장 사진을 넣지 않는다. Lumen 템플릿을 바꾼 뒤에는 `scripts/qa_lumen.ps1 -Path <reference.pptx>`가 통과해야 한다(마스터·레이아웃 이름, 글자 넘침 0건, Pretendard 외 글꼴 없음, 로고 5 mm 이상). 템플릿은 `build_lumen.py` → `assemble_lumen.ps1`로 다시 만들고 `.potx`를 손으로 고치지 않는다.
 
 ### 전장도면
 
