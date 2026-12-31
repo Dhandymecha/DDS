@@ -1,0 +1,112 @@
+/* 설비 매뉴얼 전용 덧입히기 CSS. dhandy-doc.css(공통)는 다른 문서가 쓰므로 건드리지 않고 이 파일에서만 바꾼다.
+   1) 좌우 기준선: 제목·본문·표·그림·상자의 왼쪽 끝과 오른쪽 끝이 모두 쪽 여백(좌우 10 mm)에 닿는다. 들여쓰기 변수를 0으로 둔다.
+   2) 표 모양: 항목표(왼쪽 열을 옅은 회색으로 칠함)와 목록표(머리행을 옅은 회색으로 칠함) 한 벌. 선은 세 단계(머리행 아래, 행 사이, 표 끝).
+   3) 안전 상자 네 가지(위험·경고·주의·알림). 안전 색은 안전 표시에만 쓴다. */
+:root { --in1: 0mm; --in2: 0mm; --in3: 0mm; --obj: 0mm; --obj-wide: 0mm;
+        --ink: #111; --mute: #6F6F6F; --rule: #CFCFCF; --band: #F3F3F3; --mark: #D9630B;
+        --sf-danger: #C8102E; --sf-warn: #F58220; --sf-caution: #FFD100; --sf-notice: #005EB8; }
+h3 { margin-top: 18pt; padding-left: 0; }
+h4 { padding-left: 0; }
+.h-no:empty { display: none; }
+.lv1, .lv2, .lv3 { margin-left: 0; }
+.table-wrap, .table-wrap.wide, .cap-t, .cap-t.wide, .data-grid, .sequence, .flow, .diagram, pre, .figure-pair { margin-left: 0; }
+figure, figure.wide { margin-left: 0; margin-right: 0; }
+figure.full img, figure.full svg { width: 100%; }
+figure img { max-height: var(--fh, 112mm); }
+/* 소제목과 설명 글은 뒤따르는 그림과 같은 쪽에 둔다 */
+figure, .fig-keep { break-inside: avoid; }
+@media screen and (max-width: 760px) { :root { --in1: 0mm; } }
+
+/* 표지 띠: 그림으로 넣는다. 쪽 안의 CSS 그라데이션은 PDF에서 함수형 셰이딩(ShadingType 1)이 되어 pdf.js(Firefox, 일부 웹 뷰어)가 분홍 한 색으로 그린다 */
+.cover-band { background: var(--band-img) center top / 100% 100% no-repeat !important; }
+.cover h1 { overflow-wrap: normal; word-break: keep-all; }
+
+/* 확인란, 등급(표 부품) */
+.cb { display: inline-block; width: 3.4mm; height: 3.4mm; border: .9pt solid var(--ink); vertical-align: -.5mm; }
+.gr { white-space: nowrap; font-weight: 700; }
+.gr i { display: inline-block; width: 2.2mm; height: 2.2mm; margin-right: .7mm; border: .8pt solid var(--ink); vertical-align: baseline; }
+.gr i.on { background: var(--ink); }
+.gr span { margin-left: 1.2mm; }
+.dfb { display: inline-block; border: .9pt solid var(--ink); padding: 0 2mm; font-weight: 700; white-space: nowrap; }
+.df { display: inline-grid; grid-template-columns: auto auto; gap: 0 2mm; align-items: baseline; }
+.df b { font-weight: 700; } .df i { font-style: normal; color: var(--mute); }
+
+/* 손으로 적는 빈 줄은 8 mm 이상 */
+tr.blank td { height: 8.5mm; }
+
+/* ---- 안전 상자: 신호어 칸 + 기호 + 글 ---- */
+.note { display: flex; align-items: stretch; padding: 0; margin: 8pt 0; border: 1.1pt solid var(--nc, var(--ink)); background: #fff; border-left: 1.1pt solid var(--nc, var(--ink)); font-size: 10.5pt; line-height: 1.45; }
+.note > strong:first-child { flex: 0 0 15mm; display: flex; align-items: center; justify-content: center; margin: 0; padding: 4pt 2pt; background: var(--nc, var(--ink)); color: var(--nt, #fff); font-size: 10pt; font-weight: 700; letter-spacing: .06em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.note .syms { flex: 0 0 auto; display: flex; align-items: center; gap: 1.5mm; padding: 2mm 0 2mm 2.5mm; }
+.note .syms img { width: 10mm; height: 10mm; display: block; }
+.note .nb2 { flex: 1; padding: 5pt 8pt; min-width: 0; word-break: keep-all; }
+.n-danger { --nc: var(--sf-danger); --nt: #fff; }
+.n-warn { --nc: var(--sf-warn); --nt: #111; }
+.n-caution { --nc: var(--sf-caution); --nt: #111; }
+.n-notice { --nc: var(--sf-notice); --nt: #fff; }
+.table-wrap + .note, .tbl-keep + .note { margin-top: 10pt; }
+
+@media print {
+  h3, h4 { --keep: 18mm; }                       /* 제목 아래에 확보하는 높이를 줄여 쪽 끝의 큰 빈 곳을 막는다(공통은 30·26 mm) */
+  .note, .nb2, .table-wrap tr { break-inside: avoid; }
+  th { break-after: avoid; }
+}
+
+/* ===== 표 한 벌: 항목표(.t-kv, 왼쪽 열을 칠함)와 목록표(.t-list, 머리행을 칠함) =====
+   같은 회색, 같은 선, 같은 글자 크기를 쓴다. 선은 세 단계로 나눈다: 머리행 아래(굵고 짙게), 행 사이(가늘고 옅게), 표 끝(그 중간).
+   표 종류는 빌드가 고르고(manualhtml.table_kind), 표 제목 뒤 {항목표} {목록표}로 바꿀 수 있다. 소제목 행은 표 첫 칸에 `## 매일`처럼 쓴다. */
+:root { --t-head: #DCDCDC; --t-side: #F2F2F2; --t-l1: #7A7A7A; --t-l2: #DADADA; --t-l3: #AFAFAF; --t-mute: #686868; --t-sub: #8A8A8A; }
+.cap-t { margin-top: 12pt; padding: 0 0 5pt; font-size: 10pt; font-weight: 700; color: var(--ink); }
+.table-wrap { margin-bottom: 10pt; }
+table { border: 0; border-collapse: collapse; width: 100%; font-size: 9pt; line-height: 1.5; text-wrap: pretty; font-variant-numeric: tabular-nums; }
+th, td { border: 0; padding: 3.5pt 8pt; vertical-align: top; text-align: left; word-break: keep-all; overflow-wrap: break-word; color: #222; background: transparent; }
+th { padding-top: 4.4pt; padding-bottom: 4.4pt; vertical-align: middle; font-weight: 700; color: var(--ink); }
+th.num, td.num { text-align: right; padding-right: 16pt; }
+.t-kv th.num, .t-kv td.num { text-align: left; padding-right: 8pt; }
+.unit { color: var(--t-mute); margin-left: .22em; font-weight: 400; }
+.nt { color: var(--t-mute); font-weight: 400; }
+/* 머리행 바탕과 머리행 아래 선은 칸마다 따로 그리지 않고 행 하나에 한 번에 그린다(칸 경계에서 선이 끊겨 보이지 않는다) */
+:root { --t-fillimg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='%23DCDCDC'/></svg>"); --t-line1: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='%237A7A7A'/></svg>"); }
+.t-list thead tr, .t-kv thead tr { background: var(--t-line1) left bottom / 100% 1pt no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.t-list th, .t-kv th { background: var(--t-head); border: 0; box-shadow: .3pt 0 0 0 var(--t-head), -.3pt 0 0 0 var(--t-head); clip-path: inset(0 -1pt 1pt -1pt); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* 칠한 곳(왼쪽 열): 칸 사이에 틈이 비치지 않도록 좌우로 아주 조금 번지게 한다(위아래로는 번지지 않는다) */
+.t-kv td.lab, .t-kv2 th { background: var(--t-side); box-shadow: .3pt 0 0 var(--t-side), -.3pt 0 0 var(--t-side); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* 선 1단계: 머리행 아래(위 규칙). 머리행이 없는 항목표는 보이지 않는 머리행 자리에 같은 선만 둔다 */
+.t-kv.nohead thead tr { height: 1pt; background: var(--t-line1) left top / 100% 1pt no-repeat; }
+.t-kv.nohead thead th { padding: 0; height: 1pt; font-size: 0; line-height: 0; color: transparent; overflow: hidden; }
+/* 선 2단계: 행 사이 */
+.t-list td, .t-kv td, .t-kv2 th, .t-kv2 td { border-bottom: .4pt solid var(--t-l2); }
+/* 선 3단계: 표 끝 */
+.t-list tbody tr:last-child td, .t-kv tbody tr:last-child td, .t-kv2 tr:last-child th, .t-kv2 tr:last-child td { border-bottom: .75pt solid var(--t-l3); }
+.t-kv td.lab, .t-kv2 th { font-weight: 600; color: #333; text-align: left; }
+.t-kv td.val { font-weight: 700; color: var(--ink); }
+.t-kv td.val.long { font-weight: 400; color: #222; }
+.t-kv td.val .unit { font-weight: 400; }
+.t-kv2 th { border-top: 0; }
+/* 소제목 행: 위 여백과 굵기로 묶는다. 선은 두지 않는다 */
+tr.grp td { padding: 10pt 8pt 2.4pt; font-weight: 700; color: var(--ink); border-bottom: 0; }
+.t-list tbody tr.grp:first-child td { padding-top: 7pt; }
+/* 코드, 주기, 번호 */
+.cd { display: inline-block; font-weight: 600; letter-spacing: .02em; padding: .2pt 4.2pt; border-radius: 2.4pt; background: rgba(0, 0, 0, .085); color: #222; white-space: nowrap; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.per { display: inline-block; font-weight: 600; padding: 0 5.5pt; border: .7pt solid var(--t-sub); border-radius: 9pt; color: #222; white-space: nowrap; line-height: 1.4; }
+.nb { display: inline-block; min-width: 5mm; height: 5mm; line-height: 5mm; padding: 0 1mm; border-radius: 2.5mm; background: #DCDCDC; color: #222; font-weight: 700; font-size: 9pt; text-align: center; vertical-align: baseline; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* 상태: 모양으로 구분한다(●확정 ◐시험 중 ○미정). 작고 차분하며 흑백에서도 구분된다 */
+td.s-ok, td.s-warn, td.s-pending { background: none; }
+td.s-ok::before, td.s-warn::before, td.s-pending::before { content: ""; display: inline-block; box-sizing: border-box; width: 2.5mm; height: 2.5mm; margin-right: 1.7mm; vertical-align: -.35mm; border: 0; background: no-repeat center / contain; }
+td.s-ok::before { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='4.3' fill='%23444444'/></svg>"); }
+td.s-warn::before { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='3.9' fill='white' stroke='%23444444' stroke-width='1.2'/><path d='M5 1.1A3.9 3.9 0 0 0 5 8.9Z' fill='%23444444'/></svg>"); }
+td.s-pending::before { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='3.9' fill='white' stroke='%23444444' stroke-width='1.2'/></svg>"); }
+/* 빈칸 표시(노란 칸과 주황 칸): 표와 어울리되 눈에 띄게 */
+.table-wrap .need, .table-wrap .pend { padding: .2pt 3.6pt; border-radius: 2.6pt; font-weight: 500; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.table-wrap .need { background: #FFEF9E; }
+.table-wrap .pend { background: #FFD8B0; }
+/* 짧은 빈칸 표시(16자 이하)는 줄이 꺾이지 않는다. 열의 최소 너비도 그만큼 잡힌다 */
+.need.nw, .pend.nw { white-space: nowrap; }
+tr.blank td { height: 8.5mm; }
+.cb { border-width: .8pt; border-radius: 1pt; }
+@media print { tr { break-inside: avoid; } thead { display: table-header-group; } th { break-after: avoid; } }
+/* 손으로 적는 빈 줄: 칸 사이에 세로 선을 둔다 */
+tr.blank td + td { border-left: .4pt solid var(--t-l2); }
+/* 그림이 든 줄은 가운데 맞춤 */
+tr:has(img.symc) td { vertical-align: middle; }
+

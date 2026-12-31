@@ -1,0 +1,6 @@
+interface:
+  display_name: "단디메카 설비 매뉴얼"
+  short_description: "Build a short equipment manual (structure, safety, HMI operation, maintenance, alarms) in the 단디메카 format"
+  default_prompt: "Use $dhandy-equipment-manual to build an equipment manual from the supplied materials."
+policy:
+  allow_implicit_invocation: true

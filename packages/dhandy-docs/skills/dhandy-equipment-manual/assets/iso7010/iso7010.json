@@ -1,0 +1,202 @@
+{
+ "W001": {
+  "en": "General warning sign",
+  "ko": "일반 경고",
+  "cls": "warning",
+  "file": "W001.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W001.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W003": {
+  "en": "Radioactive material or ionizing radiation",
+  "ko": "방사성 물질·이온화 방사선(X선)",
+  "cls": "warning",
+  "file": "W003.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W003.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W012": {
+  "en": "Electricity",
+  "ko": "감전(전기)",
+  "cls": "warning",
+  "file": "W012.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W012.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W016": {
+  "en": "Toxic material",
+  "ko": "독성 물질",
+  "cls": "warning",
+  "file": "W016.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W016.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W017": {
+  "en": "Hot surface",
+  "ko": "뜨거운 표면",
+  "cls": "warning",
+  "file": "W017.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W017.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W018": {
+  "en": "Automatic start-up",
+  "ko": "자동 시작",
+  "cls": "warning",
+  "file": "W018.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W018.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W019": {
+  "en": "Crushing",
+  "ko": "끼임(압착)",
+  "cls": "warning",
+  "file": "W019.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W019.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W021": {
+  "en": "Flammable material",
+  "ko": "가연성 물질",
+  "cls": "warning",
+  "file": "W021.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W021.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W023": {
+  "en": "Corrosive substance",
+  "ko": "부식성 물질",
+  "cls": "warning",
+  "file": "W023.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W023.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "W024": {
+  "en": "Crushing of hands",
+  "ko": "손 끼임",
+  "cls": "warning",
+  "file": "W024.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_W024.svg",
+  "license": "Public domain",
+  "author": "Wikimedia Commons 이용자(퍼블릭 도메인 표시)",
+  "retrieved": "2026-12-30"
+ },
+ "M001": {
+  "en": "General mandatory action sign",
+  "ko": "일반 필수 행동",
+  "cls": "mandatory",
+  "file": "M001.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_M001.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "M002": {
+  "en": "Refer to instruction manual/booklet",
+  "ko": "매뉴얼 읽기",
+  "cls": "mandatory",
+  "file": "M002.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_M002.svg",
+  "license": "CC BY-SA 3.0",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "M004": {
+  "en": "Wear eye protection",
+  "ko": "보안경 착용",
+  "cls": "mandatory",
+  "file": "M004.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_M004.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "M009": {
+  "en": "Wear protective gloves",
+  "ko": "보호 장갑 착용",
+  "cls": "mandatory",
+  "file": "M009.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_M009.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "M010": {
+  "en": "Wear protective clothing",
+  "ko": "보호복 착용",
+  "cls": "mandatory",
+  "file": "M010.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_M010.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "M016": {
+  "en": "Wear a mask",
+  "ko": "마스크 착용",
+  "cls": "mandatory",
+  "file": "M016.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_M016.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "M017": {
+  "en": "Wear respiratory protection",
+  "ko": "호흡 보호구 착용",
+  "cls": "mandatory",
+  "file": "M017.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_M017.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "M021": {
+  "en": "Disconnect before carrying out maintenance or repair",
+  "ko": "정비·수리 전에 전원 차단",
+  "cls": "mandatory",
+  "file": "M021.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_M021.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "P010": {
+  "en": "Do not touch",
+  "ko": "만지지 말 것",
+  "cls": "prohibition",
+  "file": "P010.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_P010.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ },
+ "P015": {
+  "en": "No reaching in",
+  "ko": "손을 넣지 말 것",
+  "cls": "prohibition",
+  "file": "P015.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:ISO_7010_P015.svg",
+  "license": "Public domain",
+  "author": "ISO",
+  "retrieved": "2026-12-30"
+ }
+}

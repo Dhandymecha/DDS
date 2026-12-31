@@ -140,7 +140,7 @@ td.s-ok { background: var(--ok-fill); } td.s-warn { background: var(--warn-fill)
 /* 강조 상자: 10.5 pt, 연주황 바탕 + 왼쪽 2.25 pt 주황 선, 0 mm 기준선 */
 .note, .pending { padding: 5.5pt 8pt; background: var(--tint); margin: 0 0 6pt; font-size: 10.5pt; border-left: 2.25pt solid var(--orange); word-break: keep-all; }
 .note > strong:first-child { color: var(--orange); margin-right: .6em; }
-.table-wrap + .note { margin-top: 13pt; }   /* Word Callout Spacer 빈 한 줄 */
+.table-wrap + .note, .tbl-keep + .note { margin-top: 13pt; }   /* Word Callout Spacer 빈 한 줄 */
 .note p:last-child, .pending p:last-child { margin-bottom: 0; }
 .status { display: inline-block; font-size: 9pt; padding: 1px 6px; background: var(--soft); border-radius: 2px; white-space: nowrap; }
 .status.ok { background: var(--ok-fill); }
@@ -240,7 +240,7 @@ mark { background: #FFE0A6; color: inherit; }
   tr { break-inside: avoid; }
   tbody tr:first-child { break-before: avoid; }
   tbody tr:last-child:not(:first-child) { break-before: avoid; }
-  .keep { break-inside: avoid; }
+  .keep, .tbl-keep { break-inside: avoid; }   /* 표 제목과 짧은 표를 한 덩어리로 묶어야 크롬이 표를 쪽 사이에서 가르지 않는다 */
   /* 한두 줄 때문에 쪽이 늘어난 장은 print_pdf.py가 tight를 붙여 조금 당긴다 */
   .tight th, .tight td { padding-top: 3.6pt; padding-bottom: 3.6pt; }
   .tight p, .tight li, .tight ul, .tight ol { margin-bottom: 4.5pt; }

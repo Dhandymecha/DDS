@@ -8,7 +8,7 @@
 
 - `dhandy-word-template`: `artifact-template-word` 스킬을 제공한다. URS, 기술보고서, 설계 사양서, 수행계획서 및 검증·인수 문서를 단디메카 Word 표준 포맷으로 작성한다.
 - `dhandy-excel-quote-template`: `artifact-template-dhandy` 스킬을 제공한다. 견적서와 상세 견적을 단디메카 Excel 견적서 표준 포맷으로 작성하고 고객 제출용 PDF를 함께 만든다.
-- `dhandy-docs`: `dhandy-docs` 스킬을 제공한다. 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 글자·간격·색·인포그래픽 규칙으로 만들고, Excel 표·견적·WBS와 PPT 작성 규칙을 함께 묶는다. Word 기준본은 `dhandy-word-template`과 같은 reference-v1.12.docx다. `dhandy-ppt-html`은 PPT 양식을 이어받은 16:9 브라우저 발표 자료를 만든다.
+- `dhandy-docs`: `dhandy-docs` 스킬을 제공한다. 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 글자·간격·색·인포그래픽 규칙으로 만들고, Excel 표·견적·WBS와 PPT 작성 규칙을 함께 묶는다. Word 기준본은 `dhandy-word-template`과 같은 reference-v1.12.docx다. `dhandy-ppt-html`은 PPT 양식을 이어받은 16:9 브라우저 발표 자료를 만든다. `dhandy-equipment-manual`은 설비 매뉴얼(기구 구성, 기본 안전지침, UI/HMI 운전, 유지보수, 알람 조치)을 같은 빌더로 만들고 전용 검사를 더한다.
 - `dhandy-ppt-template`: `artifact-template-ppt` 스킬을 제공한다. PowerPoint 파일을 세 가지 형식 중 골라 만든다: 기본형(템플릿 F_251031) / 보고용(업체 주간보고·정기 보고) / 대외 PT용(Lumen Light·Lumen Dark).
 - `dhandy-electrical-drawing`: 같은 이름의 스킬을 제공한다. 전장도면(단선도·결선도·PLC I/O·안전 회로·배치도)을 파이썬 엔진으로 A3 HTML·PDF로 만들고 검사한다. 작도 규칙 17장과 실행 예제 2개가 들어 있다.
 - `dhandy-pneumatic-drawing`: 같은 이름의 스킬을 제공한다. 공압도면(회로도·공급 계통·밸브 터미널·부품 목록·배관 목록)을 ISO 1219 기호로 A3 HTML·PDF로 만들고 검사한다. 전장도면 스킬과 엔진·도곽이 같고, PLC 채널에서 전장도면으로 가는 링크를 단다. 작도 규칙 14장과 실행 예제 2개가 들어 있다.
@@ -63,6 +63,14 @@ ID 열이 없는 일반 문서는 `--require-id-column`만 제외한다. 구조 
 - 스킬: `packages/dhandy-pneumatic-drawing/skills/dhandy-pneumatic-drawing/` (폴더 구성은 전장도면 스킬과 같다)
 - 고친 뒤의 검사와 넣지 않는 것은 전장도면과 같다. 회로 검사에서 막힌 것을 `accept`로 넘길 때는 까닭을 적는다.
 - `engine/iec_lib.py`·`engine/book_style.py`·`engine/make_pdf.py`와 `tools/get_photo.py`는 전장도면 스킬과 함께 쓴다. 한쪽을 고치면 다른 쪽에도 넣고 두 스킬의 예제를 모두 검사한다.
+
+### 설비 매뉴얼
+
+- 스킬: `packages/dhandy-docs/skills/dhandy-equipment-manual/` (`scripts/` 빌드·검사, `templates/` 뼈대·기본 안전 문구, `examples/sample-feeder/` 지어낸 설비 예제)
+- 빌더·서식·표지·쪽 넘김 검사는 `dhandy-docs`의 것을 그대로 쓴다. 이 스킬이 `dhandy-docs` 쪽 파일을 고치지 않는 것이 원칙이다. `build_html.py`나 CSS를 바꾸면 예제 매뉴얼도 다시 빌드한다.
+- 고친 뒤에는 예제를 빌드해 `scripts/check_manual.py`가 통과하는지, 쪽 그림(`scripts/render_pages.py`)에서 잘림과 겹침이 없는지 본다.
+- 기본 안전 문구(`templates/safety-basic.md`)에는 법령·표준 번호를 넣지 않는다. 번호를 넣으려면 공식 원문을 확인한 뒤 출처를 함께 남긴다.
+- 고객명, 과제 코드, 실제 사양·금액·사진, 사내 서버 경로, 사람 이름은 스킬·예제·커밋 메시지에 넣지 않는다. 예제의 설비와 값은 지어낸 것만 쓴다. 실제 설비 매뉴얼은 이 저장소에 올리지 않는다.
 
 ### Excel 견적서 표준 포맷
 
