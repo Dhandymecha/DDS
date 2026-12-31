@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `dhandy-word-template` | 단디메카 Word 표준 포맷 기반 문서 생성 | `$artifact-template-word` | `1.0.0+codex.20260723080508` |
 | `dhandy-excel-quote-template` | 단디메카 Excel 견적서 표준 포맷 기반 견적서·PDF 생성 | `$artifact-template-dhandy` | `1.0.7+codex.20261221` |
-| `dhandy-docs` | HTML·PDF 제출 문서, Excel 표·견적·WBS, 16:9 HTML 발표 | `$dhandy-docs`, `$dhandy-writing`, `$dhandy-ppt-html` | `1.3.8` |
+| `dhandy-docs` | HTML·PDF 제출 문서, Excel 표·견적·WBS, 16:9 HTML 발표, 설비 매뉴얼 | `$dhandy-docs`, `$dhandy-writing`, `$dhandy-ppt-html`, `$dhandy-equipment-manual` | `1.4.0` |
 | `dhandy-ppt-template` | PowerPoint: 형식 선택(기본형 / 보고용 / 대외 PT용) | `$artifact-template-ppt` | `1.1.0` |
 | `dhandy-electrical-drawing` | 전장도면 작성·수정·검사(A3 HTML·PDF, 단선도·결선도·I/O·안전 회로) | `$dhandy-electrical-drawing` | `1.1.0` |
 | `dhandy-pneumatic-drawing` | 공압도면 작성·수정·검사(A3 HTML·PDF, 회로도·공급 계통·밸브 터미널·배관 목록) | `$dhandy-pneumatic-drawing` | `1.0.0` |

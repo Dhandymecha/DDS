@@ -20,7 +20,7 @@
     {
       "name": "dhandy-docs",
       "source": "./packages/dhandy-docs",
-      "description": "단디메카 문서 통합 플러그인: 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 서식으로 만들고, Excel 표·견적·WBS, PPT와 16:9 발표용 HTML을 함께 제공한다",
+      "description": "단디메카 문서 통합 플러그인: 하나의 md 원고로 Word·PDF와 웹 HTML을 같은 서식으로 만들고, Excel 표·견적·WBS, PPT와 16:9 발표용 HTML, 설비 매뉴얼(기구 구성·안전·UI/HMI 운전·유지보수·알람 조치)을 함께 제공한다",
       "category": "Productivity"
     },
     {

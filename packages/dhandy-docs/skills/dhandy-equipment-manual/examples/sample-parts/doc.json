@@ -1,0 +1,14 @@
+{
+ "title": "매뉴얼 부품 모음(인포그래픽과 표)",
+ "subtitle": "가상의 시료 공급기 예시",
+ "customer": "예시(지어낸 설비)",
+ "author": "단디메카",
+ "docno": "DM-EX-PARTS-001",
+ "version": "v1.0.0",
+ "date": "2026. 12. 30.",
+ "draft": true,
+ "control": false,
+ "chapter_check": false,
+ "hazards": ["끼임", "감전"],
+ "vars": {"설비명": "시료 공급기"}
+}

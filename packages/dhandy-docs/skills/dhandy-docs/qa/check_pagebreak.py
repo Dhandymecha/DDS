@@ -45,8 +45,9 @@ for n, p in enumerate(d, 1):
     imgs = [b for b in imgs if b[3] > TOP and b[1] < h - BOT and (b[2] - b[0]) > 20]
     draws = [q["rect"] for q in p.get_drawings()]
     tabs = [t for t in p.find_tables().tables] if n > 1 else []
+    tx = [t.extract() for t in tabs]                 # 표 글은 이 쪽을 읽는 동안 바로 뽑아 둔다(나중에 뽑으면 다른 쪽의 글이 섞여 나오는 때가 있다)
     ylow = max([l["y1"] for l in ls] + [b[3] for b in imgs if b[3] < h - BOT + 6] + [0])
-    pages.append({"n": n, "ls": ls, "imgs": imgs, "tabs": tabs, "ylow": ylow, "h": h, "w": w, "draws": draws})
+    pages.append({"n": n, "ls": ls, "imgs": imgs, "tabs": tabs, "tx": tx, "ylow": ylow, "h": h, "w": w, "draws": draws})
 
 body = [q for q in pages if q["n"] > 1]
 for i, q in enumerate(body):
@@ -71,11 +72,14 @@ for i, q in enumerate(body):
     # 다음 쪽으로 이어진 표: 행이 갈라졌거나, 머리행 + 한 행뿐
     if nxt and q["tabs"] and nxt["tabs"]:
         a, b = q["tabs"][-1], nxt["tabs"][0]
-        ea, eb = a.extract(), b.extract()
+        ea, eb = q["tx"][-1], nxt["tx"][0]
         # 표 바깥선 때문에 쪽 글 전체가 든 가짜 열이 앞에 잡히는 때가 있어 짧은 머리글 열만 본다
         hk = lambda row: {i: c for i, c in enumerate(row) if c and c.strip() and len(c) <= 40}
         ha, hb = hk(ea[0]), hk(eb[0])
         same = bool(ha) and ha == hb
+        # 다음 쪽 첫 표 위나 안에 새 표 제목(「표 N.」)이 있으면 서로 다른 표다. 머리행이 같아도 이어진 표로 보지 않는다
+        if any(CAP_T.match(l["t"]) and b.bbox[1] - 14 <= l["y0"] <= b.bbox[3] for l in nxt["ls"]):
+            same = False
         if b.bbox[1] < TOP + 12 and len(eb) > 1 and same:
             # 거의 늘 채워진 앞쪽 열(ID 열 따위)이 이음매 행에서만 비면 행이 갈라진 것이다
             cell = lambda row, k: (row[k] or "").strip() if k < len(row) else ""

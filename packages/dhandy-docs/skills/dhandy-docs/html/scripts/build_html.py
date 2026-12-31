@@ -98,7 +98,7 @@ def status_class(t):
             return cls
     return None
 
-KEEP_MM = 70          # 이 높이 이하로 짐작되는 표·흐름은 쪽에서 나누지 않는다
+KEEP_MM = 100         # 이 높이 이하로 짐작되는 표·흐름은 쪽에서 나누지 않는다
 def text_mm(t):
     """9 pt 글 폭 짐작(mm): 한글·전각 2.9, 그 밖 1.6"""
     return sum(2.9 if ord(c) > 0x2E7F else 1.6 for c in re.sub(r"\*\*|`", "", t))
@@ -187,7 +187,8 @@ def table_html(title, spec, rows, tno, wide=False):
             tds.append(f'<td{" class=" + chr(34) + " ".join(cls) + chr(34) if cls else ""}>{inner}</td>')
         body.append("<tr>" + "".join(tds) + "</tr>")
     keep = " keep" if table_mm(rows, spec, wide) <= KEEP_MM else ""
-    return f'{cap}<div class="table-wrap{" wide" if wide else ""}{keep}"><table{lab}>{widths}<thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+    tbl = f'{cap}<div class="table-wrap{" wide" if wide else ""}{keep}"><table{lab}>{widths}<thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+    return f'<div class="tbl-keep">{tbl}</div>' if keep and cap else tbl
 
 def convert(md_text, base, cno, counters):
     lines = md_text.replace("\r\n", "\n").split("\n")
@@ -233,7 +234,7 @@ def convert(md_text, base, cno, counters):
                 i += 1
             if title: counters["t"] += 1
             blocks.append(table_html(title, spec, rows, counters["t"], wide)); after_table[0] = True; continue
-        m = re.match(r"> \**(주의|중요|완료 기준)\**\s*[:：]\s*(.*)", ln)
+        m = re.match(r"> \**(주의|중요|완료 기준|경고|위험)\**\s*[:：]\s*(.*)", ln)
         if m or ln.startswith("> "):
             flush()
             lab, txt = (m.group(1), m.group(2)) if m else ("중요", ln[2:])
@@ -251,7 +252,7 @@ def convert(md_text, base, cno, counters):
             flush(); blocks.append(f'<p class="lv{lv[0]}"><strong>{inline(ln[5:].replace("**", ""))}</strong></p>'); i += 1; continue
         if ln.startswith("### "):         # Word Heading 3 '1.1.1'
             flush(); counters["k"] += 1; lv[0] = 3
-            blocks.append(f'<h4><span class="h-no">{counters["lab"]}.{counters["s"]}.{counters["k"]}</span>{inline(re.sub(STRIP, "", ln[4:].strip()))}</h4>'); i += 1; continue
+            blocks.append(f'<h4 id="ch-{cno:02d}-{counters["s"]}-{counters["k"]}"><span class="h-no">{counters["lab"]}.{counters["s"]}.{counters["k"]}</span>{inline(re.sub(STRIP, "", ln[4:].strip()))}</h4>'); i += 1; continue
         if ln.startswith("## "):          # Word Heading 2 '1.1'
             flush(); counters["s"] += 1; counters["k"] = 0; lv[0] = 2
             sid = f"ch-{cno:02d}-{counters['s']}"
@@ -272,14 +273,16 @@ for src in srcs:
     text = src.read_text(encoding="utf-8")
     parts = re.split(r"^# (.+)$", text, flags=re.M)
     for k in range(1, len(parts), 2):
-        cno += 1
+        qg = bool(re.match(r"빠른 안내", parts[k].strip()))         # 빠른 안내(앞 쪽)는 장 번호를 쓰지 않고 장 수에도 넣지 않는다
+        if not qg: cno += 1
         title = re.sub(r"^\s*(\d+(\.\d+)*\.?|[A-Z]\.)\s+", "", parts[k].strip())
         ax = re.match(r"부록 ([A-Z])\s+(.+)", title)            # 부록은 장 번호를 달지 않는다(부록 A, A.1)
         lab, no = (ax.group(1), f"부록 {ax.group(1)}") if ax else (str(cno), f"{cno}.")
+        if qg: lab, no = "빠른", ""
         if ax: title = ax.group(2)
         counters["s"], counters["k"], counters["subs"], counters["lab"] = 0, 0, [], lab
         body = convert(parts[k + 1], src.parent, cno, counters)
-        cid = f"ch-{cno:02d}"
+        cid = "ch-00" if qg else f"ch-{cno:02d}"
         chapters.append(f'<section class="chapter" id="{cid}"><div class="chapter-kicker">{esc(meta.get("kicker", meta.get("project", "")))}</div>'
                         f'<h2><span class="h-no">{no}</span>{inline(title)}</h2>{body}</section>')
         sub = "".join(f'<a href="#{s}">{lab}.{n} {esc(t)}</a>' for n, (s, t) in enumerate(counters["subs"], 1))
